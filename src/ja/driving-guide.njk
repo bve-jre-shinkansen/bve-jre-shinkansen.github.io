@@ -1,0 +1,127 @@
+---
+title: "運転指南"
+heading: "運転指南"
+description: "2012年当時の長野新幹線のアナログATCを再現した、あさま517号の推奨運転方法。推奨力行ノッチ、安中榛名～軽井沢間の急勾配、ATCによる多段減速、30信号の確認扱い（Spaceキー）、現β版のブレーキ仕様。"
+navKey: guide
+route: nagano
+lead: "あさま517号（2012年7月）の推奨運転方法です。同梱車両及び保安装置プラグインの挙動を基にしたもので、実際の新幹線における運転取扱いを示すものではありません。"
+---
+<section class="sec first" aria-labelledby="imp">
+  <div class="wrap">
+    <h2 id="imp" class="h2">運転上の重要事項</h2>
+    <div class="notice">
+      <p class="h">ATCによる減速に任せる</p>
+      <p>本シナリオでは2012年当時の実際の営業ダイヤを使用しています。停車駅への進入や速度制限区間での減速は、基本的にATCによる自動ブレーキに任せてください。早めの手動ブレーキは遅延につながります。</p>
+    </div>
+    <div class="notice">
+      <p class="h">30信号では確認扱い（Spaceキー）</p>
+      <p>停車駅への進入時に30信号が現示された場合は、30 km/h以下まで減速してから Space キーを押し、ATC確認扱いを行ってください。確認扱いを行わない場合、停止位置より手前で列車が停止します。<a href="#confirm">手順</a></p>
+    </div>
+    <div class="notice">
+      <p class="h">ATC減速中はブレーキハンドルを B0 に（現β版固有の仕様）</p>
+      <p>現β版では、ATCブレーキ作動中に手動ブレーキを使用すると、手動ブレーキ指令が優先されます。ATCによる自動減速中は、ブレーキハンドルを緩解位置（B0）にしてください。<a href="#beta">詳細</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap art">
+    <h2>ATCについて</h2>
+    <div class="body">
+      <p>2012年当時の長野新幹線では、現在のデジタルATC（DS-ATC）ではなく、従来の東北・上越新幹線のATCをベースとしたアナログATCが使用されていました。</p>
+      <p>本データでは、ATCFS を用いて当時の多段ブレーキ制御による ATC の挙動を再現しています。</p>
+      <p>現在の新幹線とは異なる、アナログATC時代ならではの運転をお楽しみください。</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>発車・加速</h2>
+    <div class="body">
+      <p>戸閉表示灯の点灯及びATC信号現示を確認した上で、ブレーキを緩解し、力行してください。</p>
+      <h3>推奨力行ノッチ</h3>
+      <p>作者による試運転を基にした目安です。</p>
+      <div class="notch" role="table" aria-label="速度域別の推奨力行ノッチ">
+        <div class="row" role="row"><span class="k" role="rowheader">起動～<span class="lat">15</span> km/h程度</span><span class="bar" role="cell"><span class="fill" style="width:20%"></span><span class="v">P2</span></span></div>
+        <div class="row" role="row"><span class="k" role="rowheader"><span class="lat">15～100</span> km/h程度</span><span class="bar" role="cell"><span class="fill" style="width:50%"></span><span class="v">P5</span></span></div>
+        <div class="row" role="row"><span class="k" role="rowheader"><span class="lat">100～200</span> km/h程度</span><span class="bar" role="cell"><span class="fill" style="width:80%"></span><span class="v">P8</span></span></div>
+        <div class="row" role="row"><span class="k" role="rowheader"><span class="lat">200</span> km/h前後から巡航速度まで</span><span class="bar" role="cell"><span class="fill" style="width:100%"></span><span class="v">P10</span></span></div>
+        <div class="row" role="row"><span class="k" role="rowheader">高速巡航時</span><span class="bar" role="cell"><span class="fill range" style="width:80%"></span><span class="v">P6～P8</span></span></div>
+      </div>
+      <p class="note">棒の長さはノッチ段数（最大 P10）。高速巡航時は P6～P8 の範囲で適宜調整します。</p>
+      <p>上記はあくまで目安です。ATC信号現示、勾配、列車の速度及び運転時分に応じて適宜調整してください。</p>
+
+      <h3>通常区間と安中榛名～軽井沢間</h3>
+      <div class="notch-cmp">
+        <div>
+          <h4>通常区間</h4>
+          <ul><li>起動～15 km/h程度は P2</li><li>速度に応じて P5 → P8 → P10 と段階的に上げる</li></ul>
+        </div>
+        <div class="steep">
+          <h4>安中榛名～軽井沢間</h4>
+          <ul><li>最大30‰の急勾配が連続する</li><li>発車後 15 km/h程度から P10 を使用することを推奨</li></ul>
+        </div>
+      </div>
+      <p>安中榛名～軽井沢間では、通常の加速方法では十分な加速が得られず、遅延する場合があります。E2系N編成の登坂性能を存分に活用してください。</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>本線走行・速度管理</h2>
+    <div class="body">
+      <p>260信号現示区間では、240～255 km/h程度を巡航速度の目安とし、勾配や走行抵抗に応じて力行ノッチを調整してください。</p>
+      <p>ATC信号現示速度を超過するとATCブレーキが作動します。巡航時に不要なATCブレーキの作動と緩解を繰り返さないよう、適切な速度管理を行ってください。</p>
+      <p>また、本路線は勾配の変化が多く、特に軽井沢以西の下り勾配では、ノッチオフの状態でも速度が上昇する場合があります。</p>
+      <p>長野新幹線は、単に最大力行を維持していれば定時運転ができる路線ではありません。線形やATC信号現示の変化を把握し、適切に力行・惰行を使い分けることが重要です。</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>ATCによる減速・定時運転</h2>
+    <div class="body">
+      <p>本シナリオでは、2012年当時の実際の営業ダイヤを使用しています。</p>
+      <p>定時運転を行うためには、停車駅への進入や速度制限区間における減速を、基本的にATCによる自動ブレーキに任せる必要があります。</p>
+      <p>在来線の運転と同様に、速度制限や停車駅を見越して早い段階から手動ブレーキによる減速を行うと、遅延につながります。</p>
+      <p>ATC信号現示の低下に伴う自動減速、ATCブレーキ緩解後の再力行、停車駅進入時の確認扱いなど、アナログATC時代の新幹線特有の運転方法を意識してください。</p>
+    </div>
+  </div>
+
+  <div class="wrap art" id="confirm">
+    <h2>駅への進入・ATC確認扱い</h2>
+    <div class="body">
+      <p>停車駅への進入時に30信号が現示された場合は、以下の手順で運転してください。</p>
+      <ol class="steps">
+        <li><div>ATCブレーキによって 30 km/h以下まで減速する。</div></li>
+        <li><div>30 km/h以下になったことを確認し、<b>Space キー</b>を押す（ATC確認扱い）。</div></li>
+        <li><div>ATCブレーキの緩解を確認する。</div></li>
+        <li><div>必要に応じて低ノッチで再力行し、停止位置に接近する。</div></li>
+        <li><div>手動ブレーキによって所定の停止位置に停車する。</div></li>
+      </ol>
+      <div class="notice">
+        <p>30 km/hを超えている状態で確認扱いを行っても、ATCブレーキは緩解しません。</p>
+        <p>確認扱いを行わない場合はATCブレーキが継続し、停止位置より手前で列車が停止してしまいます。</p>
+      </div>
+      <p>確認扱い後は 30 km/hを超過しないよう注意し、残距離及び速度に応じて手動ブレーキを調整してください。停止直前にはブレーキを適宜緩め、滑らかな停車を心掛けてください。</p>
+      <p class="note">ATC確認扱いのキーは、BVE Trainsim の標準キー割り当てにおける Space キーです。キー割り当てを変更している場合は、各自の設定に読み替えてください。</p>
+    </div>
+  </div>
+
+  <div class="wrap art" id="beta">
+    <h2>ATCブレーキ作動時の注意<span class="sub">現β版固有の仕様</span></h2>
+    <div class="body">
+      <div class="notice">
+        <p class="h">ATCによる自動減速中は、ブレーキハンドルを緩解位置（B0）に</p>
+        <p>現β版では、ATCブレーキ作動中に手動ブレーキを使用すると、ATCによるブレーキ指令よりも運転者による手動ブレーキ指令が優先される挙動となっています。このため、手動ブレーキの段数によっては、本来ATCが要求するブレーキ力よりも弱いブレーキ力で減速する場合があります。</p>
+      </div>
+      <p>停車駅への進入時も、30信号に対する確認扱いを行い、ATCブレーキが緩解したことを確認してから、手動ブレーキによる停止位置の調整を行ってください。</p>
+      <p>本挙動については今後の改修を検討していますが、現β版では仕様とします。</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>その他</h2>
+    <div class="body">
+      <p>本シナリオでは、当時の営業ダイヤ、線形、車両性能及び保安装置の組み合わせによる運転をお楽しみいただけます。特に安中榛名～軽井沢間の急勾配や、各停車駅への多段ATC減速など、長野新幹線ならではの運転に挑戦していただければ幸いです。</p>
+      <p class="note">本ページは、同梱車両及び保安装置プラグインの挙動を基にした、本シナリオにおける推奨運転方法です。実際の新幹線における運転取扱いを示すものではありません。</p>
+    </div>
+  </div>
+</section>

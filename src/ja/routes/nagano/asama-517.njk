@@ -1,0 +1,61 @@
+---
+title: "あさま517号（2012年7月）"
+heading: "あさま517号"
+description: "長野新幹線 あさま517号（2012年7月、高崎始発）のシナリオ紹介。E2系0番台 N編成、高崎11:39発、停車駅、運転距離、特徴、スクリーンショット。"
+navKey: routes
+route: nagano
+crumb: [{ href: "/ja/routes/", label: "収録路線" }, { href: "/ja/routes/nagano/", label: "長野新幹線" }]
+lead: "長野新幹線　2012年7月　高崎始発"
+---
+{%- set sc = scenarios | find('id', 'asama-517') -%}
+{%- set rel = releases | find('scenario', sc.id) -%}
+<section class="sec first">
+  <div class="wrap art">
+    <h2>諸元<span class="sub">β版 Build {{ rel.build }}</span></h2>
+    <div class="body">
+      <table class="spec">
+        <tr><th>再現年代</th><td>{{ sc.era.ja }}</td></tr>
+        <tr><th>列車</th><td>{{ sc.name.ja }}（<span class="lat">{{ sc.trainNo }}</span>）</td></tr>
+        <tr><th>運転車両</th><td>{{ sc.vehicle.ja }}</td></tr>
+        <tr><th>運転区間</th><td>{{ sc.section.ja }}</td></tr>
+        <tr><th>運転開始</th><td>高崎 <span class="lat">{{ sc.departure }}</span> 発</td></tr>
+        <tr><th>停車駅</th><td>{% for id in sc.stops %}{{ (stations.nagano | find('id', id)).ja }}{% if not loop.last %}、{% endif %}{% endfor %}</td></tr>
+        <tr><th>運転距離</th><td>営業キロ <span class="lat">{{ sc.km }}</span> km（高崎～長野）／収録区間 約<span class="lat">{{ sc.recordedKm }}</span> km（長野新幹線車両センターまで）</td></tr>
+        <tr><th>保安装置</th><td>{{ sc.protection.ja }}</td></tr>
+        <tr><th>対応環境</th><td>{{ sc.env.ja }}</td></tr>
+        <tr><th>シナリオファイル</th><td><code>{{ sc.files.standard }}</code><br><code>{{ sc.files.lightue }}</code>（BveLightUE版）</td></tr>
+      </table>
+      <p class="note">{{ sc.startNote.ja }}</p>
+      <div class="btns" style="margin-top:24px">
+        <a class="btn pri" href="/ja/download/">ダウンロード</a>
+        <a class="btn" href="/ja/driving-guide/">運転指南</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec dark" aria-labelledby="ln">
+  <div class="wrap">
+    <h2 id="ln" class="h2">停車駅</h2>
+    {% set stops = sc.stops %}{% include "partials/line.njk" %}
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap art">
+    <h2>シナリオの特徴</h2>
+    <div class="body">
+      <ul>{% for f in sc.features.ja %}<li>{{ f }}</li>{% endfor %}</ul>
+      <p>停車駅への進入時には 30 信号に対する ATC 確認扱い（Space キー）が必要です。詳しくは<a href="/ja/driving-guide/">運転指南</a>をご覧ください。</p>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="ss">
+  <div class="wrap">
+    <h2 id="ss" class="h2">スクリーンショット</h2>
+    <div class="gal">
+      {%- for f in sc.images %}{% set g = gallery.items | find('file', f) %}
+      <figure><a href="/assets/img/screens/{{ f }}-1920.webp"><img src="/assets/img/screens/{{ f }}-960.webp" width="960" height="489" alt="{{ g.ja }}" loading="lazy" decoding="async"></a><figcaption>{{ g.ja }}</figcaption></figure>
+      {%- endfor %}
+    </div>
+    <p class="note" style="margin-top:16px">画像はすべて BVE Trainsim 6 の画面です。<a href="/ja/gallery/">ギャラリー</a></p>
+  </div>
+</section>

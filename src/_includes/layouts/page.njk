@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+<div class="ph">
+  <div class="wrap">
+    {%- if crumb %}<p class="crumb">{% for c in crumb %}<a href="{{ c.href }}">{{ c.label }}</a> / {% endfor %}</p>{% endif %}
+    <h1>{{ heading or title }}</h1>
+    {%- if lead %}<p class="lead">{{ lead | safe }}</p>{% endif %}
+  </div>
+</div>
+<div class="band" aria-hidden="true"></div>
+{{ content | safe }}

@@ -1,0 +1,117 @@
+---
+title: "ダウンロード"
+heading: "ダウンロード"
+description: "長野新幹線 あさま517号 β版のダウンロード、対応環境、必須外部データ Nagoya_Common、フォルダ構成、導入手順、通常版と BveLightUE 版の違い。"
+navKey: download
+route: nagano
+lead: "長野新幹線 あさま517号（2012年7月）β版"
+---
+{%- set rel = releases[0] -%}
+{%- set sc = scenarios | find('id', rel.scenario) -%}
+{%- set dl = rel.download.standard -%}
+<section class="sec first">
+  <div class="wrap sheet" style="border-top-color:var(--deep)">
+    <img class="led" src="/assets/img/led-asama-384.webp" width="384" height="244" alt="{{ sc.name.ja }}">
+    <div>
+      <h2>{{ sc.name.ja }}　{{ rel.version }}版</h2>
+      <p class="meta">Build {{ rel.build }}</p>
+      <table class="spec">
+        <tr><th>公開日</th><td>{{ rel.date | longDate('ja') }}{% if rel.status == 'planned' %}（予定）{% endif %}</td></tr>
+        <tr><th>対応環境</th><td>{{ sc.env.ja }}</td></tr>
+        <tr><th>ファイルサイズ</th><td>{% if dl.size %}{{ dl.size }}{% else %}<span class="tbd">未定</span>{% endif %}</td></tr>
+        <tr><th>SHA-256</th><td>{% if dl.sha256 %}<code>{{ dl.sha256 }}</code>{% else %}<span class="tbd">未定</span>{% endif %}</td></tr>
+      </table>
+    </div>
+    <div class="acts">
+      {%- if dl.url %}
+      <a class="btn pri" href="{{ dl.url }}">ダウンロード</a>
+      {%- else %}
+      <span class="btn pri" aria-disabled="true">{{ rel.date | longDate('ja') }}公開予定</span>
+      {%- endif %}
+      <a class="btn" href="/ja/terms/">利用条件</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="notice" role="note">
+      <p class="h">β版について</p>
+      <p>本データは開発途中のβ版です。一部の沿線景観、建築物、鉄道設備、駅構内、他列車等については、未実装・簡略化・暫定的な表現が含まれています。</p>
+      <p>2012年7月当時の長野新幹線の再現を目指していますが、当時の資料が十分に得られない箇所については、前後の年代の資料や現在の地理情報を参考に制作しているため、一部に年代の相違があります。また、実際の鉄道施設、列車運行、保安装置の挙動等を完全に再現するものではありません。</p>
+      <p>今後の開発に伴い、路線構造、ストラクチャ、ファイル構成等が大幅に変更される場合があります。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap art">
+    <h2>動作環境</h2>
+    <div class="body">
+      <table class="spec">
+        <tr><th>シミュレータ</th><td>BVE Trainsim 6（64bit）</td></tr>
+        <tr><th>メインメモリ</th><td>16 GB以上推奨</td></tr>
+        <tr><th>読み込み時のメモリ使用量</th><td>約5 GB</td></tr>
+        <tr><th>読み込み時間</th><td>約2～3分（環境によって異なります）</td></tr>
+      </table>
+      <p class="note" style="margin-top:12px">開発環境では BVE Trainsim 6 において、読み込みエラー0件での動作を確認しています。OpenBVE 及び BveLightUE については<a href="/ja/compatibility/">動作環境・互換性</a>をご覧ください。</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>必須外部データ<span class="sub">Nagoya_Common</span></h2>
+    <div class="body">
+      <p>別途、樽モト氏制作の共通ストラクチャセット「Nagoya_Common（なごこ）」が必要です。本データには同梱していません。</p>
+      <table class="spec">
+        <tr><th>配布元</th><td>樽見本巣運輸区<br><a href="{{ site.nagoyaCommon }}">{{ site.nagoyaCommon }}</a></td></tr>
+        <tr><th>使用箇所</th><td>駅のホーム屋根・部品、自動販売機、車止め等</td></tr>
+      </table>
+      <p style="margin-top:16px">本データは Structure フォルダから相対パス <code>..\..\Nagoya_Common\</code> で各種ストラクチャを参照しています。配置場所やフォルダ名が異なる場合、読み込み時にエラーが発生し、該当するストラクチャが表示されません。</p>
+      <p>Nagoya_Common の利用については、配布元の利用規約に従ってください。</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>導入手順</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><div>ダウンロードしたファイルを展開し、<code>Scenarios</code> フォルダの中身を、BVE の <code>Scenarios</code> フォルダへそのままコピーします。</div></li>
+        <li><div>配布元から Nagoya_Common を入手し、<code>JRE_Shinkansen</code> と同じ階層に配置します。</div></li>
+        <li><div>BVE Trainsim 6 を起動し、シナリオ選択画面から通常版または BveLightUE 版のシナリオを選びます。</div></li>
+      </ol>
+      <h3>フォルダ構成</h3>
+<pre class="tree">Scenarios\
+  ├ JRE_Shinkansen\
+  └ Nagoya_Common\</pre>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>通常版と BveLightUE 版</h2>
+    <div class="body">
+      <div class="cmp">
+        <div><h3>通常版</h3><p><code>{{ sc.files.standard }}</code></p><p style="margin-top:8px">通常の BVE Trainsim 6 で運転するためのシナリオです。</p></div>
+        <div><h3>BveLightUE 版</h3><p><code>{{ sc.files.lightue }}</code></p><p style="margin-top:8px">BveLightUE を使用するためのシナリオです。</p></div>
+      </div>
+      <p>通常版の霧の設定を使用すると、BveLightUE 環境では画面が真っ暗になる場合があるため、BveLightUE 版では霧に関する命令（トンネル内の暗転を含む）を無効化しています。</p>
+      <p>BveLightUE を使用しない場合は、通常版を選択してください。</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>運転車両・保安装置</h2>
+    <div class="body">
+      <p>本データには、F81Tec200氏制作のE2系新幹線電車N編成の車両データを、作者の許可を得た上で同梱しています。</p>
+      <p>保安装置には s520氏制作の ATCFS を使用しています。ATCFS は 32bit プラグインであるため、magicant氏制作の bve-plugin-bridge を使用し、64bit 版の BVE Trainsim 6 から動作させています。</p>
+      <p>各プラグインの詳細及び利用条件については、車両フォルダ内の <code>LICENSE_ATCFS.txt</code>、<code>LICENSE_bve-plugin-bridge.txt</code> 及び同梱の説明書を参照してください。</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>ご利用の前に</h2>
+    <div class="body">
+      <p>本データのご利用にあたっては<a href="/ja/terms/">利用条件</a>をご確認ください。β版では、改造データ・パッチ等の公開について制限があります。</p>
+      <p>運転方法は<a href="/ja/driving-guide/">運転指南</a>をご覧ください。</p>
+    </div>
+  </div>
+</section>

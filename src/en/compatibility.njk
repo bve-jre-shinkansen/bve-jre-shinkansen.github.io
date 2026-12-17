@@ -1,0 +1,50 @@
+---
+title: "Compatibility"
+heading: "Compatibility"
+description: "Using the route data with BVE Trainsim 6 (the supported simulator), OpenBVE and BveLightUE."
+navKey: compat
+lead: "The supported simulator is BVE Trainsim 6 (64-bit)."
+---
+{%- set sc = scenarios[0] -%}
+<section class="sec first">
+  <div class="wrap">
+    <div class="env">
+      <div><h2>BVE Trainsim 6</h2><span class="lv ok">Supported</span></div>
+      <div class="body">
+        <table class="spec">
+          <tr><th>Simulator</th><td>BVE Trainsim 6 (64-bit)</td></tr>
+          <tr><th>Memory</th><td>16 GB or more recommended</td></tr>
+          <tr><th>Memory use while loading</th><td>Approx. 5 GB</td></tr>
+          <tr><th>Loading time</th><td>Approx. 2–3 minutes (varies by system)</td></tr>
+          <tr><th>Scenario</th><td><code>{{ sc.files.standard }}</code></td></tr>
+        </table>
+        <p style="margin-top:16px">The data loads with zero errors in BVE Trainsim 6 on the development system.</p>
+        <p>The route is relatively long and uses a large number of scenery objects and textures. To reduce memory use, the distributed textures are mainly in DDS format.</p>
+        <p>The ATCFS train protection plugin is 32-bit, so it runs in 64-bit BVE Trainsim 6 through bve-plugin-bridge.</p>
+      </div>
+    </div>
+
+    <div class="env">
+      <div><h2>OpenBVE</h2><span class="lv">Permitted, not guaranteed</span></div>
+      <div class="body">
+        <p>You may use this data through OpenBVE’s BVE5/6 route loading feature.</p>
+        <p>However, full compatibility is not guaranteed — including route loading, drawing commands, the behaviour of AI-controlled trains, and the train protection system.</p>
+        <p>Use with OpenBVE is at your own discretion and risk.</p>
+      </div>
+    </div>
+
+    <div class="env">
+      <div><h2>BveLightUE</h2><span class="lv">Permitted, dedicated scenario</span></div>
+      <div class="body">
+        <p>You may drive with BveLightUE and publish footage made with it. When using BveLightUE, the dedicated scenario is recommended.</p>
+        <table class="spec">
+          <tr><th>Dedicated scenario</th><td><code>{{ sc.files.lightue }}</code></td></tr>
+          <tr><th>Difference</th><td>Fog commands disabled, including the darkening inside tunnels</td></tr>
+        </table>
+        <p style="margin-top:16px">With the fog settings of the standard scenario, the screen can go completely dark under BveLightUE. If you are not using BveLightUE, choose the standard scenario.</p>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:24px">Operation in other environments has not been tested. For publishing screenshots and videos made with OpenBVE or BveLightUE, see the <a href="/en/terms/">Terms of Use</a>.</p>
+  </div>
+</section>

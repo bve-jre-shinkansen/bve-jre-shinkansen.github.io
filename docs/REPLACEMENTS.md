@@ -1,0 +1,41 @@
+# 差し替え箇所一覧
+
+公開前・公開時に確認または差し替えが必要な箇所です。サイト上では未確定の値を点線枠の「未定／TBD」で表示しています。
+
+## 公開時に必ず入れるもの
+
+| 項目 | 場所 | 現在の値 |
+|---|---|---|
+| ダウンロード URL | `src/_data/releases.json` → `download.standard.url` | `null`（ボタンは「2026年12月24日公開予定」の無効表示） |
+| ファイルサイズ | 同 `download.standard.size` | `null`（未定） |
+| SHA-256 | 同 `download.standard.sha256` | `null`（未定） |
+| 公開状態 | 同 `status` | `planned`。公開したら `released` に（お知らせ・更新履歴の文言が「公開しました」に変わる） |
+| 公開 URL | `src/_data/site.json` → `url` | `https://simasima2026.github.io/bve-jre-shinkansen-web`（リポジトリ simasima2026/bve-jre-shinkansen-web） |
+
+## 内容の確認をお願いしたいもの
+
+| 項目 | 場所 | 内容 |
+|---|---|---|
+| 駅の営業キロ | `src/_data/stations.json` | 18.5 / 41.8 / 59.4 / 84.2 は README に記載がなく、一般公表値（東京起点の差）を使用。路線図の駅位置もこの値で決まる |
+| N編成の紺 | `src/assets/css/site.css` `--livery-e2n-navy: #1A2B5D` | スクリーンショットから採色。候補色5色には含まれない |
+| 上越新幹線の色 | `site.css` `--route-joetsu` | 仮に 200系の `#008000` |
+| 制作協力の分野の説明 | `src/ja/contribute.njk` ほか | 表の右列（各分野の例）は依頼書の分野名から補った説明 |
+| ATC 現示の例 | `src/en/driving-guide.njk`「About the ATC」 | 英語版のみ、アナログATCの仕組みの説明として 260/240/210/160/110/30 km/h の例を追加（ATCFS 設定の現示値に基づく） |
+
+## 画像
+
+| 項目 | 場所 | 内容 |
+|---|---|---|
+| スクリーンショット | `src/assets/img/screens/` | 提供の8枚（NC と長野新幹線車両センターは同一画像のため1枚）。BVE のタイトルバーを切り落として WebP 化 |
+| LED 表示「あさま」 | `src/assets/img/led-asama.webp`, `led-asama-384.webp` | 提供画像の上半分（表示器部分）を切り出し |
+| OGP 画像 | `src/assets/img/og-default.jpg` | 軽井沢の画面から 1200×630 で切り出し |
+| ファビコン | `src/assets/img/favicon.svg` | 仮（チャコール地に赤帯と紺）。差し替え可 |
+| ギャラリーの未提供分類 | `src/_data/gallery.json` | 上越新幹線・制作過程・BveLightUE・OpenBVE の画像はまだない（選ぶと「まだありません」と表示） |
+
+## 将来追加するもの
+
+| 項目 | 場所 |
+|---|---|
+| 広告・アフィリエイト | `site.json` の `ads.enabled`、`src/_includes/partials/ad-slot.njk` |
+| 独自ドメイン | `src/static/CNAME` を作成、`deploy.yml` の `PATH_PREFIX` を `/` に |
+| フォントの自前ホスト | `site.json` の `fonts` を自前の CSS に差し替え（現在は jsDelivr） |

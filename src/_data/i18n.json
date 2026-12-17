@@ -1,0 +1,50 @@
+{
+  "ja": {
+    "langName": "日本語",
+    "skip": "本文へ移動",
+    "menu": "メニュー",
+    "nav": [
+      { "key": "routes", "href": "/ja/routes/", "label": "収録路線" },
+      { "key": "download", "href": "/ja/download/", "label": "ダウンロード" },
+      { "key": "guide", "href": "/ja/driving-guide/", "label": "運転指南" },
+      { "key": "compat", "href": "/ja/compatibility/", "label": "動作環境" },
+      { "key": "dev", "href": "/ja/development/", "label": "制作について" },
+      { "key": "gallery", "href": "/ja/gallery/", "label": "ギャラリー" }
+    ],
+    "subnav": [
+      { "key": "contribute", "href": "/ja/contribute/", "label": "制作協力" },
+      { "key": "terms", "href": "/ja/terms/", "label": "利用条件" },
+      { "key": "credits", "href": "/ja/credits/", "label": "クレジット・謝辞" },
+      { "key": "changelog", "href": "/ja/changelog/", "label": "更新履歴" }
+    ],
+    "disclaimer": "本サイト及び本データは、実在する鉄道を題材とした個人制作の非公式プロジェクトです。鉄道事業者及び関係各社とは一切関係ありません。",
+    "author": "作者",
+    "screen": "BVE Trainsim 6 画面",
+    "tbd": "未定",
+    "langSwitch": "言語"
+  },
+  "en": {
+    "langName": "English",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "nav": [
+      { "key": "routes", "href": "/en/routes/", "label": "Routes" },
+      { "key": "download", "href": "/en/download/", "label": "Download" },
+      { "key": "guide", "href": "/en/driving-guide/", "label": "Driving Guide" },
+      { "key": "compat", "href": "/en/compatibility/", "label": "Compatibility" },
+      { "key": "dev", "href": "/en/development/", "label": "Development" },
+      { "key": "gallery", "href": "/en/gallery/", "label": "Gallery" }
+    ],
+    "subnav": [
+      { "key": "contribute", "href": "/en/contribute/", "label": "Contribute" },
+      { "key": "terms", "href": "/en/terms/", "label": "Terms of Use" },
+      { "key": "credits", "href": "/en/credits/", "label": "Credits" },
+      { "key": "changelog", "href": "/en/changelog/", "label": "Changelog" }
+    ],
+    "disclaimer": "This website and the route data are an unofficial personal project based on real railways. They are not affiliated with any railway operator or related company.",
+    "author": "Author",
+    "screen": "BVE Trainsim 6 screenshot",
+    "tbd": "TBD",
+    "langSwitch": "Language"
+  }
+}

@@ -1,0 +1,92 @@
+---
+title: "Development"
+heading: "Development"
+description: "The project’s approach — alignment based on Shinkansen construction records, GSI and OpenStreetMap geographic data, individually modelled lineside buildings, conventional lines and freight, AI-assisted production, and the BveDevBridge tool."
+navKey: dev
+route: nagano
+lead: "Building one period of railway history as a single space, from the alignment to the towns along the line."
+---
+<section class="sec first">
+  <div class="wrap art">
+    <h2>Approach</h2>
+    <div class="body">
+      <p>Alignment, terrain, stations, railway equipment, the towns along the line, passing trains, the timetable and sound: the project builds these as a single space, aiming to recreate one period of railway history as a whole.</p>
+      <p>On a high-speed line like the Shinkansen, even a small difference in alignment, the rise and fall of the land, or the position of a distant building can change what you see from the cab.</p>
+      <p>However long the route, every element is treated with care, so that driving it feels like travelling along the real line. That is the basic principle of this project.</p>
+    </div>
+  </div>
+</section>
+<div class="wrap sec">
+  {% set file = "sakudaira" %}{% set alt = "An E2 series N set at Sakudaira platform 1 under the green steel roof" %}{% set cap = "Sakudaira" %}{% set cls = "wide" %}{% set sizes = "100vw" %}{% include "partials/fig.njk" %}
+</div>
+<section class="sec">
+  <div class="wrap art">
+    <h2>Alignment</h2>
+    <div class="body">
+      <p>The base alignment is built from construction records (<span lang="ja">工事誌</span>) and other documents produced when the Shinkansen was built.</p>
+      <p>Curve radius, gradient, transition curves, cant and so on follow the available sources as closely as possible.</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>Terrain and geography</h2>
+    <div class="body">
+      <p>Geographic information, elevation data and aerial photographs from the Geospatial Information Authority of Japan (GSI), together with OpenStreetMap, are matched to the alignment to recreate the terrain and lineside scenery over a wide area.</p>
+      <p>The alignment in BVE does not match real-world coordinates exactly. Adjustments are made to work around gaps in the sources and the limits of the simulator.</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>Lineside buildings</h2>
+    <div class="body">
+      <p>Rather than simply placing generic scenery objects, the project researches the shape, size and position of real buildings wherever possible and models them individually.</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>Other trains</h2>
+    <div class="body">
+      <p>The railways seen from a Shinkansen window are an important part of the scenery of their time.</p>
+      <p>Beyond the Shinkansen itself, the project is creating and placing parallel conventional-line trains, private regional railways, freight trains and vehicles stabled at depots.</p>
+      <p>Train types, liveries, formations and services are researched where possible, aiming to recreate the railway scenery of 2012.</p>
+    </div>
+  </div>
+</section>
+<div class="wrap sec">
+  {% set file = "nagano-depot" %}{% set alt = "E2 series N sets lined up at the Nagano Shinkansen Depot" %}{% set cap = "Nagano Shinkansen Depot" %}{% set cls = "" %}{% set sizes = "(max-width:860px) 100vw, 66vw" %}{% include "partials/fig.njk" %}
+</div>
+<section class="sec">
+  <div class="wrap art">
+    <h2>Use of AI</h2>
+    <div class="body">
+      <p>Generative AI and AI agents — including ChatGPT, Claude, Codex and Muse — are part of the production process. They are mainly used for:</p>
+      <ul>
+        <li>Researching lineside facilities and rolling stock</li>
+        <li>Modelling scenery objects and creating textures</li>
+        <li>Creating and editing route data and object placement data</li>
+        <li>Data processing and developing production tools</li>
+        <li>Static checks, testing in BVE, and fixing bugs</li>
+      </ul>
+      <p>AI-produced work is combined with data the author creates directly, under the author’s design direction and supervision.</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>BveDevBridge</h2>
+    <div class="body">
+      <p>To make production and testing more efficient, the author develops and uses BveDevBridge, a tool for operating BVE.</p>
+      <p><a class="btn" href="{{ site.bveDevBridge }}">GitHub: simasima2026/BveDevBridge</a></p>
+      <p>You do not need BveDevBridge to drive the route.</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>What comes next</h2>
+    <div class="body">
+      <p>Plans include extending the route onto the Joetsu Shinkansen and adding more timetables, trains and scenarios. No dates have been set.</p>
+      <p>If you would like to take part, see <a href="/en/contribute/">Contribute</a>.</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>Credits and acknowledgements</h2>
+    <div class="body">
+      <p>The creators, licenses and sources of the assets used in this route data, and our thanks to the people who provided technical guidance and reference material.</p>
+      <p><a class="btn" href="/en/credits/">View credits</a></p>
+    </div>
+  </div>
+</section>

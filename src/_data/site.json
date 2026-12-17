@@ -1,0 +1,22 @@
+{
+  "name": "BVE JRE Shinkansen Project",
+  "url": "https://simasima2026.github.io/bve-jre-shinkansen-web",
+  "_url_note": "【差し替え】公開URL（末尾スラッシュなし）。OGP・canonical・sitemap に使う。独自ドメインに移行したらここを変更。",
+  "author": "simao",
+  "email": "bvehokuriku@gmail.com",
+  "x": "BVE_HokurikuE7",
+  "bveDevBridge": "https://github.com/simasima2026/BveDevBridge",
+  "nagoyaCommon": "https://moffbarrel.stars.ne.jp/Nagoya_Common.html",
+  "ogImage": "/assets/img/og-default.jpg",
+  "ads": {
+    "enabled": false,
+    "_note": "広告・アフィリエイトを入れる時に true にし、src/_includes/partials/ad-slot.njk を編集する。"
+  },
+  "fonts": [
+    "https://cdn.jsdelivr.net/npm/@fontsource/biz-udpgothic@5/400.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource/biz-udpgothic@5/700.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource/shippori-mincho-b1@5/800.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/600.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/700.css"
+  ]
+}

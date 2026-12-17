@@ -1,0 +1,92 @@
+---
+title: "制作について"
+heading: "制作について"
+description: "制作理念、工事誌に基づく線形、国土地理院とOpenStreetMapの地理情報、実在する沿線建築物のモデリング、在来線・貨物列車の再現、AIを活用した制作工程、制作支援ツール BveDevBridge。"
+navKey: dev
+route: nagano
+lead: "ある時代の鉄道を、線形から沿線の街並みまで一つの空間として構築する。"
+---
+<section class="sec first">
+  <div class="wrap art">
+    <h2>制作理念</h2>
+    <div class="body">
+      <p>線形、地形、駅、鉄道設備、沿線の街並み、行き交う列車、ダイヤ、音声。それらを一つの空間として構築し、ある時代の鉄道を総合的に再現することを目指しています。</p>
+      <p>新幹線という高速鉄道においては、一見するとわずかな線形の違いや地形の起伏、遠方の建築物の配置であっても、運転台から受ける印象を大きく左右します。</p>
+      <p>長大な路線であっても、可能な限り一つ一つの要素を大切にし、実際の沿線を走行していると感じられるデータを制作すること。それが本プロジェクトの基本方針です。</p>
+    </div>
+  </div>
+</section>
+<div class="wrap sec">
+  {% set file = "sakudaira" %}{% set alt = "佐久平駅1番線に停車するE2系N編成。緑色の鉄骨屋根の下、車体側面が奥へ続いている" %}{% set cap = "佐久平" %}{% set cls = "wide" %}{% set sizes = "100vw" %}{% include "partials/fig.njk" %}
+</div>
+<section class="sec">
+  <div class="wrap art">
+    <h2>線形</h2>
+    <div class="body">
+      <p>本データの基本線形は、新幹線建設時の工事誌等の資料を基に制作しています。</p>
+      <p>曲線半径、勾配、緩和曲線、カント等について、入手可能な資料を最大限に活用し、可能な限り実際の線形に近づけています。</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>地形・地理情報</h2>
+    <div class="body">
+      <p>国土地理院の地理情報、標高データ、空中写真、OpenStreetMap 等を活用し、線形と実際の地理情報を対応させることで、広範囲にわたる地形及び沿線景観の再現を進めています。</p>
+      <p>一方、BVE 上での線形と実際の地理座標は完全に一致するものではなく、資料の制約やシミュレータの仕様に応じた調整も行っています。</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>沿線の建築物</h2>
+    <div class="body">
+      <p>沿線の建築物についても、単なる汎用ストラクチャの配置にとどまらず、可能な範囲で実在する建築物の形状、規模、位置を調査し、個別のストラクチャとして制作しています。</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>鉄道車両・他列車</h2>
+    <div class="body">
+      <p>新幹線の車窓から見える鉄道もまた、その時代の風景を構成する重要な要素です。</p>
+      <p>本プロジェクトでは、新幹線車両のみならず、並行する在来線、地方私鉄、貨物列車、車両基地の留置車両等についても制作・配置を進めています。</p>
+      <p>可能な限り当時の車両形式、塗装、編成及び運行状況を調査し、2012年当時の鉄道風景を再現することを目指しています。</p>
+    </div>
+  </div>
+</section>
+<div class="wrap sec">
+  {% set file = "nagano-depot" %}{% set alt = "長野新幹線車両センターの着発線に並ぶE2系N編成" %}{% set cap = "長野新幹線車両センター" %}{% include "partials/fig.njk" %}
+</div>
+<section class="sec">
+  <div class="wrap art">
+    <h2>AIの利用</h2>
+    <div class="body">
+      <p>本データの制作には、ChatGPT、Claude、Codex、Muse 等の生成AI及びAIエージェントを活用しています。主な利用範囲は以下のとおりです。</p>
+      <ul>
+        <li>沿線施設及び鉄道車両に関する資料調査</li>
+        <li>ストラクチャのモデリング及びテクスチャ制作</li>
+        <li>路線データ及びストラクチャ配置データの作成・編集</li>
+        <li>データ処理及び制作支援ツールの開発</li>
+        <li>静的検査、BVE実機での動作確認及び不具合修正</li>
+      </ul>
+      <p>AIによる制作物と作者が直接制作したデータを組み合わせ、作者の設計方針及び監修の下で制作を進めています。</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>BveDevBridge</h2>
+    <div class="body">
+      <p>制作及び動作確認の効率化を目的として、BVE 操作支援ツール「BveDevBridge」を開発・活用しています。</p>
+      <p><a class="btn" href="{{ site.bveDevBridge }}">GitHub: simasima2026/BveDevBridge</a></p>
+      <p>なお、本データを通常どおり運転するために BveDevBridge を導入する必要はありません。</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>今後の展望</h2>
+    <div class="body">
+      <p>将来的には上越新幹線への収録区間の拡大、複数のダイヤ・車両・シナリオの追加を予定しています。公開時期は未定です。</p>
+      <p>制作への参加については<a href="/ja/contribute/">制作協力</a>をご覧ください。</p>
+    </div>
+  </div>
+  <div class="wrap art">
+    <h2>クレジット・謝辞</h2>
+    <div class="body">
+      <p>本データで使用している素材の制作者・ライセンス・出典と、技術指導や資料提供をいただいた方々への謝辞を掲載しています。</p>
+      <p><a class="btn" href="/ja/credits/">クレジット・謝辞を見る</a></p>
+    </div>
+  </div>
+</section>

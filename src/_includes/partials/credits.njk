@@ -1,0 +1,33 @@
+{%- set C = credits -%}
+<section class="sec first">
+  <div class="wrap">
+    <p>{{ '本データの制作にあたり、以下の素材及びデータを使用しています（敬称略）。各素材の原文 ReadMe を、配布データの「素材のReadMe」フォルダに同梱しています。' if lang == 'ja' else 'The following assets and data are used in this route data (honorifics omitted). The original ReadMe of each asset is included in the “素材のReadMe” (asset ReadMe) folder of the download.' }}</p>
+  </div>
+  {%- for sec in C.sections %}
+  <div class="wrap" style="margin-top:48px">
+    <h2 class="h2">{{ sec.title[lang] }}</h2>
+    <div class="cr">
+      {%- for it in sec.items %}
+      <div class="item">
+        <h3>{{ it.name | t(lang) }}</h3>
+        <dl>
+          {%- for ln in it.lines %}
+          <dt>{{ C.labels[ln[0]][lang] }}</dt><dd>{% set v = ln[1] | t(lang) %}{% if v.startsWith('http') %}<a href="{{ v }}">{{ v }}</a>{% else %}{{ v }}{% endif %}</dd>
+          {%- endfor %}
+        </dl>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endfor %}
+</section>
+<section class="sec alt" aria-labelledby="thx">
+  <div class="wrap art">
+    <h2 id="thx">{{ '謝辞' if lang == 'ja' else 'Acknowledgements' }}</h2>
+    <div class="body">
+      <p>{{ '本プロジェクトの制作にあたり、以下の皆様には技術指導、資料提供等、多大なるご協力をいただきました。' if lang == 'ja' else 'The following people provided invaluable support for this project, including technical guidance and reference material.' }}</p>
+      <ul class="thanks">{% for n in C.thanks %}<li>{{ n }}{{ ' 様' if lang == 'ja' else '' }}</li>{% endfor %}</ul>
+      <p>{{ 'また、貴重な長野新幹線時代の車内放送音源の使用を快諾してくださったおりはら様、各種素材及び制作支援ツールの制作者の皆様にも、この場を借りて厚く御礼申し上げます。' if lang == 'ja' else 'We would also like to thank おりはら (Orihara) for generously allowing us to use valuable on-board announcement recordings from the Nagano Shinkansen era, and the creators of all the assets and development tools used in this project.' }}</p>
+    </div>
+  </div>
+</section>

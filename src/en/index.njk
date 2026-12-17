@@ -1,0 +1,83 @@
+---
+layout: layouts/base.njk
+title: "Nagano Shinkansen Asama 517 — Route Data for BVE Trainsim"
+description: "A personal project recreating the July 2012 Nagano Shinkansen in BVE Trainsim 6, including rolling stock, alignment, terrain, lineside scenery, timetable and train protection. The first beta, Asama 517, is planned for 24 December 2026."
+navKey: home
+---
+{%- set sc = scenarios | find('id', 'asama-517') -%}
+{%- set rel = releases[0] -%}
+<section class="hero" aria-labelledby="ttl">
+  <div class="info">
+    <p class="catch">Over the Usui Pass to Nagano.</p>
+    <div class="stack">
+      <p class="kicker">Route Data for BVE Trainsim 6<br>Nagano Shinkansen, July 2012, E2 series N set</p>
+      <dl>
+        <dt>Run</dt><dd>Takasaki <span class="lat">11:39</span> → Nagano</dd>
+        <dt>Stops</dt><dd>Annaka-Haruna, Karuizawa, Sakudaira, Ueda</dd>
+      </dl>
+      <p class="beta">Beta planned for {{ rel.date | longDate('en') }}</p>
+    </div>
+  </div>
+  <div class="photo"><span class="cap">Karuizawa — BVE Trainsim 6 screenshot</span><img src="/assets/img/screens/karuizawa-1920.webp" srcset="/assets/img/screens/karuizawa-960.webp 960w, /assets/img/screens/karuizawa-1920.webp 1920w" sizes="(max-width:860px) 100vw, 60vw" width="1916" height="978" alt="Front view of an E2 series N set arriving at Karuizawa" fetchpriority="high"></div>
+  <h1 id="ttl"><img src="/assets/img/led-asama.webp" width="768" height="488" alt="Asama"><span class="no"><span class="lat">{{ sc.trainNo }}</span>Starting at Takasaki, bound for Nagano</span></h1>
+</section>
+<div class="band" aria-hidden="true"></div>
+<div class="figs-wrap"><dl class="figs wrap">
+  <div><dt>Period</dt><dd>{{ sc.eraShort }}</dd></div>
+  <div><dt>Train</dt><dd>{{ sc.vehicleShort }}</dd></div>
+  <div><dt>Operating distance</dt><dd>{{ sc.km }}<small>km</small></dd></div>
+  <div><dt>Recorded route</dt><dd>approx. {{ sc.recordedKm }}<small>km</small></dd></div>
+  <div><dt>Simulator</dt><dd>BVE 6<small> (64-bit)</small></dd></div>
+</dl></div>
+
+<section class="about" aria-labelledby="ab">
+  <div class="t">
+    <h2 id="ab">About the project</h2>
+    <p>BVE JRE Shinkansen Project recreates the Nagano and Joetsu Shinkansen of the past in BVE Trainsim, covering the rolling stock, alignment, terrain, lineside scenery, timetable and train protection system.</p>
+    <p>The first release is a beta of Asama 517, an E2 series N set service on the Nagano Shinkansen in July 2012. Future plans include extending the route onto the Joetsu Shinkansen and adding more timetables, trains and scenarios.</p>
+    <p><a href="/en/development/">How it is made</a></p>
+  </div>
+  {% set file = "annaka" %}{% set alt = "Annaka-Haruna station next to a tunnel portal, with an E2 emerging from the tunnel" %}{% set cap = "Annaka-Haruna" %}{% set cls = "" %}{% include "partials/fig.njk" %}
+</section>
+
+<div class="wrap sec">
+  {% include "partials/sheet.njk" %}
+</div>
+
+<section class="sec dark" aria-labelledby="ln">
+  <div class="wrap">
+    <h2 id="ln" class="h2">Route: Takasaki – Nagano Shinkansen Depot</h2>
+    {% set stops = sc.stops %}{% include "partials/line.njk" %}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rt">
+  <div class="wrap">
+    <h2 id="rt" class="h2">Routes</h2>
+    {%- for r in routes %}
+    <div class="rrow" style="--c:{{ r.accent }}">
+      <h3>{{ r.name.en }}<span class="en">{{ r.name.ja }}</span></h3>
+      <p>{{ r.summary.en }}</p>
+      <p class="st">{% if r.status == 'beta' %}Beta planned for {{ rel.date | dotDate }}<br><a href="/en/routes/{{ r.id }}/">Route and scenarios</a>{% else %}In development<br><a href="/en/routes/{{ r.id }}/">Status</a>{% endif %}</p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="nw">
+  <div class="wrap two">
+    <div>
+      <h2 id="nw" class="h2">News</h2>
+      <ul class="news">
+        {%- for r in releases %}
+        <li><time datetime="{{ r.date }}">{{ r.date | dotDate }}</time><span>Nagano Shinkansen {{ (scenarios | find('id', r.scenario)).name.en }} beta {{ 'is planned for release' if r.status == 'planned' else 'released' }}. <a href="/en/changelog/">Changelog</a></span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="h2">Before you drive</h2>
+      <p>When approaching a station stop you will need to acknowledge the 30 km/h ATC signal with the Space key. If this is your first time, please read the <a href="/en/driving-guide/">Driving Guide</a>.</p>
+      <p>You also need the shared scenery set Nagoya_Common, which is distributed separately. <a href="/en/download/">Download and installation</a></p>
+    </div>
+  </div>
+</section>

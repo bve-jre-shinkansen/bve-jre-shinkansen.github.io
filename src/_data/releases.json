@@ -1,0 +1,31 @@
+[
+  {
+    "_note": "最新のリリースを先頭に追加する。未確定の値は null（サイト上は「未定／TBD」と表示）。",
+    "scenario": "asama-517",
+    "version": "β",
+    "build": "2026-12-16",
+    "date": "2026-12-24",
+    "status": "planned",
+    "download": {
+      "standard": { "url": null, "size": null, "sha256": null },
+      "_note": "【差し替え】url・size・sha256 は公開時に記入。null の間はボタンが無効表示になる。"
+    },
+    "added": {
+      "ja": ["長野新幹線 あさま517号（2012年7月、高崎始発）β版を公開。", "通常版シナリオと BveLightUE 版シナリオを収録。"],
+      "en": ["First beta release of Nagano Shinkansen Asama 517 (July 2012, starting at Takasaki).", "Includes the standard scenario and a BveLightUE scenario."]
+    },
+    "fixed": { "ja": [], "en": [] },
+    "known": {
+      "ja": [
+        "一部の沿線景観、建築物、鉄道設備、駅構内、他列車等に、未実装・簡略化・暫定的な表現が含まれています。",
+        "資料が十分に得られない箇所は前後の年代の資料や現在の地理情報を参考にしているため、一部に年代の相違があります。",
+        "ATCブレーキ作動中に手動ブレーキを使用すると、手動ブレーキ指令が優先されます（運転指南を参照）。"
+      ],
+      "en": [
+        "Some lineside scenery, buildings, railway equipment, station areas and AI-controlled trains are missing, simplified or provisional.",
+        "Where sources from 2012 could not be found, material from nearby years and present-day geographic data was used, so some details do not match the period.",
+        "If you use the service brake while the ATC brake is applied, the driver’s brake command takes priority (see the Driving Guide)."
+      ]
+    }
+  }
+]

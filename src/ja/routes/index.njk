@@ -1,0 +1,25 @@
+---
+title: "収録路線"
+heading: "収録路線"
+description: "BVE JRE Shinkansen Project が収録する路線と、路線ごとのシナリオの一覧。長野新幹線（あさま517号 β版）と、開発中の上越新幹線。"
+lead: "路線ごとに、収録しているシナリオを掲載しています。"
+navKey: routes
+---
+<div class="wrap sec first">
+  {%- for r in routes %}
+  <div class="rrow" style="--c:{{ r.accent }}">
+    <h2>{{ r.name.ja }}<span class="en">{{ r.name.en | upper }}</span></h2>
+    <div>
+      <p>{{ r.summary.ja }}</p>
+      {%- if r.scenarios.length %}
+      <ul style="margin:16px 0 0;padding-left:1.2em">
+        {%- for id in r.scenarios %}{% set s = scenarios | find('id', id) %}
+        <li><a href="/ja/routes/{{ r.id }}/{{ s.id }}/">{{ s.name.ja }}</a>（{{ s.era.ja }}、{{ s.vehicle.ja }}）</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+    <p class="st">{% if r.status == 'beta' %}β版公開予定<br><a href="/ja/routes/{{ r.id }}/">{{ r.name.ja }}のページ</a>{% else %}開発中<br><a href="/ja/routes/{{ r.id }}/">開発状況</a>{% endif %}</p>
+  </div>
+  {%- endfor %}
+</div>

@@ -1,0 +1,58 @@
+{
+  "_note": "km は高崎起点の営業キロ。【要確認】README に記載がないため一般公表値を使用。depot は収録終端（約128 km、README 記載）。",
+  "nagano": [
+    {
+      "id": "takasaki",
+      "ja": "高崎",
+      "en": "Takasaki",
+      "km": 0.0,
+      "label": "0.0"
+    },
+    {
+      "id": "annaka",
+      "ja": "安中榛名",
+      "en": "Annaka-Haruna",
+      "km": 18.5,
+      "label": "18.5"
+    },
+    {
+      "id": "karuizawa",
+      "ja": "軽井沢",
+      "en": "Karuizawa",
+      "km": 41.8,
+      "label": "41.8"
+    },
+    {
+      "id": "sakudaira",
+      "ja": "佐久平",
+      "en": "Sakudaira",
+      "km": 59.4,
+      "label": "59.4"
+    },
+    {
+      "id": "ueda",
+      "ja": "上田",
+      "en": "Ueda",
+      "km": 84.2,
+      "label": "84.2"
+    },
+    {
+      "id": "nagano",
+      "ja": "長野",
+      "en": "Nagano",
+      "km": 117.4,
+      "label": "117.4"
+    },
+    {
+      "id": "depot",
+      "ja": "長野新幹線車両センター",
+      "jaShort": "車両センター",
+      "en": "Nagano Shinkansen Depot",
+      "enShort": "Depot",
+      "km": 128,
+      "approx": true,
+      "depot": true,
+      "label": "128"
+    }
+  ]
+}

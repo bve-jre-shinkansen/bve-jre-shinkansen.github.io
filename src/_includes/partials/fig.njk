@@ -1,0 +1,5 @@
+{#- 画像。file = screens のベース名, alt, cap, cls, eager -#}
+<figure class="fig {{ cls }}">
+  <img src="/assets/img/screens/{{ file }}-1920.webp" srcset="/assets/img/screens/{{ file }}-960.webp 960w, /assets/img/screens/{{ file }}-1920.webp 1920w" sizes="{{ sizes or '(max-width:860px) 100vw, 66vw' }}" width="1916" height="978" alt="{{ alt }}"{% if not eager %} loading="lazy" decoding="async"{% else %} fetchpriority="high"{% endif %}>
+  {%- if cap %}<figcaption>{{ cap }}{{ '　' if lang == 'ja' else ' — ' }}{{ i18n[lang].screen }}</figcaption>{% endif %}
+</figure>

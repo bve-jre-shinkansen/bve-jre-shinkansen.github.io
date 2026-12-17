@@ -1,0 +1,16 @@
+<section class="sec first">
+  <div class="wrap">
+    {%- for r in releases %}{% set s = scenarios | find('id', r.scenario) %}
+    <article class="rel">
+      <h2>{{ s.name[lang] }} {{ r.version }}<span style="font-size:.6em;margin-left:12px">Build {{ r.build }}</span></h2>
+      <p class="meta">{{ '公開日' if lang == 'ja' else 'Release date' }}: <time datetime="{{ r.date }}">{{ r.date | longDate(lang) }}</time>{% if r.status == 'planned' %}{{ '（予定）' if lang == 'ja' else ' (planned)' }}{% endif %}</p>
+      <h3>{{ '追加内容' if lang == 'ja' else 'Added' }}</h3>
+      {% if r.added[lang].length %}<ul>{% for x in r.added[lang] %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p class="none">{{ 'なし' if lang == 'ja' else 'None' }}</p>{% endif %}
+      <h3>{{ '修正内容' if lang == 'ja' else 'Fixed' }}</h3>
+      {% if r.fixed[lang].length %}<ul>{% for x in r.fixed[lang] %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p class="none">{{ 'なし（初回公開）' if lang == 'ja' else 'None (first release)' }}</p>{% endif %}
+      <h3>{{ '既知の制約' if lang == 'ja' else 'Known limitations' }}</h3>
+      {% if r.known[lang].length %}<ul>{% for x in r.known[lang] %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p class="none">{{ 'なし' if lang == 'ja' else 'None' }}</p>{% endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>

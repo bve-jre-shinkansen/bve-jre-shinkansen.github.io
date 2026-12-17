@@ -1,0 +1,22 @@
+{%- set L = i18n[lang] -%}
+<header class="hd">
+  <div class="wrap">
+    <a class="mark" href="/{{ lang }}/">{{ site.name }}</a>
+    <nav class="desk" aria-label="{{ 'メイン' if lang == 'ja' else 'Main' }}">
+      <ul>{% for n in L.nav %}<li><a href="{{ n.href }}"{% if navKey == n.key %} aria-current="{{ 'page' if page.url == n.href else 'true' }}"{% endif %}>{{ n.label }}</a></li>{% endfor %}</ul>
+    </nav>
+    <details class="menu">
+      <summary>{{ L.menu }}</summary>
+      <div class="menu-panel">
+        <ul>{% for n in L.nav %}<li><a href="{{ n.href }}">{{ n.label }}</a></li>{% endfor %}{% for n in L.subnav %}<li><a href="{{ n.href }}">{{ n.label }}</a></li>{% endfor %}</ul>
+      </div>
+    </details>
+    <div class="lang" role="group" aria-label="{{ L.langSwitch }}">
+      {%- if lang == "ja" %}
+      <a href="{{ page.url }}" aria-current="true" lang="ja" hreflang="ja">JA</a><a href="{{ page.url | altLang('en') }}" lang="en" hreflang="en">EN</a>
+      {%- else %}
+      <a href="{{ page.url | altLang('ja') }}" lang="ja" hreflang="ja">JA</a><a href="{{ page.url }}" aria-current="true" lang="en" hreflang="en">EN</a>
+      {%- endif %}
+    </div>
+  </div>
+</header>

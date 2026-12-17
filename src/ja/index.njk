@@ -1,0 +1,83 @@
+---
+layout: layouts/base.njk
+title: "長野新幹線 あさま517号 BVE Trainsim 用路線データ"
+description: "2012年7月の長野新幹線を、車両、線形、地形、沿線景観、ダイヤ、保安装置を含めて BVE Trainsim 6 上に再現する個人制作プロジェクト。第一弾「あさま517号」β版を2026年12月24日に公開予定。"
+navKey: home
+---
+{%- set sc = scenarios | find('id', 'asama-517') -%}
+{%- set rel = releases[0] -%}
+<section class="hero" aria-labelledby="ttl">
+  <div class="info">
+    <p class="catch">碓氷峠を越えて、<br>長野へ。</p>
+    <div class="stack">
+      <p class="kicker">BVE Trainsim 6 用路線データ<br>長野新幹線　2012年7月　E2系N編成</p>
+      <dl>
+        <dt>運転区間</dt><dd>高崎 <span class="lat">11:39</span> 発 → 長野</dd>
+        <dt>停車駅</dt><dd>安中榛名、軽井沢、佐久平、上田</dd>
+      </dl>
+      <p class="beta">β版　{{ rel.date | longDate('ja') }}公開予定</p>
+    </div>
+  </div>
+  <div class="photo"><span class="cap">軽井沢　BVE Trainsim 6 画面</span><img src="/assets/img/screens/karuizawa-1920.webp" srcset="/assets/img/screens/karuizawa-960.webp 960w, /assets/img/screens/karuizawa-1920.webp 1920w" sizes="(max-width:860px) 100vw, 60vw" width="1916" height="978" alt="軽井沢駅に進入するE2系N編成を正面から見た画面" fetchpriority="high"></div>
+  <h1 id="ttl"><img src="/assets/img/led-asama.webp" width="768" height="488" alt="あさま"><span class="no"><span class="lat">{{ sc.trainNo }}</span>高崎始発　長野行</span></h1>
+</section>
+<div class="band" aria-hidden="true"></div>
+<div class="figs-wrap"><dl class="figs wrap">
+  <div><dt>再現年代</dt><dd>{{ sc.eraShort }}</dd></div>
+  <div><dt>運転車両</dt><dd>{{ sc.vehicleShort }}</dd></div>
+  <div><dt>営業キロ</dt><dd>{{ sc.km }}<small>km</small></dd></div>
+  <div><dt>収録距離</dt><dd>約{{ sc.recordedKm }}<small>km</small></dd></div>
+  <div><dt>対応環境</dt><dd>BVE 6<small>（64bit）</small></dd></div>
+</dl></div>
+
+<section class="about" aria-labelledby="ab">
+  <div class="t">
+    <h2 id="ab">プロジェクトについて</h2>
+    <p>BVE JRE Shinkansen Project は、往年の長野新幹線及び上越新幹線を、車両、線形、地形、沿線景観、ダイヤ、保安装置を含めて BVE Trainsim 上に再現するプロジェクトです。</p>
+    <p>第一弾として、2012年7月の長野新幹線を舞台に、E2系N編成による「あさま517号」のβ版を公開します。将来的には上越新幹線への収録区間の拡大や、ダイヤ・車両・シナリオの追加を予定しています。</p>
+    <p><a href="/ja/development/">制作について</a></p>
+  </div>
+  {% set file = "annaka" %}{% set alt = "トンネル坑口に隣接する安中榛名駅と、坑口から現れるE2系" %}{% set cap = "安中榛名" %}{% set cls = "" %}{% include "partials/fig.njk" %}
+</section>
+
+<div class="wrap sec">
+  {% include "partials/sheet.njk" %}
+</div>
+
+<section class="sec dark" aria-labelledby="ln">
+  <div class="wrap">
+    <h2 id="ln" class="h2">収録区間　高崎～長野新幹線車両センター</h2>
+    {% set stops = sc.stops %}{% include "partials/line.njk" %}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rt">
+  <div class="wrap">
+    <h2 id="rt" class="h2">収録路線</h2>
+    {%- for r in routes %}
+    <div class="rrow" style="--c:{{ r.accent }}">
+      <h3>{{ r.name.ja }}<span class="en">{{ r.name.en | upper }}</span></h3>
+      <p>{{ r.summary.ja }}</p>
+      <p class="st">{% if r.status == 'beta' %}β版 {{ rel.date | dotDate }} 公開予定<br><a href="/ja/routes/{{ r.id }}/">路線と収録シナリオ</a>{% else %}開発中<br><a href="/ja/routes/{{ r.id }}/">開発状況</a>{% endif %}</p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="nw">
+  <div class="wrap two">
+    <div>
+      <h2 id="nw" class="h2">お知らせ</h2>
+      <ul class="news">
+        {%- for r in releases %}
+        <li><time datetime="{{ r.date }}">{{ r.date | dotDate }}</time><span>長野新幹線 {{ (scenarios | find('id', r.scenario)).name.ja }} {{ r.version }}版を{{ '公開予定です' if r.status == 'planned' else '公開しました' }}。<a href="/ja/changelog/">更新履歴</a></span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="h2">運転の前に</h2>
+      <p>停車駅への進入時には、30信号に対する ATC 確認扱い（Space キー）が必要です。初めての方は<a href="/ja/driving-guide/">運転指南</a>をご覧ください。</p>
+      <p>導入には別途、共通ストラクチャセット「Nagoya_Common」が必要です。<a href="/ja/download/">ダウンロードと導入方法</a></p>
+    </div>
+  </div>
+</section>

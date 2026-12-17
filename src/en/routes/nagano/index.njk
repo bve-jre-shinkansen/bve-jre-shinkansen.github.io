@@ -1,0 +1,36 @@
+---
+title: "Nagano Shinkansen"
+heading: "Nagano Shinkansen"
+description: "Route data for the Nagano Shinkansen from Takasaki to the Nagano Shinkansen Depot — overview, schematic route map and scenarios."
+navKey: routes
+route: nagano
+crumb: [{ href: "/en/routes/", label: "Routes" }]
+lead: "Takasaki – Nagano Shinkansen Depot, approx. 128 km"
+---
+{%- set r = routes | find('id', 'nagano') -%}
+<section class="sec first">
+  <div class="wrap art">
+    <h2>About the line</h2>
+    <div class="body">
+      <p>{{ r.summary.en }}</p>
+      <p>The route data covers the line from Takasaki through Nagano to the Nagano Shinkansen Depot. You drive the branch from the Joetsu Shinkansen at Takasaki, the steep climb over the Usui Pass, Sakudaira with views of Mt. Asama, the Chikuma River valley, and the approach into Nagano.</p>
+    </div>
+  </div>
+</section>
+<section class="sec dark" aria-labelledby="ln">
+  <div class="wrap">
+    <h2 id="ln" class="h2">Route map</h2>
+    {% set stops = null %}{% include "partials/line.njk" %}
+  </div>
+</section>
+<section class="sec" aria-labelledby="sc">
+  <div class="wrap">
+    <h2 id="sc" class="h2">Scenarios</h2>
+    {%- for id in r.scenarios %}{% set sc = scenarios | find('id', id) %}
+    {% include "partials/sheet.njk" %}
+    {%- endfor %}
+  </div>
+</section>
+<div class="wrap sec">
+  {% set file = "nagano-depot" %}{% set alt = "E2 series N sets lined up at the Nagano Shinkansen Depot" %}{% set cap = "Nagano Shinkansen Depot" %}{% set cls = "wide" %}{% set sizes = "100vw" %}{% include "partials/fig.njk" %}
+</div>

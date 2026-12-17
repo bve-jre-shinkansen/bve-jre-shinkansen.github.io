@@ -1,0 +1,21 @@
+{%- set groups = { route: ('路線' if lang == 'ja' else 'Route'), vehicle: ('車両' if lang == 'ja' else 'Train'), station: ('駅' if lang == 'ja' else 'Station'), making: ('制作' if lang == 'ja' else 'Making'), sim: ('シミュレータ' if lang == 'ja' else 'Simulator') } -%}
+<section class="sec first">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="{{ '絞り込み' if lang == 'ja' else 'Filter' }}" data-gallery-filters hidden>
+      <button type="button" data-tag="" aria-pressed="true">{{ 'すべて' if lang == 'ja' else 'All' }}</button>
+      {%- set prev = "" %}{% for c in gallery.categories %}{% if c.group != prev %}<span class="grp">{{ groups[c.group] }}</span>{% set prev = c.group %}{% endif %}
+      <button type="button" data-tag="{{ c.id }}" aria-pressed="false">{{ c[lang] }}</button>
+      {%- endfor %}
+    </div>
+    <div class="gal" data-gallery>
+      {%- for g in gallery.items %}
+      <figure data-tags="{{ g.tags | join(' ') }}">
+        <a href="/assets/img/screens/{{ g.file }}-1920.webp"><img src="/assets/img/screens/{{ g.file }}-960.webp" width="960" height="489" alt="{{ g[lang] }}" loading="lazy" decoding="async"></a>
+        <figcaption>{{ g[lang] }}<span class="tags">{% for t in g.tags %}{{ (gallery.categories | find('id', t))[lang] }}{% if not loop.last %}{{ '、' if lang == 'ja' else ', ' }}{% endif %}{% endfor %}</span></figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+    <p class="img-ph" data-gallery-empty hidden>{{ 'この分類の画像はまだありません。' if lang == 'ja' else 'No images in this category yet.' }}</p>
+    <p class="note" style="margin-top:24px">{{ 'AIによる生成画像は掲載していません。' if lang == 'ja' else 'No AI-generated images are shown here.' }}</p>
+  </div>
+</section>

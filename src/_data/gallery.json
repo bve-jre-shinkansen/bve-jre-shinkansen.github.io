@@ -1,0 +1,24 @@
+{
+  "_note": "画像は src/assets/img/screens/<file>-960.webp と -1920.webp の2サイズを置く。tags は categories の id。AI生成画像は掲載しない。",
+  "categories": [
+    { "id": "route-nagano", "group": "route",   "ja": "長野新幹線", "en": "Nagano Shinkansen" },
+    { "id": "route-joetsu", "group": "route",   "ja": "上越新幹線", "en": "Joetsu Shinkansen" },
+    { "id": "vehicle-e2n",  "group": "vehicle", "ja": "E2系N編成", "en": "E2 series N set" },
+    { "id": "station",      "group": "station", "ja": "駅", "en": "Stations" },
+    { "id": "depot",        "group": "station", "ja": "車両基地", "en": "Depot" },
+    { "id": "making",       "group": "making",  "ja": "制作過程", "en": "Development process" },
+    { "id": "bve",          "group": "sim",     "ja": "BVE Trainsim", "en": "BVE Trainsim" },
+    { "id": "lightue",      "group": "sim",     "ja": "BveLightUE", "en": "BveLightUE" },
+    { "id": "openbve",      "group": "sim",     "ja": "OpenBVE", "en": "OpenBVE" }
+  ],
+  "items": [
+    { "file": "karuizawa",    "station": "karuizawa", "ja": "軽井沢　島式ホームの間に進入するE2系N編成", "en": "Karuizawa — an E2 N set arriving between the island platforms", "tags": ["route-nagano", "vehicle-e2n", "station", "bve"] },
+    { "file": "sakudaira",    "station": "sakudaira", "ja": "佐久平　1番線に停車するE2系N編成", "en": "Sakudaira — an E2 N set at platform 1", "tags": ["route-nagano", "vehicle-e2n", "station", "bve"] },
+    { "file": "annaka",       "station": "annaka",    "ja": "安中榛名　トンネル坑口に隣接するホーム", "en": "Annaka-Haruna — platforms next to the tunnel portal", "tags": ["route-nagano", "vehicle-e2n", "station", "bve"] },
+    { "file": "takasaki",     "station": "takasaki",  "ja": "高崎　13番線に停車するE2系N編成", "en": "Takasaki — an E2 N set at platform 13", "tags": ["route-nagano", "vehicle-e2n", "station", "bve"] },
+    { "file": "takasaki-02",  "station": "takasaki",  "ja": "高崎　12・13番線の間を運転台から", "en": "Takasaki — cab view between platforms 12 and 13", "tags": ["route-nagano", "station", "bve"] },
+    { "file": "ueda",         "station": "ueda",      "ja": "上田　運転台から見たホーム", "en": "Ueda — platforms seen from the cab", "tags": ["route-nagano", "station", "bve"] },
+    { "file": "nagano",       "station": "nagano",    "ja": "長野　11～14番線を運転台から", "en": "Nagano — platforms 11–14 seen from the cab", "tags": ["route-nagano", "station", "bve"] },
+    { "file": "nagano-depot", "station": "depot",     "ja": "長野新幹線車両センター　着発線に並ぶE2系N編成", "en": "Nagano Shinkansen Depot — E2 N sets on the arrival and departure tracks", "tags": ["route-nagano", "vehicle-e2n", "depot", "bve"] }
+  ]
+}

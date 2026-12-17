@@ -1,0 +1,30 @@
+---
+permalink: /
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ site.name }}</title>
+<meta name="description" content="長野新幹線・上越新幹線を再現する BVE Trainsim 用路線データ制作プロジェクト。 / BVE Trainsim route data recreating the Nagano and Joetsu Shinkansen.">
+<link rel="alternate" hreflang="ja" href="{{ site.url }}/ja/">
+<link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>
+/* 初回: 保存済みの言語 → ブラウザの言語 → 日本語 の順で振り分ける */
+(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='ja'&&l!=='en'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'ja';l=/^ja\b/i.test(n)?'ja':'en'}
+location.replace((l==='en'?'en':'ja')+'/');})();
+</script>
+</head>
+<body>
+<main class="wrap" style="padding-block:80px">
+  <p class="h2">{{ site.name }}</p>
+  <p><a href="/ja/" hreflang="ja" lang="ja">日本語</a> ／ <a href="/en/" hreflang="en" lang="en">English</a></p>
+</main>
+</body>
+</html>

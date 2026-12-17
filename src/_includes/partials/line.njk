@@ -1,0 +1,13 @@
+{#- 模式的路線図。stations.nagano の km に比例して配置。stops を渡すと停車駅を塗る。 -#}
+{%- set sts = stations.nagano -%}
+{%- set maxKm = 128 -%}
+<div class="line">
+  <ol>
+  {%- for s in sts %}
+    <li class="{% if s.depot %}depot last{% endif %}{% if stops and s.id in stops %} stop{% endif %}" style="left:{{ (s.km / maxKm * 100) | round(2) }}%">
+      <i aria-hidden="true"></i><b>{% if s.depot %}{{ s.jaShort if lang == 'ja' else s.enShort }}{% else %}{{ s[lang] }}{% endif %}</b> <span>{% if s.approx %}{{ '約' if lang == 'ja' else 'approx. ' }}{% endif %}{{ s.label }}</span>
+    </li>
+  {%- endfor %}
+  </ol>
+  <p class="cap">{% if lang == 'ja' %}数値は高崎起点の営業キロ（km）。車両センターは収録終端までの距離。{% if stops %}赤は停車駅。{% endif %}{% else %}Figures are operating kilometres from Takasaki. The depot figure is the recorded distance to the end of the route.{% if stops %} Red marks a stop.{% endif %}{% endif %}</p>
+</div>

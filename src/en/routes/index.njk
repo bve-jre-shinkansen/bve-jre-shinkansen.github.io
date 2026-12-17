@@ -1,0 +1,25 @@
+---
+title: "Routes"
+heading: "Routes"
+description: "Routes recorded by BVE JRE Shinkansen Project and the scenarios available for each: the Nagano Shinkansen (Asama 517 beta) and the Joetsu Shinkansen (in development)."
+lead: "Scenarios are listed under the route they belong to."
+navKey: routes
+---
+<div class="wrap sec first">
+  {%- for r in routes %}
+  <div class="rrow" style="--c:{{ r.accent }}">
+    <h2>{{ r.name.en }}<span class="en">{{ r.name.ja }}</span></h2>
+    <div>
+      <p>{{ r.summary.en }}</p>
+      {%- if r.scenarios.length %}
+      <ul style="margin:16px 0 0;padding-left:1.2em">
+        {%- for id in r.scenarios %}{% set s = scenarios | find('id', id) %}
+        <li><a href="/en/routes/{{ r.id }}/{{ s.id }}/">{{ s.name.en }}</a> ({{ s.era.en }}, {{ s.vehicle.en }})</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+    <p class="st">{% if r.status == 'beta' %}Beta planned<br><a href="/en/routes/{{ r.id }}/">{{ r.name.en }}</a>{% else %}In development<br><a href="/en/routes/{{ r.id }}/">Status</a>{% endif %}</p>
+  </div>
+  {%- endfor %}
+</div>

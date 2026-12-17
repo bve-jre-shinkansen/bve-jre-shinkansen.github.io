@@ -1,0 +1,117 @@
+---
+title: "Download"
+heading: "Download"
+description: "Download the Nagano Shinkansen Asama 517 beta — requirements, the required Nagoya_Common scenery set, folder structure, installation, and the difference between the standard and BveLightUE scenarios."
+navKey: download
+route: nagano
+lead: "Nagano Shinkansen Asama 517 (July 2012), beta"
+---
+{%- set rel = releases[0] -%}
+{%- set sc = scenarios | find('id', rel.scenario) -%}
+{%- set dl = rel.download.standard -%}
+<section class="sec first">
+  <div class="wrap sheet">
+    <img class="led" src="/assets/img/led-asama-384.webp" width="384" height="244" alt="{{ sc.name.en }}">
+    <div>
+      <h2>{{ sc.name.en }}, beta</h2>
+      <p class="meta">Build {{ rel.build }}</p>
+      <table class="spec">
+        <tr><th>Release date</th><td>{{ rel.date | longDate('en') }}{% if rel.status == 'planned' %} (planned){% endif %}</td></tr>
+        <tr><th>Simulator</th><td>{{ sc.env.en }}</td></tr>
+        <tr><th>File size</th><td>{% if dl.size %}{{ dl.size }}{% else %}<span class="tbd">TBD</span>{% endif %}</td></tr>
+        <tr><th>SHA-256</th><td>{% if dl.sha256 %}<code>{{ dl.sha256 }}</code>{% else %}<span class="tbd">TBD</span>{% endif %}</td></tr>
+      </table>
+    </div>
+    <div class="acts">
+      {%- if dl.url %}
+      <a class="btn pri" href="{{ dl.url }}">Download</a>
+      {%- else %}
+      <span class="btn pri" aria-disabled="true">Available {{ rel.date | longDate('en') }}</span>
+      {%- endif %}
+      <a class="btn" href="/en/terms/">Terms of Use</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="notice" role="note">
+      <p class="h">About the beta</p>
+      <p>This is a beta release of route data still in development. Some lineside scenery, buildings, railway equipment, station areas and AI-controlled trains are missing, simplified or provisional.</p>
+      <p>The aim is to recreate the Nagano Shinkansen as it was in July 2012. Where sources from that time could not be found, material from nearby years and present-day geographic data was used, so some details do not match the period. The data does not fully reproduce real railway facilities, train operations or the behaviour of the train protection system.</p>
+      <p>The route structure, scenery objects and file layout may change significantly as development continues.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap art">
+    <h2>Requirements</h2>
+    <div class="body">
+      <table class="spec">
+        <tr><th>Simulator</th><td>BVE Trainsim 6 (64-bit)</td></tr>
+        <tr><th>Memory</th><td>16 GB or more recommended</td></tr>
+        <tr><th>Memory use while loading</th><td>Approx. 5 GB</td></tr>
+        <tr><th>Loading time</th><td>Approx. 2–3 minutes (varies by system)</td></tr>
+      </table>
+      <p class="note" style="margin-top:12px">The data loads with zero errors in BVE Trainsim 6 on the development system. For OpenBVE and BveLightUE, see <a href="/en/compatibility/">Compatibility</a>.</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>Required add-on<span class="sub">Nagoya_Common</span></h2>
+    <div class="body">
+      <p>You also need Nagoya_Common, a shared scenery object set created by Tarumoto. It is not included in this download.</p>
+      <table class="spec">
+        <tr><th>Distributed by</th><td><span lang="ja">樽見本巣運輸区</span><br><a href="{{ site.nagoyaCommon }}">{{ site.nagoyaCommon }}</a></td></tr>
+        <tr><th>Used for</th><td>Station platform roofs and fittings, vending machines, buffer stops and more</td></tr>
+      </table>
+      <p style="margin-top:16px">The route data refers to these objects from its Structure folder using the relative path <code>..\..\Nagoya_Common\</code>. If the folder is in a different place or has a different name, loading will report errors and those objects will not appear.</p>
+      <p>Please follow the distributor’s terms when using Nagoya_Common.</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>Installation</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><div>Extract the download and copy the contents of its <code>Scenarios</code> folder, as they are, into your BVE <code>Scenarios</code> folder.</div></li>
+        <li><div>Download Nagoya_Common from its distributor and place it at the same level as <code>JRE_Shinkansen</code>.</div></li>
+        <li><div>Start BVE Trainsim 6 and choose either the standard or the BveLightUE scenario.</div></li>
+      </ol>
+      <h3>Folder structure</h3>
+<pre class="tree">Scenarios\
+  ├ JRE_Shinkansen\
+  └ Nagoya_Common\</pre>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>Standard and BveLightUE scenarios</h2>
+    <div class="body">
+      <div class="cmp">
+        <div><h3>Standard</h3><p><code>{{ sc.files.standard }}</code></p><p style="margin-top:8px">For driving in BVE Trainsim 6 as normal.</p></div>
+        <div><h3>BveLightUE</h3><p><code>{{ sc.files.lightue }}</code></p><p style="margin-top:8px">For use with BveLightUE.</p></div>
+      </div>
+      <p>With the fog settings of the standard scenario, the screen can go completely dark under BveLightUE. The BveLightUE scenario therefore disables all fog commands, including the darkening inside tunnels.</p>
+      <p>If you are not using BveLightUE, choose the standard scenario.</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>Train and train protection</h2>
+    <div class="body">
+      <p>The download includes F81Tec200’s E2 series N set vehicle data, with the author’s permission.</p>
+      <p>Train protection uses ATCFS by s520. Because ATCFS is a 32-bit plugin, it runs in 64-bit BVE Trainsim 6 through bve-plugin-bridge by magicant.</p>
+      <p>For details and terms of each plugin, see <code>LICENSE_ATCFS.txt</code>, <code>LICENSE_bve-plugin-bridge.txt</code> and the included documentation in the vehicle folder.</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>Before you start</h2>
+    <div class="body">
+      <p>Please read the <a href="/en/terms/">Terms of Use</a>. During the beta there are restrictions on publishing modified data and patches.</p>
+      <p>For how to drive the route, see the <a href="/en/driving-guide/">Driving Guide</a>.</p>
+    </div>
+  </div>
+</section>

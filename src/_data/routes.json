@@ -1,0 +1,24 @@
+[
+  {
+    "id": "nagano",
+    "status": "beta",
+    "accent": "var(--route-nagano)",
+    "name": { "ja": "長野新幹線", "en": "Nagano Shinkansen" },
+    "summary": {
+      "ja": "1997年10月1日、北陸新幹線の高崎～長野間が開業しました。東京と信州を結び、碓氷峠を越える鉄道輸送の歴史を大きく変えた長野新幹線。E2系N編成が「あさま」として活躍したその時代も、2015年の北陸新幹線金沢延伸を境に、次第に過去のものとなりました。",
+      "en": "The Takasaki–Nagano section of the Hokuriku Shinkansen opened on 1 October 1997. Linking Tokyo with Shinshu and crossing the Usui Pass, the Nagano Shinkansen transformed rail travel in the region. The era of the E2 series N sets running as Asama gradually passed into history after the line was extended to Kanazawa in 2015."
+    },
+    "scenarios": ["asama-517"]
+  },
+  {
+    "id": "joetsu",
+    "status": "dev",
+    "accent": "var(--route-joetsu)",
+    "name": { "ja": "上越新幹線", "en": "Joetsu Shinkansen" },
+    "summary": {
+      "ja": "収録区間の拡大に向けて開発中です。公開時期は未定です。",
+      "en": "Under development as a future extension of the project. No release date has been set."
+    },
+    "scenarios": []
+  }
+]

@@ -1,0 +1,7 @@
+{#- 広告・アフィリエイト枠。site.json の ads.enabled を true にすると全ページに表示される。
+    ページ単位で外す場合は front matter に noAds: true。 -#}
+{%- if site.ads.enabled and not noAds %}
+<aside class="ad-slot" aria-label="{{ '広告' if lang == 'ja' else 'Advertisement' }}">
+  <!-- ここに広告タグを入れる -->
+</aside>
+{%- endif %}

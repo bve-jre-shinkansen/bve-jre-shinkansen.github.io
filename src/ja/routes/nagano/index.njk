@@ -1,0 +1,36 @@
+---
+title: "長野新幹線"
+heading: "長野新幹線"
+description: "高崎～長野新幹線車両センター間を収録した長野新幹線の路線データ。路線の概要、模式的な路線図、収録シナリオ。"
+navKey: routes
+route: nagano
+crumb: [{ href: "/ja/routes/", label: "収録路線" }]
+lead: "高崎～長野新幹線車両センター　約128 km"
+---
+{%- set r = routes | find('id', 'nagano') -%}
+<section class="sec first">
+  <div class="wrap art">
+    <h2>路線について</h2>
+    <div class="body">
+      <p>{{ r.summary.ja }}</p>
+      <p>本プロジェクトでは、高崎から長野を経て長野新幹線車両センターまでを収録しています。高崎から分岐する新幹線、碓氷峠の急勾配、浅間山を望む佐久平、千曲川流域の風景、そして長野駅への進入を運転できます。</p>
+    </div>
+  </div>
+</section>
+<section class="sec dark" aria-labelledby="ln">
+  <div class="wrap">
+    <h2 id="ln" class="h2">路線図</h2>
+    {% set stops = null %}{% include "partials/line.njk" %}
+  </div>
+</section>
+<section class="sec" aria-labelledby="sc">
+  <div class="wrap">
+    <h2 id="sc" class="h2">収録シナリオ</h2>
+    {%- for id in r.scenarios %}{% set sc = scenarios | find('id', id) %}
+    {% include "partials/sheet.njk" %}
+    {%- endfor %}
+  </div>
+</section>
+<div class="wrap sec">
+  {% set file = "nagano-depot" %}{% set alt = "長野新幹線車両センターの着発線に並ぶE2系N編成" %}{% set cap = "長野新幹線車両センター" %}{% set cls = "wide" %}{% set sizes = "100vw" %}{% include "partials/fig.njk" %}
+</div>

@@ -1,0 +1,22 @@
+{#- シナリオの要約（ホーム・路線ページで使用）。sc = scenarios の要素 -#}
+{%- set rel = releases | find('scenario', sc.id) -%}
+<section class="sheet" aria-labelledby="sheet-{{ sc.id }}">
+  <img class="led" src="/assets/img/led-asama-384.webp" width="384" height="244" alt="{{ sc.name[lang] }}" loading="lazy">
+  <div>
+    <h2 id="sheet-{{ sc.id }}">{{ sc.name[lang] }}　{{ sc.start[lang] }}</h2>
+    <p class="meta">{{ (routes | find('id', sc.route)).name[lang] }}　{{ sc.era[lang] }}　{{ 'β版' if lang == 'ja' else 'Beta' }} Build {{ rel.build }}</p>
+    <table class="spec">
+      <tr><th>{{ '運転車両' if lang == 'ja' else 'Train' }}</th><td>{{ sc.vehicle[lang] }}</td></tr>
+      <tr><th>{{ '運転開始' if lang == 'ja' else 'Departs' }}</th><td>{{ stations.nagano[0][lang] }} <span class="lat">{{ sc.departure }}</span></td></tr>
+      <tr><th>{{ '停車駅' if lang == 'ja' else 'Stops' }}</th><td>{% for id in sc.stops %}{{ (stations.nagano | find('id', id))[lang] }}{% if not loop.last %}{{ '、' if lang == 'ja' else ', ' }}{% endif %}{% endfor %}</td></tr>
+      <tr><th>{{ '保安装置' if lang == 'ja' else 'Train protection' }}</th><td>{{ sc.protection[lang] }}</td></tr>
+      <tr><th>{{ '対応環境' if lang == 'ja' else 'Simulator' }}</th><td>{{ sc.env[lang] }}</td></tr>
+    </table>
+    <p class="note">{{ sc.startNote[lang] }}</p>
+  </div>
+  <div class="acts">
+    <a class="btn pri" href="/{{ lang }}/download/">{{ 'ダウンロード' if lang == 'ja' else 'Download' }}</a>
+    <a class="btn" href="/{{ lang }}/driving-guide/">{{ '運転指南' if lang == 'ja' else 'Driving Guide' }}</a>
+    <a class="btn" href="/{{ lang }}/routes/{{ sc.route }}/{{ sc.id }}/">{{ 'シナリオの詳細' if lang == 'ja' else 'Scenario details' }}</a>
+  </div>
+</section>

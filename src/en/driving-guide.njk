@@ -1,0 +1,127 @@
+---
+title: "Driving Guide"
+heading: "Driving Guide"
+description: "Recommended driving technique for Asama 517 with the analogue ATC of the 2012 Nagano Shinkansen — power notches by speed, the steep Annaka-Haruna–Karuizawa section, multi-step ATC braking, the 30 km/h acknowledgement (Space key) and a beta-specific brake behaviour."
+navKey: guide
+route: nagano
+lead: "Recommended driving technique for Asama 517 (July 2012). It is based on how the included train and train protection plugin behave, and does not describe real Shinkansen operating procedures."
+---
+<section class="sec first" aria-labelledby="imp">
+  <div class="wrap">
+    <h2 id="imp" class="h2">Essentials</h2>
+    <div class="notice">
+      <p class="h">Let the ATC do the braking</p>
+      <p>This scenario uses the actual 2012 revenue timetable. Leave braking for station stops and speed restrictions to the ATC’s automatic brake. Braking early by hand will make you late.</p>
+    </div>
+    <div class="notice">
+      <p class="h">At a 30 signal, acknowledge with the Space key</p>
+      <p>When the cab signal drops to 30 km/h as you approach a station stop, let the train slow to 30 km/h or below, then press Space to acknowledge. If you do not, the ATC keeps braking and the train stops short of the stopping position. <a href="#confirm">Procedure</a></p>
+    </div>
+    <div class="notice">
+      <p class="h">Keep the brake handle at B0 while the ATC is braking (current beta only)</p>
+      <p>In the current beta, if you apply the service brake while the ATC brake is active, your brake command takes priority. While the ATC is slowing the train, keep the brake handle in the released position (B0). <a href="#beta">Details</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap art">
+    <h2>About the ATC</h2>
+    <div class="body">
+      <p>In 2012 the Nagano Shinkansen did not use today’s digital ATC (DS-ATC). It used an analogue ATC based on the system of the Tohoku and Joetsu Shinkansen.</p>
+      <p>With analogue ATC, the cab signal shows a speed limit for the section ahead (for example 260, 240, 210, 160, 110 or 30 km/h). When the train is above that speed, the ATC applies the brake automatically until the train is below it, then releases. Approaching a station, the limit steps down several times, so the train slows in stages.</p>
+      <p>This route data reproduces that multi-step ATC braking with the ATCFS plugin. Enjoy driving in a way that is different from today’s Shinkansen.</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>Starting and accelerating</h2>
+    <div class="body">
+      <p>Check that the door-closed indicator is lit and that the ATC shows a proceed signal, release the brake, then apply power.</p>
+      <h3>Recommended power notches</h3>
+      <p>A guide based on the author’s own test runs.</p>
+      <div class="notch" role="table" aria-label="Recommended power notch by speed">
+        <div class="row" role="row"><span class="k" role="rowheader">Start to about <span class="lat">15</span> km/h</span><span class="bar" role="cell"><span class="fill" style="width:20%"></span><span class="v">P2</span></span></div>
+        <div class="row" role="row"><span class="k" role="rowheader">About <span class="lat">15–100</span> km/h</span><span class="bar" role="cell"><span class="fill" style="width:50%"></span><span class="v">P5</span></span></div>
+        <div class="row" role="row"><span class="k" role="rowheader">About <span class="lat">100–200</span> km/h</span><span class="bar" role="cell"><span class="fill" style="width:80%"></span><span class="v">P8</span></span></div>
+        <div class="row" role="row"><span class="k" role="rowheader">From about <span class="lat">200</span> km/h to cruising speed</span><span class="bar" role="cell"><span class="fill" style="width:100%"></span><span class="v">P10</span></span></div>
+        <div class="row" role="row"><span class="k" role="rowheader">Cruising at high speed</span><span class="bar" role="cell"><span class="fill range" style="width:80%"></span><span class="v">P6–P8</span></span></div>
+      </div>
+      <p class="note">Bar length shows the power notch (maximum P10). When cruising, adjust within P6–P8.</p>
+      <p>These are only a guide. Adjust to suit the ATC signal, the gradient, your speed and the timetable.</p>
+
+      <h3>Normal sections and Annaka-Haruna – Karuizawa</h3>
+      <div class="notch-cmp">
+        <div>
+          <h4>Normal sections</h4>
+          <ul><li>P2 from a standstill to about 15 km/h</li><li>Then step up through P5, P8 and P10 as speed rises</li></ul>
+        </div>
+        <div class="steep">
+          <h4>Annaka-Haruna – Karuizawa</h4>
+          <ul><li>Continuous gradients of up to 30‰ (3%)</li><li>Use P10 from about 15 km/h after departure</li></ul>
+        </div>
+      </div>
+      <p>Between Annaka-Haruna and Karuizawa, the normal technique does not give enough acceleration and you may lose time. Make full use of the E2 N set’s climbing performance.</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>On the main line</h2>
+    <div class="body">
+      <p>Where the ATC shows 260, aim to cruise at about 240–255 km/h, adjusting the power notch for the gradient and running resistance.</p>
+      <p>If you exceed the ATC signal speed, the ATC brake is applied. Manage your speed so that the ATC brake does not keep applying and releasing while you cruise.</p>
+      <p>Gradients change often on this route. On the downhill sections west of Karuizawa in particular, the train can gain speed even with power off.</p>
+      <p>You cannot keep time on the Nagano Shinkansen simply by holding full power. Read the alignment and the changes in ATC signal, and use power and coasting appropriately.</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>ATC braking and keeping time</h2>
+    <div class="body">
+      <p>This scenario uses the actual 2012 revenue timetable.</p>
+      <p>To keep time, you need to leave the braking for station stops and speed restrictions to the ATC’s automatic brake.</p>
+      <p>If you brake early by hand in anticipation of a restriction or a station, as you might on a conventional line, you will lose time.</p>
+      <p>Get used to the driving style of the analogue ATC era: automatic slowing as the ATC signal steps down, re-applying power after the ATC brake releases, and the acknowledgement when entering a station.</p>
+    </div>
+  </div>
+
+  <div class="wrap art" id="confirm">
+    <h2>Entering a station: the 30 km/h acknowledgement</h2>
+    <div class="body">
+      <p>When the cab signal shows 30 km/h (the “30 signal”) as you approach a station stop, the ATC brakes the train down to 30 km/h and then keeps braking. To drive the last part to the stopping position yourself, you acknowledge the signal (in Japanese, <span lang="ja">確認扱い</span>, kakunin-atsukai). This releases the ATC brake so that you can control the stop by hand.</p>
+      <ol class="steps">
+        <li><div>Let the ATC brake slow the train to 30 km/h or below.</div></li>
+        <li><div>Once you are at or below 30 km/h, press the <b>Space key</b> to acknowledge.</div></li>
+        <li><div>Check that the ATC brake has released.</div></li>
+        <li><div>If needed, apply a low power notch and approach the stopping position.</div></li>
+        <li><div>Stop at the stopping position using the service brake.</div></li>
+      </ol>
+      <div class="notice">
+        <p>If you press Space above 30 km/h, the ATC brake does not release.</p>
+        <p>If you do not acknowledge, the ATC brake stays on and the train stops short of the stopping position.</p>
+      </div>
+      <p>After acknowledging, do not exceed 30 km/h. Adjust the service brake for the remaining distance and your speed, and ease off the brake just before stopping for a smooth stop.</p>
+      <p class="note">The acknowledgement uses the Space key in BVE Trainsim’s default key assignment. If you have changed your key assignments, use your own setting.</p>
+    </div>
+  </div>
+
+  <div class="wrap art" id="beta">
+    <h2>When the ATC brake is active<span class="sub">Behaviour specific to the current beta</span></h2>
+    <div class="body">
+      <div class="notice">
+        <p class="h">While the ATC is slowing the train, keep the brake handle in the released position (B0)</p>
+        <p>In the current beta, if you use the service brake while the ATC brake is active, the driver’s brake command takes priority over the ATC’s. Depending on the brake step you select, the train may therefore brake more weakly than the ATC requires.</p>
+      </div>
+      <p>When entering a station, acknowledge the 30 signal first, check that the ATC brake has released, and only then use the service brake to adjust your stop.</p>
+      <p>A change to this behaviour is being considered for a future release. In the current beta it is intended behaviour.</p>
+    </div>
+  </div>
+
+  <div class="wrap art">
+    <h2>Other notes</h2>
+    <div class="body">
+      <p>This scenario combines the timetable, alignment, train performance and train protection of the period. Try the steep climb from Annaka-Haruna to Karuizawa and the multi-step ATC braking into each station — driving that is unique to the Nagano Shinkansen.</p>
+      <p class="note">This page describes the recommended way to drive this scenario, based on the behaviour of the included train and train protection plugin. It does not describe real Shinkansen operating procedures.</p>
+    </div>
+  </div>
+</section>

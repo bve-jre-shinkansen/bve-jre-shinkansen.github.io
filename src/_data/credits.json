@@ -1,0 +1,589 @@
+{
+  "_note": "README「■使用素材・クレジット」と同じ内容・同じ順序で管理する。lines は [ラベルキー, 値]。値が {ja,en} の場合は言語別。ラベルキーは labels を参照。",
+  "labels": {
+    "by": {
+      "ja": "制作",
+      "en": "Created by"
+    },
+    "model": {
+      "ja": "モデリング",
+      "en": "Modelling"
+    },
+    "texture": {
+      "ja": "テクスチャ",
+      "en": "Textures"
+    },
+    "original": {
+      "ja": "原作",
+      "en": "Original"
+    },
+    "orig": {
+      "ja": "原型",
+      "en": "Based on"
+    },
+    "mod": {
+      "ja": "改造",
+      "en": "Modified by"
+    },
+    "dist": {
+      "ja": "配布元",
+      "en": "Distributed by"
+    },
+    "url": {
+      "ja": "URL",
+      "en": "URL"
+    },
+    "license": {
+      "ja": "ライセンス",
+      "en": "License"
+    },
+    "copy": {
+      "ja": "著作権表示",
+      "en": "Copyright"
+    },
+    "note": {
+      "ja": "備考",
+      "en": "Note"
+    },
+    "source": {
+      "ja": "出典",
+      "en": "Source"
+    },
+    "audio": {
+      "ja": "音源提供",
+      "en": "Audio provided by"
+    },
+    "rec": {
+      "ja": "録音",
+      "en": "Recorded by"
+    },
+    "bve6": {
+      "ja": "BVE Trainsim 6対応",
+      "en": "BVE Trainsim 6 support"
+    }
+  },
+  "sections": [
+    {
+      "title": {
+        "ja": "ストラクチャ（沿線・線路）",
+        "en": "Scenery objects (lineside and track)"
+      },
+      "items": [
+        {
+          "name": "かんたんのゆめ 汎用ストラクチャセット KTY GeneralStructures Ver 0.99 rev.2",
+          "lines": [
+            [
+              "by",
+              "かんたんのゆめ NT/fiv"
+            ],
+            [
+              "url",
+              "http://kty-bvememo.hatenablog.jp/"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "lopoli_houses（低ポリ住宅）",
+            "en": "lopoli_houses (low-poly houses)"
+          },
+          "lines": [
+            [
+              "by",
+              "かんたんのゆめ"
+            ],
+            [
+              "url",
+              "http://kty-bvememo.hatenablog.jp/"
+            ],
+            [
+              "orig",
+              "建築パース.com「建物ホワイトモデル」"
+            ],
+            [
+              "url",
+              "https://kenchiku-pers.com/"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "雑用ストラクチャセット",
+            "en": "雑用ストラクチャセット (Zatsuyō structure set)"
+          },
+          "lines": [
+            [
+              "by",
+              "うたたね（@40__winks）"
+            ],
+            [
+              "url",
+              "https://utatanesuya.web.fc2.com/bve/structure.html"
+            ]
+          ]
+        },
+        {
+          "name": "Nagoya_Common",
+          "lines": [
+            [
+              "by",
+              {
+                "ja": "樽モト及び各素材制作者",
+                "en": "Tarumoto and the creators of each asset"
+              }
+            ],
+            [
+              "dist",
+              "樽見本巣運輸区"
+            ],
+            [
+              "note",
+              {
+                "ja": "本データには同梱せず、外部参照のみ",
+                "en": "Not included in this data; referenced externally only"
+              }
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "200系、停止位置目標、軌道設備その他構造物",
+            "en": "200 series, stop position markers, track equipment and other structures"
+          },
+          "lines": [
+            [
+              "copy",
+              "Copyright(C) 2016-2023 寝台急行銀河81号"
+            ],
+            [
+              "url",
+              "http://tabi-mo.travel.coocan.jp/"
+            ],
+            [
+              "texture",
+              "Copyright(C) 2016-2023 F81_tec200"
+            ],
+            [
+              "license",
+              {
+                "ja": "GNU GPL Version 2以降で提供",
+                "en": "GNU GPL version 2 or later"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "他列車・留置車両",
+        "en": "AI-controlled trains and stabled vehicles"
+      },
+      "items": [
+        {
+          "name": {
+            "ja": "E2系0番台",
+            "en": "E2 series 0 subseries"
+          },
+          "lines": [
+            [
+              "model",
+              "寝台急行銀河81号"
+            ],
+            [
+              "texture",
+              "F81_tec200"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "E4系",
+            "en": "E4 series"
+          },
+          "lines": [
+            [
+              "by",
+              "サハ２０９（@saha209_ura）"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "189系あさま色 BVEストラクチャセット Ver3.0",
+            "en": "189 series Asama livery BVE structure set Ver 3.0"
+          },
+          "lines": [
+            [
+              "copy",
+              "(C)Nakano_Kazusa（中野かずさ）"
+            ],
+            [
+              "url",
+              "http://umikaze81.net/"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "189系中央ライナーC2編成 BVEストラクチャセット Ver3.0",
+            "en": "189 series Chuo Liner C2 set BVE structure set Ver 3.0"
+          },
+          "lines": [
+            [
+              "copy",
+              "(C)Nakano_Kazusa（中野かずさ）"
+            ],
+            [
+              "url",
+              "http://umikaze81.net/"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "長野電鉄2100系 スノーモンキー",
+            "en": "Nagano Electric Railway 2100 series “Snow Monkey”"
+          },
+          "lines": [
+            [
+              "original",
+              {
+                "ja": "253系成田エクスプレス BVEストラクチャセット Ver.2.0　(C)Nakano_Kazusa（中野かずさ）",
+                "en": "253 series Narita Express BVE structure set Ver 2.0 (C)Nakano_Kazusa"
+              }
+            ],
+            [
+              "mod",
+              {
+                "ja": "長野電鉄仕様へのテクスチャ改造：simao",
+                "en": "Textures modified to Nagano Electric Railway specification: simao"
+              }
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "383系 車両ストラクチャー Ver1.0.0",
+            "en": "383 series vehicle structure Ver 1.0.0"
+          },
+          "lines": [
+            [
+              "by",
+              "kuusemi"
+            ],
+            [
+              "url",
+              "https://twitter.com/kuusemi"
+            ],
+            [
+              "note",
+              {
+                "ja": "パンタグラフにJimba制作のPS33B素材を使用",
+                "en": "Pantographs use the PS33B asset created by Jimba"
+              }
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "コンテナ車（コキ各形式）",
+            "en": "Container wagons (Koki types)"
+          },
+          "lines": [
+            [
+              "original",
+              "狩野"
+            ],
+            [
+              "mod",
+              "NT/fiv（かんたんのゆめ）"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "EH200形",
+            "en": "Class EH200"
+          },
+          "lines": [
+            [
+              "by",
+              "とまり"
+            ],
+            [
+              "url",
+              "https://tomarimasen.yu-yake.com/"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "EF64形・EF65形",
+            "en": "Classes EF64 and EF65"
+          },
+          "lines": [
+            [
+              "by",
+              "InitG"
+            ],
+            [
+              "url",
+              "http://initg.blog.fc2.com/"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "E127系100番台",
+            "en": "E127 series 100 subseries"
+          },
+          "lines": [
+            [
+              "by",
+              "Shino"
+            ],
+            [
+              "url",
+              "https://sites.google.com/view/shino-bve/terms"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "115系（300番台ベース）",
+            "en": "115 series (based on 300 subseries)"
+          },
+          "lines": [
+            [
+              "by",
+              "サハ２０９（@saha209_ura）"
+            ],
+            [
+              "mod",
+              {
+                "ja": "長野色・新長野色への塗り替え：simao",
+                "en": "Repainted in Nagano and new Nagano liveries: simao"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "運転車両",
+        "en": "Driven train"
+      },
+      "items": [
+        {
+          "name": {
+            "ja": "E2系新幹線電車（0番台 N編成）",
+            "en": "E2 series Shinkansen EMU (0 subseries, N set)"
+          },
+          "lines": [
+            [
+              "by",
+              "F81Tec200"
+            ],
+            [
+              "bve6",
+              "simao"
+            ],
+            [
+              "note",
+              {
+                "ja": "車両データ作者より直接同梱許可を取得",
+                "en": "Included with direct permission from the author of the vehicle data"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "保安装置・関連プラグイン",
+        "en": "Train protection system and plugins"
+      },
+      "items": [
+        {
+          "name": "ATCFS",
+          "lines": [
+            [
+              "by",
+              "s520"
+            ],
+            [
+              "copy",
+              "Copyright (c) 2018 S520"
+            ],
+            [
+              "license",
+              {
+                "ja": "2-clause BSD license（BVEC_ATS、OS_ATS の一部を含む）",
+                "en": "2-clause BSD license (includes parts of BVEC_ATS and OS_ATS)"
+              }
+            ],
+            [
+              "dist",
+              "GitHub / s520 / ATCFS"
+            ],
+            [
+              "note",
+              {
+                "ja": "車両フォルダ内の LICENSE_ATCFS.txt を参照",
+                "en": "See LICENSE_ATCFS.txt in the vehicle folder"
+              }
+            ]
+          ]
+        },
+        {
+          "name": "bve-plugin-bridge",
+          "lines": [
+            [
+              "by",
+              "magicant"
+            ],
+            [
+              "license",
+              "Unlicense"
+            ],
+            [
+              "dist",
+              "GitHub / magicant / bve-plugin-bridge"
+            ],
+            [
+              "note",
+              {
+                "ja": "車両フォルダ内の LICENSE_bve-plugin-bridge.txt を参照",
+                "en": "See LICENSE_bve-plugin-bridge.txt in the vehicle folder"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "音声",
+        "en": "Audio"
+      },
+      "items": [
+        {
+          "name": {
+            "ja": "長野新幹線 車内放送（asama_nagano）",
+            "en": "Nagano Shinkansen on-board announcements (asama_nagano)"
+          },
+          "lines": [
+            [
+              "audio",
+              "おりはら"
+            ],
+            [
+              "source",
+              "oriori -Station館-"
+            ]
+          ]
+        },
+        {
+          "name": {
+            "ja": "他列車の走行音",
+            "en": "Running sounds of AI-controlled trains"
+          },
+          "lines": [
+            [
+              "rec",
+              "simao"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "地理・地図データ",
+        "en": "Geographic and map data"
+      },
+      "items": [
+        {
+          "name": {
+            "ja": "国土地理院",
+            "en": "Geospatial Information Authority of Japan (GSI)"
+          },
+          "lines": [
+            [
+              "source",
+              {
+                "ja": "国土地理院 基盤地図情報（ベクトルタイル提供実験）、地理院タイル（標高タイル）を加工して作成",
+                "en": "Created by processing GSI Fundamental Geospatial Data (vector tile experiment) and GSI Tiles (elevation tiles)"
+              }
+            ],
+            [
+              "note",
+              {
+                "ja": "空中写真・シームレス写真を沿線景観の判読の参考に使用",
+                "en": "Aerial and seamless photographs were used as reference for interpreting lineside scenery"
+              }
+            ],
+            [
+              "url",
+              "https://maps.gsi.go.jp/development/ichiran.html"
+            ],
+            [
+              "note",
+              {
+                "ja": "本データは国土地理院が作成したものではありません。",
+                "en": "This data was not created by the Geospatial Information Authority of Japan."
+              }
+            ]
+          ]
+        },
+        {
+          "name": "OpenStreetMap",
+          "lines": [
+            [
+              "copy",
+              "© OpenStreetMap contributors"
+            ],
+            [
+              "license",
+              "Open Database License（ODbL）1.0"
+            ],
+            [
+              "url",
+              "https://www.openstreetmap.org/copyright"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "その他",
+        "en": "Other"
+      },
+      "items": [
+        {
+          "name": "BVE Trainsim",
+          "lines": [
+            [
+              "by",
+              "mackoy"
+            ],
+            [
+              "url",
+              "https://bvets.net/"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "thanks": [
+    "寝台急行銀河81号",
+    "F81Tec200",
+    "ゆーてつ",
+    "タコスきょうだい"
+  ]
+}

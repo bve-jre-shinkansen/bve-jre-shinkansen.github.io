@@ -1,0 +1,44 @@
+{%- set L = i18n[lang] -%}
+{%- set other = "en" if lang == "ja" else "ja" -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="alternate" hreflang="ja" href="{{ site.url }}{{ page.url | altLang('ja') }}">
+<link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.url | altLang('en') }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+<meta property="og:type" content="{{ 'website' if page.url == '/' + lang + '/' else 'article' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}{{ ogImage or site.ogImage }}">
+<meta property="og:locale" content="{{ 'ja_JP' if lang == 'ja' else 'en_US' }}">
+<meta property="og:locale:alternate" content="{{ 'en_US' if lang == 'ja' else 'ja_JP' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@{{ site.x }}">
+<meta name="theme-color" content="#2A2D31">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+{%- for f in site.fonts %}
+<link rel="stylesheet" href="{{ f }}">
+{%- endfor %}
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{localStorage.setItem('lang','{{ lang }}')}catch(e){}</script>
+</head>
+<body{% if route %} data-route="{{ route }}"{% endif %}>
+<a class="skip" href="#main">{{ L.skip }}</a>
+{% include "partials/header.njk" %}
+<main id="main">
+{{ content | safe }}
+</main>
+{% include "partials/ad-slot.njk" %}
+{% include "partials/footer.njk" %}
+{%- if scripts %}{% for s in scripts %}
+<script src="{{ s }}" defer></script>{% endfor %}{% endif %}
+</body>
+</html>
