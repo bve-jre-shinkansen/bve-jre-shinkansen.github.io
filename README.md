@@ -30,7 +30,7 @@ $env:PATH_PREFIX="/bve-jre-shinkansen-web/"; npx eleventy
 
 1. GitHub にリポジトリを作り、このフォルダの中身を push する。
 2. リポジトリの **Settings > Pages > Build and deployment > Source** を **GitHub Actions** にする。
-3. `main` に push すると `.github/workflows/deploy.yml` が動き、`https://<ユーザー名>.github.io/<リポジトリ名>/` に公開される。
+3. **Actions タブ → Deploy to GitHub Pages → Run workflow** を押すと `.github/workflows/deploy.yml` が動き、`https://<ユーザー名>.github.io/<リポジトリ名>/` に公開される。
 4. `src/_data/site.json` の `url` を実際の公開 URL（末尾スラッシュなし）に書き換える。OGP・canonical・sitemap に使われる。
 
 ### 独自ドメインに移行する場合
@@ -40,6 +40,9 @@ $env:PATH_PREFIX="/bve-jre-shinkansen-web/"; npx eleventy
 3. `site.json` の `url` を `https://bve-jre.example.jp` にする。
 
 ---
+
+公開前は手動実行のみにしてあり、push しても公開されません。公開後に push で自動更新したい場合は `deploy.yml` の `push:` の行のコメントを外してください。
+公開を取り下げるときは Settings → Pages の「Unpublish site」を使います。
 
 ## 3. 更新手順
 

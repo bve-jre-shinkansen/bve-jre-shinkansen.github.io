@@ -1,10 +1,12 @@
-# GitHub Pages へ自動デプロイ（main への push で実行）
+# GitHub Pages へのデプロイ
+# 現在は手動実行のみ（Actions タブ > Deploy to GitHub Pages > Run workflow）。push しても公開されない。
+# 公開後に push で自動デプロイしたくなったら、下の push の3行のコメントを外す。
 # 初回のみ: リポジトリの Settings > Pages > Source を「GitHub Actions」にする。
 name: Deploy to GitHub Pages
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+  # push:
+  #   branches: [main]
 permissions:
   contents: read
   pages: write

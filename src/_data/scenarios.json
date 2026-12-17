@@ -19,7 +19,7 @@
     "stops": ["takasaki", "annaka", "karuizawa", "sakudaira", "ueda", "nagano"],
     "km": 117.4,
     "recordedKm": 128,
-    "protection": { "ja": "ATC（ATCFS）", "en": "ATC (ATCFS plugin)" },
+    "protection": { "ja": "N-ATC（ATCFS）", "en": "N-ATC (ATCFS plugin)" },
     "env": { "ja": "BVE Trainsim 6（64bit）", "en": "BVE Trainsim 6 (64-bit)" },
     "files": {
       "standard": "JRE_ShinkansenT_Asama517E_TakasakiStart.txt",
