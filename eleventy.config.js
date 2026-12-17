@@ -66,6 +66,13 @@ export default function (eleventyConfig) {
       gsteep += `<rect x="${f(x(a2))}" y="${f(Math.min(gy(g), gy(0)))}" width="${f(Math.max(1, x(b) - x(a2)))}" height="${f(Math.abs(gy(g) - gy(0)))}"/>`;
     }
     const ja = lang === "ja";
+    // summit (highest point) with estimated absolute elevation
+    const top1 = smp.reduce((a, b) => (b[1] > a[1] ? b : a));
+    const sx = x(top1[0]), sy = y(top1[1]);
+    const elev = Math.round(top1[1] + (P.railAnchor || 0));
+    const label = ja ? "最高地点　標高 約" + elev + " m" : "Summit, approx. " + elev + " m";
+    const lw = ja ? 13 * label.length : 8.7 * label.length;
+    const summit = `<g class="pf-summit"><line x1="${f(sx)}" x2="${f(sx + 14)}" y1="${f(sy)}" y2="${f(sy + 22)}"/><rect x="${f(sx + 10)}" y="${f(sy + 22)}" width="${f(lw + 16)}" height="24"/><text x="${f(sx + 18)}" y="${f(sy + 39)}">${label}</text><circle cx="${f(sx)}" cy="${f(sy)}" r="5"/></g>`;
     let grid = "";
     for (const z of [0, 200, 400, 600, 800]) grid += `<line class="pf-grid" x1="${L}" x2="${W - R}" y1="${f(y(z))}" y2="${f(y(z))}"/><text class="pf-tick" x="${L - 8}" y="${f(y(z)) + 4}" text-anchor="end">${z}</text>`;
     for (const g of [30, 0, -30]) grid += `<line class="pf-grid${g === 0 ? " pf-zero" : ""}" x1="${L}" x2="${W - R}" y1="${f(gy(g))}" y2="${f(gy(g))}"/><text class="pf-tick" x="${L - 8}" y="${f(gy(g)) + 4}" text-anchor="end">${g > 0 ? "+" : ""}${g}</text>`;
@@ -76,14 +83,15 @@ export default function (eleventyConfig) {
       st += `<line class="pf-st" x1="${f(X)}" x2="${f(X)}" y1="${top - 6}" y2="${gy0 + H2 / 2}"/><text class="pf-stn" x="${f(X)}" y="${top - 12}" text-anchor="${anchor}">${ja ? s.ja : s.en}</text>`;
     });
     const t = ja
-      ? { a1: "高崎からの高低差（m）", a2: "勾配（‰）", cap: "本データの線形（工事誌等に基づく）から計算した縦断面図。高低差は高崎を0 mとした相対値。赤は25‰以上の区間。", title: "高崎～長野新幹線車両センターの縦断面図" }
-      : { a1: "Height above Takasaki (m)", a2: "Gradient (‰)", cap: "Vertical profile calculated from this route data’s alignment (based on construction records). Heights are relative to Takasaki (0 m). Red marks gradients of 25‰ or more.", title: "Vertical profile, Takasaki – Nagano Shinkansen Depot" };
+      ? { a1: "高崎からの高低差（m）", a2: "勾配（‰）", cap: "本データの線形（工事誌等に基づく）から計算した縦断面図。高低差は高崎を0 mとした相対値。赤は25‰以上の区間。最高地点の標高は、国土地理院の標高データとの照合から推定したレール面の値。", title: "高崎～長野新幹線車両センターの縦断面図" }
+      : { a1: "Height above Takasaki (m)", a2: "Gradient (‰)", cap: "Vertical profile calculated from this route data’s alignment (based on construction records). Heights are relative to Takasaki (0 m). Red marks gradients of 25‰ or more. The summit elevation is an estimate for rail level, based on comparison with GSI elevation data.", title: "Vertical profile, Takasaki – Nagano Shinkansen Depot" };
     const data = JSON.stringify(smp.map((s) => [+((s[0] - o) / 1000).toFixed(1), Math.round(s[1]), s[2]]));
     return `<figure class="pf" data-profile>
 <svg viewBox="0 0 ${W} ${top + H1 + gap + H2 + 26}" role="img" aria-label="${t.title}">
 <title>${t.title}</title>
 ${grid}
 <path class="pf-area" d="${area}"/><path class="pf-line" d="${line}"/><path class="pf-steep" d="${steep}"/>
+${summit}
 <path class="pf-garea" d="${gl}"/><g class="pf-gsteep">${gsteep}</g>
 ${st}
 <text class="pf-ax" x="${L}" y="${top + H1 + 18}">${t.a1}</text>

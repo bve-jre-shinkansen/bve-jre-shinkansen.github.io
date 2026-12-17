@@ -66,6 +66,7 @@ for (a,r),(b,_) in zip(cev,cev[1:]):
     if r!=0 and b>a: curves.append([round(a),round(b),r])
 out={"source":"Map/Hokuriku/Takasaki_Nagano.txt, Map/Hokuriku/NaganoCenter/6toK2/6toK2.txt (Gradient), Map/Joetsu/Omiya_Takasaki.txt (initial gradient)",
      "origin":109800,"_origin_note":"高崎の停止位置付近の距離程。km表示 = (距離程-origin)/1000",
+     "railAnchor":108.25,"_railAnchor_note":"高崎側の高低差0 mに対するレール面標高の推定値（国土地理院 DEM との照合による。実測標高での確認ではない）",
      "samples":samples,"segments":m,"curves":curves}
 json.dump(out,open(sys.argv[1],'w'),separators=(',',':'))
 zs=[s[1] for s in samples]

@@ -395,3 +395,10 @@ html[lang="en"] .hero .info{flex-direction:column}
 .pf-scroll{max-width:100%}
 .pf-wrap{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule)}
 .pf-wrap + .art{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule)}
+.pf-summit circle{fill:var(--livery-asama-red);stroke:#fff;stroke-width:2}
+.pf-summit text{font:700 14px var(--f-ja);fill:var(--ink)}
+.sec.dark .pf-summit text{fill:#fff}
+.pf-summit rect{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+.pf-summit line{stroke:var(--ink);stroke-width:1}
+.sec.dark .pf-summit rect{fill:var(--char);stroke:#fff}
+.sec.dark .pf-summit line{stroke:#fff}
