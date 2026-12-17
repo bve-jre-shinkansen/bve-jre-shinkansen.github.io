@@ -234,17 +234,16 @@
     {
       "file": "viaduct-openbve",
       "station": null,
-      "ja": "沿線",
-      "en": "Lineside",
-      "altJa": "山あいの高架橋を走るE2系N編成",
-      "altEn": "An E2 series N set on a viaduct between wooded hills",
+      "ja": "佐久平～上田",
+      "en": "Sakudaira – Ueda",
+      "altJa": "佐久平～上田間、山あいの高架橋を走るE2系N編成",
+      "altEn": "An E2 series N set on a viaduct between wooded hills, between Sakudaira and Ueda",
       "tags": [
         "route-nagano",
         "vehicle-e2n",
         "openbve"
       ],
-      "sim": "openbve",
-      "_todo": "場所を確認して ja/en を差し替える"
+      "sim": "openbve"
     }
   ],
   "simLabels": {
