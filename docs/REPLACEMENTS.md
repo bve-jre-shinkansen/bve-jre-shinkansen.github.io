@@ -42,7 +42,7 @@
 
 | 項目 | 場所 | 内容 |
 |---|---|---|
-| 場所未記入のギャラリー画像 | `src/_data/gallery.json` の `chikuma-lightue`・`viaduct-openbve` | キャプションを仮に「沿線」にしている（`_todo` 付き）。場所が分かったら ja/en を差し替える |
+| 場所未記入のギャラリー画像 | `src/_data/gallery.json` の `viaduct-openbve` | キャプションを仮に「沿線」にしている（`_todo` 付き）。場所が分かったら ja/en を差し替える |
 
 
 | 項目 | 場所 | 内容 |

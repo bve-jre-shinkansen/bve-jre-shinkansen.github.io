@@ -60,17 +60,16 @@
     {
       "file": "chikuma-lightue",
       "station": null,
-      "ja": "沿線",
-      "en": "Lineside",
-      "altJa": "川を渡る高架橋を走るE2系N編成と、隣の斜張橋の主塔。対岸に住宅地が広がる",
-      "altEn": "An E2 series N set on a viaduct crossing a river beside the tower of a cable-stayed bridge, with houses on the far bank",
+      "ja": "第二千曲川橋梁（佐久平～上田）",
+      "en": "2nd Chikuma River Bridge (Sakudaira – Ueda)",
+      "altJa": "第二千曲川橋梁を渡るE2系N編成と斜張橋の主塔。対岸に住宅地が広がる",
+      "altEn": "An E2 series N set crossing the 2nd Chikuma River Bridge, a cable-stayed bridge, with houses on the far bank",
       "tags": [
         "route-nagano",
         "vehicle-e2n",
         "lightue"
       ],
-      "sim": "lightue",
-      "_todo": "場所（橋・川の名前）を確認して ja/en を差し替える"
+      "sim": "lightue"
     },
     {
       "file": "karuizawa",
