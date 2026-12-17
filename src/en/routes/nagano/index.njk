@@ -6,6 +6,7 @@ navKey: routes
 route: nagano
 crumb: [{ href: "/en/routes/", label: "Routes" }]
 lead: "Takasaki – Nagano Shinkansen Depot, approx. 128 km"
+scripts: ["/assets/js/profile.js"]
 ---
 {%- set r = routes | find('id', 'nagano') -%}
 <section class="sec first">
@@ -21,6 +22,9 @@ lead: "Takasaki – Nagano Shinkansen Depot, approx. 128 km"
   <div class="wrap">
     <h2 id="ln" class="h2">Route map</h2>
     {% set stops = null %}{% include "partials/line.njk" %}
+    <h3 class="pf-h">Vertical profile</h3>
+    <p class="pf-fact">Shortly after Annaka-Haruna, <strong>a 30‰ climb continues for about 21 km</strong>. Karuizawa is <strong>about 830 m higher</strong> than Takasaki (calculated from this route data).</p>
+    <div class="pf-scroll">{% profile "en" %}</div>
   </div>
 </section>
 <section class="sec" aria-labelledby="sc">

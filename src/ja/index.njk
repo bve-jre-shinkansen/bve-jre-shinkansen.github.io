@@ -3,6 +3,7 @@ layout: layouts/base.njk
 title: "長野新幹線 あさま517号 BVE Trainsim 用路線データ"
 description: "2012年7月の長野新幹線を、車両、線形、地形、沿線景観、ダイヤ、保安装置を含めて BVE Trainsim 6 上に再現する個人制作プロジェクト。第一弾「あさま517号」β版を2026年12月24日に公開予定。"
 navKey: home
+scripts: ["/assets/js/profile.js"]
 ---
 {%- set sc = scenarios | find('id', 'asama-517') -%}
 {%- set rel = releases[0] -%}
@@ -48,6 +49,9 @@ navKey: home
   <div class="wrap">
     <h2 id="ln" class="h2">収録区間　高崎～長野新幹線車両センター</h2>
     {% set stops = sc.stops %}{% include "partials/line.njk" %}
+    <h3 class="pf-h">縦断面図</h3>
+    <p class="pf-fact">安中榛名を出てすぐから、<strong>30‰の上り勾配が約21 km</strong>にわたって続きます。高崎から軽井沢までの高低差は<strong>約830 m</strong>です（本データの線形から計算）。</p>
+    <div class="pf-scroll">{% profile "ja" %}</div>
   </div>
 </section>
 

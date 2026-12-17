@@ -56,6 +56,7 @@ $env:PATH_PREFIX="/sub/"; npx eleventy   # 例。本番はルート配信なの�
 | シナリオを追加する | `scenarios.json` に1件追加し、`routes.json` の該当路線の `scenarios` に id を足す。詳細ページは `src/ja/routes/<路線>/<id>.njk` と `src/en/...` を既存ページを複製して作る |
 | 路線を追加する／上越新幹線を公開する | `routes.json` の `status` を `beta` などに変更。路線ページ `src/ja/routes/joetsu.njk` を書き換える |
 | 駅・営業キロを直す | `stations.json` |
+| 縦断面図を作り直す（線形を変えたとき） | `python tools/build_profile.py src/_data/profile.json <配布データ>/Scenarios/JRE_Shinkansen/Map` を実行。`Hokuriku/Takasaki_Nagano.txt`・`NaganoCenter/6toK2/6toK2.txt`・`Joetsu/Omiya_Takasaki.txt` の Gradient 命令から計算する（ファイルは読むだけ） |
 | クレジットを追加・修正する | `credits.json`（README と同じ順序で管理） |
 | ギャラリー画像を追加する | 画像を `src/assets/img/screens/<名前>-960.webp` と `-1920.webp` の2サイズで置き、`gallery.json` の `items` に追加 |
 | メニュー・フッターの項目 | `i18n.json` |

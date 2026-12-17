@@ -358,3 +358,40 @@ html[lang="en"] .hero .info{flex-direction:column}
 .sec.dark .btn.pri[aria-disabled="true"]{background:#3A3E44;border-color:#5A5F66;color:var(--on-dark-2)}
 .sec.dark code{background:#3A3E44;color:#fff}
 @media (max-width:560px){.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.filters button,.filters .grp{flex:none}}
+/* Vertical profile */
+.pf{position:relative;margin:24px 0 0}
+.pf svg{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
+.pf-area{fill:rgba(26,43,93,.10)}
+.pf-line{fill:none;stroke:var(--deep);stroke-width:2;stroke-linejoin:round}
+.pf-steep{fill:none;stroke:var(--livery-asama-red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pf-garea{fill:var(--deep);opacity:.55}
+.pf-gsteep rect{fill:var(--livery-asama-red)}
+.pf-grid{stroke:var(--rule);stroke-width:1}
+.pf-zero{stroke:var(--mute)}
+.pf-tick{font:600 13px var(--f-lat);fill:var(--mute)}
+.pf-st{stroke:var(--mute);stroke-width:1;stroke-dasharray:2 4}
+.pf-stn{font:700 14px var(--f-ja);fill:var(--ink)}
+.pf-ax{font:700 12px var(--f-ja);fill:var(--mute)}
+.pf-cross{stroke:var(--ink);stroke-width:1}
+.pf-dot{fill:#fff;stroke:var(--ink);stroke-width:2}
+.pf-tip{position:absolute;top:calc(14% + 8px);margin:0;background:var(--char);color:#fff;font:700 13px var(--f-ja);padding:4px 10px;white-space:nowrap;pointer-events:none}
+.pf figcaption{font-size:13px;color:var(--mute);padding-top:6px}
+.sec.dark .pf-area{fill:rgba(255,255,255,.10)}
+.sec.dark .pf-line{stroke:#fff}
+.sec.dark .pf-garea{fill:#fff;opacity:.45}
+.sec.dark .pf-grid{stroke:#4A4F56}.sec.dark .pf-zero{stroke:#8A9098}
+.sec.dark .pf-tick,.sec.dark .pf-ax{fill:var(--on-dark-2)}
+.sec.dark .pf-st{stroke:#6A7077}
+.sec.dark .pf-stn{fill:#fff}
+.sec.dark .pf-cross{stroke:#fff}.sec.dark .pf-dot{stroke:#fff;fill:var(--char)}
+.sec.dark .pf-tip{background:#fff;color:var(--char)}
+.sec.dark .pf figcaption{color:var(--on-dark-2)}
+.pf-scroll{overflow-x:auto}
+@media (max-width:760px){.pf-scroll .pf{min-width:760px}}
+.pf-h{font-size:18px;margin:48px 0 6px}
+.pf-fact{margin:0;max-width:44em}
+.pf-fact strong{color:inherit;border-bottom:3px solid var(--livery-asama-red)}
+.art .body{min-width:0}
+.pf-scroll{max-width:100%}
+.pf-wrap{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule)}
+.pf-wrap + .art{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule)}
