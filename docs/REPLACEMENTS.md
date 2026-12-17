@@ -10,7 +10,7 @@
 | ファイルサイズ | 同 `download.standard.size` | `null`（未定） |
 | SHA-256 | 同 `download.standard.sha256` | `null`（未定） |
 | 公開状態 | 同 `status` | `planned`。公開したら `released` に（お知らせ・更新履歴の文言が「公開しました」に変わる） |
-| 公開 URL | `src/_data/site.json` → `url` | `https://simasima2026.github.io/bve-jre-shinkansen-web`（リポジトリ simasima2026/bve-jre-shinkansen-web） |
+| 公開 URL | `src/_data/site.json` → `url` | `https://bve-jre-shinkansen.github.io`（リポジトリ bve-jre-shinkansen/bve-jre-shinkansen.github.io） |
 
 ## 内容の確認をお願いしたいもの
 

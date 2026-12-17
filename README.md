@@ -1,6 +1,6 @@
 # BVE JRE Shinkansen Project 公式サイト
 
-公開URL: https://simasima2026.github.io/bve-jre-shinkansen-web/
+公開URL: https://bve-jre-shinkansen.github.io/
 
 GitHub Pages で公開する静的サイトのソースです。[Eleventy](https://www.11ty.dev/)（11ty）で HTML を生成します。
 サーバー側の処理はありません。
@@ -23,15 +23,16 @@ npm run build     # _site/ に書き出し
 サブディレクトリ配信を手元で確かめる場合（Windows PowerShell）:
 
 ```
-$env:PATH_PREFIX="/bve-jre-shinkansen-web/"; npx eleventy
+$env:PATH_PREFIX="/sub/"; npx eleventy   # 例。本番はルート配信なので通常は不要
 ```
 
 ## 2. 公開する（GitHub Pages）
 
 1. GitHub にリポジトリを作り、このフォルダの中身を push する。
 2. リポジトリの **Settings > Pages > Build and deployment > Source** を **GitHub Actions** にする。
-3. **Actions タブ → Deploy to GitHub Pages → Run workflow** を押すと `.github/workflows/deploy.yml` が動き、`https://<ユーザー名>.github.io/<リポジトリ名>/` に公開される。
-4. `src/_data/site.json` の `url` を実際の公開 URL（末尾スラッシュなし）に書き換える。OGP・canonical・sitemap に使われる。
+3. **Actions タブ → Deploy to GitHub Pages → Run workflow** を押すと `.github/workflows/deploy.yml` が動き、公開される。
+   - リポジトリ名が `<名前>.github.io`（現在の `bve-jre-shinkansen/bve-jre-shinkansen.github.io`）ならルート `https://<名前>.github.io/` に、それ以外は `https://<名前>.github.io/<リポジトリ名>/` に配信される。
+4. `src/_data/site.json` の `url` を実際の公開 URL（末尾スラッシュなし）にする。OGP・canonical・sitemap に使われる。
 
 ### 独自ドメインに移行する場合
 

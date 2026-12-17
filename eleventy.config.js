@@ -3,7 +3,7 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 /**
  * BVE JRE Shinkansen Project — site build
  *
- * PATH_PREFIX  : GitHub Pages のサブディレクトリ（例 "/bve-jre-shinkansen-web/"）。
+ * PATH_PREFIX  : GitHub Pages のサブディレクトリ（例 "/repo-name/"）。
  *                独自ドメインに移行したら "/" にする。未指定なら "/"（ルート配信）。
  */
 export default function (eleventyConfig) {
