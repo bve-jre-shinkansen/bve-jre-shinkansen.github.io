@@ -18,24 +18,15 @@ lead: "長野新幹線 あさま517号（2012年7月）β版"
       <table class="spec">
         <tr><th>公開日</th><td>{{ rel.date | longDate('ja') }}{% if rel.status == 'planned' %}（予定）{% endif %}</td></tr>
         <tr><th>対応環境</th><td>{{ sc.env.ja }}</td></tr>
-        <tr><th>ファイルサイズ</th><td>{% if dl.size %}{{ dl.size }}{% else %}<span class="tbd">未定</span>{% endif %}</td></tr>
-        <tr><th>SHA-256</th><td>{% if dl.sha256 %}<code>{{ dl.sha256 }}</code>{% else %}<span class="tbd">未定</span>{% endif %}</td></tr>
       </table>
     </div>
-    <div class="acts">
-      {%- if dl.url %}
-      <a class="btn pri" href="{{ dl.url }}">ダウンロード</a>
-      {%- else %}
-      <span class="btn pri" aria-disabled="true">{{ rel.date | longDate('ja') }}公開予定</span>
-      {%- endif %}
-      <a class="btn" href="/ja/terms/">利用条件</a>
-    </div>
+    <div class="acts"><p class="note" style="max-width:16em">ダウンロードボタンは<a href="#get">このページの最後</a>にあります。β版についての注意、必須外部データ、導入方法をお読みの上でダウンロードしてください。</p></div>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
-    <div class="notice" role="note">
+    <div class="notice" role="note" id="beta">
       <p class="h">β版について</p>
       <p>本データは開発途中のβ版です。一部の沿線景観、建築物、鉄道設備、駅構内、他列車等については、未実装・簡略化・暫定的な表現が含まれています。</p>
       <p>2012年7月当時の長野新幹線の再現を目指していますが、当時の資料が十分に得られない箇所については、前後の年代の資料や現在の地理情報を参考に制作しているため、一部に年代の相違があります。また、実際の鉄道施設、列車運行、保安装置の挙動等を完全に再現するものではありません。</p>
@@ -58,7 +49,7 @@ lead: "長野新幹線 あさま517号（2012年7月）β版"
     </div>
   </div>
 
-  <div class="wrap art">
+  <div class="wrap art" id="nagoya">
     <h2>必須外部データ<span class="sub">Nagoya_Common</span></h2>
     <div class="body">
       <p>別途、樽モト氏制作の共通ストラクチャセット「Nagoya_Common（なごこ）」が必要です。本データには同梱していません。</p>
@@ -71,7 +62,7 @@ lead: "長野新幹線 あさま517号（2012年7月）β版"
     </div>
   </div>
 
-  <div class="wrap art">
+  <div class="wrap art" id="install">
     <h2>導入手順</h2>
     <div class="body">
       <ol class="steps">
@@ -107,11 +98,33 @@ lead: "長野新幹線 あさま517号（2012年7月）β版"
     </div>
   </div>
 
+</section>
+
+<section class="sec dark" id="get" aria-labelledby="geth">
   <div class="wrap art">
-    <h2>ご利用の前に</h2>
+    <h2 id="geth">ダウンロード</h2>
     <div class="body">
-      <p>本データのご利用にあたっては<a href="/ja/terms/">利用条件</a>をご確認ください。β版では、改造データ・パッチ等の公開について制限があります。</p>
-      <p>運転方法は<a href="/ja/driving-guide/">運転指南</a>をご覧ください。</p>
+      <p>ダウンロードの前に、次の点をご確認ください。</p>
+      <ul>
+        <li>開発途中のβ版です。未実装・暫定的な表現を含みます（<a href="#beta">β版について</a>）。</li>
+        <li>別途、共通ストラクチャセット「Nagoya_Common」が必要です（<a href="#nagoya">必須外部データ</a>）。</li>
+        <li>β版では、改造データ・追加パッチ等の公開に制限があります（<a href="/ja/terms/">利用条件</a>）。</li>
+        <li>停車駅への進入時には、30信号に対する ATC 確認扱い（Space キー）が必要です（<a href="/ja/driving-guide/">運転指南</a>）。</li>
+      </ul>
+      <table class="spec spec-dark">
+        <tr><th>版</th><td>{{ sc.name.ja }}　{{ rel.version }}版　Build {{ rel.build }}</td></tr>
+        <tr><th>公開日</th><td>{{ rel.date | longDate('ja') }}{% if rel.status == 'planned' %}（予定）{% endif %}</td></tr>
+        <tr><th>ファイルサイズ</th><td>{% if dl.size %}{{ dl.size }}{% else %}<span class="tbd">未定</span>{% endif %}</td></tr>
+        <tr><th>SHA-256</th><td>{% if dl.sha256 %}<code>{{ dl.sha256 }}</code>{% else %}<span class="tbd">未定</span>{% endif %}</td></tr>
+      </table>
+      <div class="btns" style="margin-top:28px">
+        {%- if dl.url %}
+        <a class="btn pri" href="{{ dl.url }}">ダウンロード</a>
+        {%- else %}
+        <span class="btn pri" aria-disabled="true">{{ rel.date | longDate('ja') }}公開予定</span>
+        {%- endif %}
+        <a class="btn" href="/ja/terms/">利用条件を読む</a>
+      </div>
     </div>
   </div>
 </section>

@@ -18,24 +18,15 @@ lead: "Nagano Shinkansen Asama 517 (July 2012), beta"
       <table class="spec">
         <tr><th>Release date</th><td>{{ rel.date | longDate('en') }}{% if rel.status == 'planned' %} (planned){% endif %}</td></tr>
         <tr><th>Simulator</th><td>{{ sc.env.en }}</td></tr>
-        <tr><th>File size</th><td>{% if dl.size %}{{ dl.size }}{% else %}<span class="tbd">TBD</span>{% endif %}</td></tr>
-        <tr><th>SHA-256</th><td>{% if dl.sha256 %}<code>{{ dl.sha256 }}</code>{% else %}<span class="tbd">TBD</span>{% endif %}</td></tr>
       </table>
     </div>
-    <div class="acts">
-      {%- if dl.url %}
-      <a class="btn pri" href="{{ dl.url }}">Download</a>
-      {%- else %}
-      <span class="btn pri" aria-disabled="true">Available {{ rel.date | longDate('en') }}</span>
-      {%- endif %}
-      <a class="btn" href="/en/terms/">Terms of Use</a>
-    </div>
+    <div class="acts"><p class="note" style="max-width:16em">The download button is at <a href="#get">the end of this page</a>. Please read the beta notes, the required add-on and the installation steps first.</p></div>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
-    <div class="notice" role="note">
+    <div class="notice" role="note" id="beta">
       <p class="h">About the beta</p>
       <p>This is a beta release of route data still in development. Some lineside scenery, buildings, railway equipment, station areas and AI-controlled trains are missing, simplified or provisional.</p>
       <p>The aim is to recreate the Nagano Shinkansen as it was in July 2012. Where sources from that time could not be found, material from nearby years and present-day geographic data was used, so some details do not match the period. The data does not fully reproduce real railway facilities, train operations or the behaviour of the train protection system.</p>
@@ -58,7 +49,7 @@ lead: "Nagano Shinkansen Asama 517 (July 2012), beta"
     </div>
   </div>
 
-  <div class="wrap art">
+  <div class="wrap art" id="nagoya">
     <h2>Required add-on<span class="sub">Nagoya_Common</span></h2>
     <div class="body">
       <p>You also need Nagoya_Common, a shared scenery object set created by Tarumoto. It is not included in this download.</p>
@@ -71,7 +62,7 @@ lead: "Nagano Shinkansen Asama 517 (July 2012), beta"
     </div>
   </div>
 
-  <div class="wrap art">
+  <div class="wrap art" id="install">
     <h2>Installation</h2>
     <div class="body">
       <ol class="steps">
@@ -107,11 +98,33 @@ lead: "Nagano Shinkansen Asama 517 (July 2012), beta"
     </div>
   </div>
 
+</section>
+
+<section class="sec dark" id="get" aria-labelledby="geth">
   <div class="wrap art">
-    <h2>Before you start</h2>
+    <h2 id="geth">Download</h2>
     <div class="body">
-      <p>Please read the <a href="/en/terms/">Terms of Use</a>. During the beta there are restrictions on publishing modified data and patches.</p>
-      <p>For how to drive the route, see the <a href="/en/driving-guide/">Driving Guide</a>.</p>
+      <p>Before you download, please check the following.</p>
+      <ul>
+        <li>This is a beta still in development and includes missing or provisional content (<a href="#beta">About the beta</a>).</li>
+        <li>You also need the shared scenery set Nagoya_Common (<a href="#nagoya">Required add-on</a>).</li>
+        <li>During the beta, publishing modified data, patches and similar is restricted (<a href="/en/terms/">Terms of Use</a>).</li>
+        <li>When entering a station stop, you must acknowledge the 30 km/h ATC signal with the Space key (<a href="/en/driving-guide/">Driving Guide</a>).</li>
+      </ul>
+      <table class="spec spec-dark">
+        <tr><th>Version</th><td>{{ sc.name.en }}, beta, build {{ rel.build }}</td></tr>
+        <tr><th>Release date</th><td>{{ rel.date | longDate('en') }}{% if rel.status == 'planned' %} (planned){% endif %}</td></tr>
+        <tr><th>File size</th><td>{% if dl.size %}{{ dl.size }}{% else %}<span class="tbd">TBD</span>{% endif %}</td></tr>
+        <tr><th>SHA-256</th><td>{% if dl.sha256 %}<code>{{ dl.sha256 }}</code>{% else %}<span class="tbd">TBD</span>{% endif %}</td></tr>
+      </table>
+      <div class="btns" style="margin-top:28px">
+        {%- if dl.url %}
+        <a class="btn pri" href="{{ dl.url }}">Download</a>
+        {%- else %}
+        <span class="btn pri" aria-disabled="true">Available {{ rel.date | longDate('en') }}</span>
+        {%- endif %}
+        <a class="btn" href="/en/terms/">Read the Terms of Use</a>
+      </div>
     </div>
   </div>
 </section>

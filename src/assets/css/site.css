@@ -349,3 +349,11 @@ html[lang="en"] .hero .info{flex-direction:column}
 .mt0{margin-top:0}.mb0{margin-bottom:0}
 .h2{font:700 clamp(22px,2.2vw,28px)/1.45 var(--f-ja);margin:0 0 20px}
 [hidden]{display:none!important}
+/* Dark-section variants */
+.sec.dark .body a{color:#fff}
+.sec.dark .spec th{color:var(--on-dark-2)}
+.sec.dark .spec th,.sec.dark .spec td{border-bottom-color:#4A4F56}
+.sec.dark .spec tr:first-child th,.sec.dark .spec tr:first-child td{border-top-color:#fff}
+.sec.dark .tbd{color:var(--on-dark-2);border-color:var(--on-dark-2)}
+.sec.dark .btn.pri[aria-disabled="true"]{background:#3A3E44;border-color:#5A5F66;color:var(--on-dark-2)}
+.sec.dark code{background:#3A3E44;color:#fff}

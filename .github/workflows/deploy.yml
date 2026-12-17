@@ -24,10 +24,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # サブディレクトリ配信: /<リポジトリ名>/ 。独自ドメインにしたら PATH_PREFIX: "/" に変える。
-      - run: npx eleventy
-        env:
-          PATH_PREFIX: /${{ github.event.repository.name }}/
+      # 配信パス: リポジトリ名が <名前>.github.io ならルート "/"、それ以外は "/<リポジトリ名>/"。
+      # 独自ドメインにしたら PATH_PREFIX を "/" に固定する。
+      - name: Build
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          if [[ "$REPO" == *.github.io ]]; then export PATH_PREFIX="/"; else export PATH_PREFIX="/$REPO/"; fi
+          echo "PATH_PREFIX=$PATH_PREFIX"
+          npx eleventy
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
