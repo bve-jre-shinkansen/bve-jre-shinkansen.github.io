@@ -53,7 +53,7 @@ lead: "長野新幹線　2012年7月　高崎始発"
     <h2 id="ss" class="h2">スクリーンショット</h2>
     <div class="gal">
       {%- for f in sc.images %}{% set g = gallery.items | find('file', f) %}
-      <figure><a href="/assets/img/screens/{{ f }}-1920.webp"><img src="/assets/img/screens/{{ f }}-960.webp" width="960" height="489" alt="{{ g.ja }}" loading="lazy" decoding="async"></a><figcaption>{{ g.ja }}</figcaption></figure>
+      <figure><a href="/assets/img/screens/{{ f }}-1920.webp"><img src="/assets/img/screens/{{ f }}-960.webp" width="960" height="489" alt="{{ g.altJa }}" loading="lazy" decoding="async"></a><figcaption>{{ g.ja }}</figcaption></figure>
       {%- endfor %}
     </div>
     <p class="note" style="margin-top:16px">画像はすべて BVE Trainsim 6 の画面です。<a href="/ja/gallery/">ギャラリー</a></p>

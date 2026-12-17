@@ -10,12 +10,12 @@
     <div class="gal" data-gallery>
       {%- for g in gallery.items %}
       <figure data-tags="{{ g.tags | join(' ') }}">
-        <a href="/assets/img/screens/{{ g.file }}-1920.webp"><img src="/assets/img/screens/{{ g.file }}-960.webp" width="960" height="489" alt="{{ g[lang] }}" loading="lazy" decoding="async"></a>
-        <figcaption>{{ g[lang] }}<span class="tags">{% for t in g.tags %}{{ (gallery.categories | find('id', t))[lang] }}{% if not loop.last %}{{ '、' if lang == 'ja' else ', ' }}{% endif %}{% endfor %}</span></figcaption>
+        <a href="/assets/img/screens/{{ g.file }}-1920.webp"><img src="/assets/img/screens/{{ g.file }}-960.webp" width="960" height="489" alt="{{ g.altJa if lang == 'ja' else g.altEn }}" loading="lazy" decoding="async"></a>
+        <figcaption>{{ g[lang] }}</figcaption>
       </figure>
       {%- endfor %}
     </div>
     <p class="img-ph" data-gallery-empty hidden>{{ 'この分類の画像はまだありません。' if lang == 'ja' else 'No images in this category yet.' }}</p>
-    <p class="note" style="margin-top:24px">{{ 'AIによる生成画像は掲載していません。' if lang == 'ja' else 'No AI-generated images are shown here.' }}</p>
+    <p class="note" style="margin-top:24px">{{ '現在掲載している画像はすべて BVE Trainsim 6 の画面です（BveLightUE 等は使用していません）。AIによる生成画像は掲載していません。' if lang == 'ja' else 'All images currently shown are from BVE Trainsim 6 itself (not BveLightUE or other renderers). No AI-generated images are shown.' }}</p>
   </div>
 </section>

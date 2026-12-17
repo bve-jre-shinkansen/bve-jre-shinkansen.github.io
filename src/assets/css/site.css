@@ -357,3 +357,4 @@ html[lang="en"] .hero .info{flex-direction:column}
 .sec.dark .tbd{color:var(--on-dark-2);border-color:var(--on-dark-2)}
 .sec.dark .btn.pri[aria-disabled="true"]{background:#3A3E44;border-color:#5A5F66;color:var(--on-dark-2)}
 .sec.dark code{background:#3A3E44;color:#fff}
+@media (max-width:560px){.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.filters button,.filters .grp{flex:none}}

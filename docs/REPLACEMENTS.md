@@ -22,6 +22,13 @@
 | 制作協力の分野の説明 | `src/ja/contribute.njk` ほか | 表の右列（各分野の例）は依頼書の分野名から補った説明 |
 | ATC 現示の例 | `src/en/driving-guide.njk`「About the ATC」 | 英語版のみ、アナログATCの仕組みの説明として 260/240/210/160/110/30 km/h の例を追加（ATCFS 設定の現示値に基づく） |
 
+## 動作確認の記録
+
+| 環境 | 内容 |
+|---|---|
+| OpenBVE | 2026年12月時点の最新版で走行確認（作者）。継続的な確認は行っていない。動作環境ページに記載 |
+| ギャラリー画像 | すべて BVE Trainsim 6 の画面（BveLightUE 等は不使用）。BveLightUE・OpenBVE の画像を追加したら gallery.json の tags を付け替える |
+
 ## 画像
 
 | 項目 | 場所 | 内容 |
