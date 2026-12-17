@@ -11,11 +11,11 @@
       {%- for g in gallery.items %}
       <figure data-tags="{{ g.tags | join(' ') }}">
         <a href="/assets/img/screens/{{ g.file }}-1920.webp"><img src="/assets/img/screens/{{ g.file }}-960.webp" width="960" height="489" alt="{{ g.altJa if lang == 'ja' else g.altEn }}" loading="lazy" decoding="async"></a>
-        <figcaption>{{ g[lang] }}</figcaption>
+        <figcaption>{{ g[lang] }}<span class="tags">{{ gallery.simLabels[g.sim][lang] }}</span></figcaption>
       </figure>
       {%- endfor %}
     </div>
     <p class="img-ph" data-gallery-empty hidden>{{ 'この分類の画像はまだありません。' if lang == 'ja' else 'No images in this category yet.' }}</p>
-    <p class="note" style="margin-top:24px">{{ '現在掲載している画像はすべて BVE Trainsim 6 の画面です（BveLightUE 等は使用していません）。AIによる生成画像は掲載していません。' if lang == 'ja' else 'All images currently shown are from BVE Trainsim 6 itself (not BveLightUE or other renderers). No AI-generated images are shown.' }}</p>
+    <p class="note" style="margin-top:24px">{{ '各画像の下に撮影した環境（BVE Trainsim 6／BveLightUE／OpenBVE）を記載しています。AIによる生成画像は掲載していません。' if lang == 'ja' else 'The simulator used is shown under each image (BVE Trainsim 6, BveLightUE or OpenBVE). No AI-generated images are shown.' }}</p>
   </div>
 </section>

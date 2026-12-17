@@ -27,7 +27,7 @@
 | 環境 | 内容 |
 |---|---|
 | OpenBVE | 2026年12月時点の最新版で走行確認（作者）。継続的な確認は行っていない。動作環境ページに記載 |
-| ギャラリー画像 | すべて BVE Trainsim 6 の画面（BveLightUE 等は不使用）。BveLightUE・OpenBVE の画像を追加したら gallery.json の tags を付け替える |
+| ギャラリー画像 | BVE Trainsim 6／BveLightUE／OpenBVE の画面を掲載。撮影環境は gallery.json の sim で管理し、キャプションの下に表示 |
 
 ## 縦断面図
 
@@ -39,6 +39,11 @@
 | 最高地点の標高 | 高低差＋`railAnchor`（108.25 m、国土地理院 DEM との照合による推定のレール面標高）。実測標高での確認ではない。図の注記にもそう書いている |
 
 ## 画像
+
+| 項目 | 場所 | 内容 |
+|---|---|---|
+| 場所未記入のギャラリー画像 | `src/_data/gallery.json` の `chikuma-lightue`・`viaduct-openbve` | キャプションを仮に「沿線」にしている（`_todo` 付き）。場所が分かったら ja/en を差し替える |
+
 
 | 項目 | 場所 | 内容 |
 |---|---|---|

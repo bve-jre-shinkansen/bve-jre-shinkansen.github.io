@@ -1,5 +1,5 @@
 {
-  "_note": "画像は src/assets/img/screens/<file>-960.webp と -1920.webp の2サイズを置く。ja/en はキャプション（駅名のみ）、altJa/altEn は画像の説明（写っているものだけを書く）。tags は categories の id。AI生成画像は掲載しない。",
+  "_note": "画像は src/assets/img/screens/<file>-960.webp と -1920.webp の2サイズを置く。ja/en はキャプション（駅名のみ）、altJa/altEn は画像の説明（写っているものだけを書く）。tags は categories の id。AI生成画像は掲載しない。 sim は撮影環境（bve6 / lightue / openbve）。キャプションの下に表示する。",
   "categories": [
     {
       "id": "route-nagano",
@@ -58,6 +58,21 @@
   ],
   "items": [
     {
+      "file": "chikuma-lightue",
+      "station": null,
+      "ja": "沿線",
+      "en": "Lineside",
+      "altJa": "川を渡る高架橋を走るE2系N編成と、隣の斜張橋の主塔。対岸に住宅地が広がる",
+      "altEn": "An E2 series N set on a viaduct crossing a river beside the tower of a cable-stayed bridge, with houses on the far bank",
+      "tags": [
+        "route-nagano",
+        "vehicle-e2n",
+        "lightue"
+      ],
+      "sim": "lightue",
+      "_todo": "場所（橋・川の名前）を確認して ja/en を差し替える"
+    },
+    {
       "file": "karuizawa",
       "station": "karuizawa",
       "ja": "軽井沢",
@@ -69,7 +84,8 @@
         "bve"
       ],
       "altJa": "軽井沢駅のホームと、奥から進入するE2系N編成",
-      "altEn": "Karuizawa platforms with an E2 series N set approaching"
+      "altEn": "Karuizawa platforms with an E2 series N set approaching",
+      "sim": "bve6"
     },
     {
       "file": "sakudaira",
@@ -83,7 +99,8 @@
         "bve"
       ],
       "altJa": "佐久平駅のホームと、隣の線路のE2系N編成の側面",
-      "altEn": "Sakudaira platform with the side of an E2 series N set on the adjacent track"
+      "altEn": "Sakudaira platform with the side of an E2 series N set on the adjacent track",
+      "sim": "bve6"
     },
     {
       "file": "annaka",
@@ -97,7 +114,8 @@
         "bve"
       ],
       "altJa": "安中榛名駅のホームとトンネル坑口、坑口から現れるE2系",
-      "altEn": "Annaka-Haruna platforms and tunnel portal, with an E2 emerging"
+      "altEn": "Annaka-Haruna platforms and tunnel portal, with an E2 emerging",
+      "sim": "bve6"
     },
     {
       "file": "takasaki",
@@ -111,7 +129,8 @@
         "bve"
       ],
       "altJa": "高崎駅13番線とE2系N編成の先頭部",
-      "altEn": "Takasaki platform 13 and the front of an E2 series N set"
+      "altEn": "Takasaki platform 13 and the front of an E2 series N set",
+      "sim": "bve6"
     },
     {
       "file": "takasaki-02",
@@ -124,7 +143,8 @@
         "bve"
       ],
       "altJa": "高崎駅のホームを運転台から見た画面",
-      "altEn": "Takasaki platforms seen from the cab"
+      "altEn": "Takasaki platforms seen from the cab",
+      "sim": "bve6"
     },
     {
       "file": "ueda",
@@ -137,7 +157,8 @@
         "bve"
       ],
       "altJa": "上田駅のホームを運転台から見た画面",
-      "altEn": "Ueda platforms seen from the cab"
+      "altEn": "Ueda platforms seen from the cab",
+      "sim": "bve6"
     },
     {
       "file": "nagano",
@@ -150,7 +171,8 @@
         "bve"
       ],
       "altJa": "長野駅のホームを運転台から見た画面",
-      "altEn": "Nagano platforms seen from the cab"
+      "altEn": "Nagano platforms seen from the cab",
+      "sim": "bve6"
     },
     {
       "file": "nagano-depot",
@@ -164,7 +186,80 @@
         "bve"
       ],
       "altJa": "長野新幹線車両センターの着発線に並ぶE2系N編成",
-      "altEn": "E2 series N sets on the tracks of the Nagano Shinkansen Depot"
+      "altEn": "E2 series N sets on the tracks of the Nagano Shinkansen Depot",
+      "sim": "bve6"
+    },
+    {
+      "file": "annaka-lightue",
+      "station": "annaka",
+      "ja": "安中榛名",
+      "en": "Annaka-Haruna",
+      "altJa": "安中榛名駅のホームとトンネル坑口",
+      "altEn": "Annaka-Haruna platform and tunnel portal",
+      "tags": [
+        "route-nagano",
+        "station",
+        "lightue"
+      ],
+      "sim": "lightue"
+    },
+    {
+      "file": "takasaki-lightue",
+      "station": "takasaki",
+      "ja": "高崎",
+      "en": "Takasaki",
+      "altJa": "高崎駅12番線のホームから見た構内",
+      "altEn": "Takasaki station seen from platform 12",
+      "tags": [
+        "route-nagano",
+        "station",
+        "lightue"
+      ],
+      "sim": "lightue"
+    },
+    {
+      "file": "sakudaira-openbve",
+      "station": "sakudaira",
+      "ja": "佐久平",
+      "en": "Sakudaira",
+      "altJa": "佐久平駅に停車するE2系N編成",
+      "altEn": "An E2 series N set at Sakudaira",
+      "tags": [
+        "route-nagano",
+        "vehicle-e2n",
+        "station",
+        "openbve"
+      ],
+      "sim": "openbve"
+    },
+    {
+      "file": "viaduct-openbve",
+      "station": null,
+      "ja": "沿線",
+      "en": "Lineside",
+      "altJa": "山あいの高架橋を走るE2系N編成",
+      "altEn": "An E2 series N set on a viaduct between wooded hills",
+      "tags": [
+        "route-nagano",
+        "vehicle-e2n",
+        "openbve"
+      ],
+      "sim": "openbve",
+      "_todo": "場所を確認して ja/en を差し替える"
     }
-  ]
+  ],
+  "simLabels": {
+    "bve6": {
+      "ja": "BVE Trainsim 6",
+      "en": "BVE Trainsim 6"
+    },
+    "lightue": {
+      "ja": "BVE Trainsim 6＋BveLightUE",
+      "en": "BVE Trainsim 6 + BveLightUE"
+    },
+    "openbve": {
+      "ja": "OpenBVE",
+      "en": "OpenBVE"
+    }
+  }
 }
