@@ -19,7 +19,7 @@ navKey: routes
       </ul>
       {%- endif %}
     </div>
-    <p class="st">{% if r.status == 'beta' %}Beta planned<br><a href="/en/routes/{{ r.id }}/">{{ r.name.en }}</a>{% else %}In development<br><a href="/en/routes/{{ r.id }}/">Status</a>{% endif %}</p>
+    <p class="st">{% if r.status == 'beta' %}Beta released<br><a href="/en/routes/{{ r.id }}/">{{ r.name.en }}</a>{% else %}In development<br><a href="/en/routes/{{ r.id }}/">Status</a>{% endif %}</p>
   </div>
   {%- endfor %}
 </div>

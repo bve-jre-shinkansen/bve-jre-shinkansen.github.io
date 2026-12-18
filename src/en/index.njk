@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Nagano Shinkansen Asama 517 — Route Data for BVE Trainsim"
-description: "A personal project recreating the July 2012 Nagano Shinkansen in BVE Trainsim 6, including rolling stock, alignment, terrain, lineside scenery, timetable and train protection. The first beta, Asama 517, is planned for 24 December 2026."
+description: "A personal project recreating the July 2012 Nagano Shinkansen in BVE Trainsim 6, including rolling stock, alignment, terrain, lineside scenery, timetable and train protection. The first beta, Asama 517, was released on 24 December 2026."
 navKey: home
 scripts: ["/assets/js/profile.js"]
 ---
@@ -16,7 +16,7 @@ scripts: ["/assets/js/profile.js"]
         <dt>Run</dt><dd>Takasaki <span class="lat">11:39</span> → Nagano</dd>
         <dt>Stops</dt><dd>Annaka-Haruna, Karuizawa, Sakudaira, Ueda</dd>
       </dl>
-      <p class="beta">Beta planned for {{ rel.date | longDate('en') }}</p>
+      <p class="beta">Beta released {{ rel.date | longDate('en') }}</p>
     </div>
   </div>
   <div class="photo"><span class="cap">Karuizawa — BVE Trainsim 6 screenshot</span><img src="/assets/img/screens/karuizawa-1920.webp" srcset="/assets/img/screens/karuizawa-960.webp 960w, /assets/img/screens/karuizawa-1920.webp 1920w" sizes="(max-width:860px) 100vw, 60vw" width="1916" height="978" alt="Front view of an E2 series N set arriving at Karuizawa" fetchpriority="high"></div>
@@ -62,7 +62,7 @@ scripts: ["/assets/js/profile.js"]
     <div class="rrow" style="--c:{{ r.accent }}">
       <h3>{{ r.name.en }}<span class="en">{{ r.name.ja }}</span></h3>
       <p>{{ r.summary.en }}</p>
-      <p class="st">{% if r.status == 'beta' %}Beta planned for {{ rel.date | dotDate }}<br><a href="/en/routes/{{ r.id }}/">Route and scenarios</a>{% else %}In development<br><a href="/en/routes/{{ r.id }}/">Status</a>{% endif %}</p>
+      <p class="st">{% if r.status == 'beta' %}Beta released {{ rel.date | dotDate }}<br><a href="/en/routes/{{ r.id }}/">Route and scenarios</a>{% else %}In development<br><a href="/en/routes/{{ r.id }}/">Status</a>{% endif %}</p>
     </div>
     {%- endfor %}
   </div>

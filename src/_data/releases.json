@@ -5,7 +5,7 @@
     "version": "β",
     "build": "2026-12-16",
     "date": "2026-12-24",
-    "status": "planned",
+    "status": "released",
     "download": {
       "standard": { "url": null, "size": null, "sha256": null },
       "_note": "【差し替え】url・size・sha256 は公開時に記入。null の間はボタンが無効表示になる。"

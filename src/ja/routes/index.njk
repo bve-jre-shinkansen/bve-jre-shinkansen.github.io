@@ -19,7 +19,7 @@ navKey: routes
       </ul>
       {%- endif %}
     </div>
-    <p class="st">{% if r.status == 'beta' %}β版公開予定<br><a href="/ja/routes/{{ r.id }}/">{{ r.name.ja }}のページ</a>{% else %}開発中<br><a href="/ja/routes/{{ r.id }}/">開発状況</a>{% endif %}</p>
+    <p class="st">{% if r.status == 'beta' %}β版公開<br><a href="/ja/routes/{{ r.id }}/">{{ r.name.ja }}のページ</a>{% else %}開発中<br><a href="/ja/routes/{{ r.id }}/">開発状況</a>{% endif %}</p>
   </div>
   {%- endfor %}
 </div>

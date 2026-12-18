@@ -6,10 +6,10 @@
 
 | 項目 | 場所 | 現在の値 |
 |---|---|---|
-| ダウンロード URL | `src/_data/releases.json` → `download.standard.url` | `null`（ボタンは「2026年12月24日公開予定」の無効表示） |
+| ダウンロード URL | `src/_data/releases.json` → `download.standard.url` | `null`（ボタンは「ダウンロード（URL未設定）」の無効表示。サイト公開前に必ず入れる） |
 | ファイルサイズ | 同 `download.standard.size` | `null`（未定） |
 | SHA-256 | 同 `download.standard.sha256` | `null`（未定） |
-| 公開状態 | 同 `status` | `planned`。公開したら `released` に（お知らせ・更新履歴の文言が「公開しました」に変わる） |
+| 公開状態 | 同 `status` | `released`（サイトとβ版を同日 2026-12-24 に公開するため、最初から「公開」表記にしている。次回以降、事前告知したい版は `planned` にすると「公開予定」表記になる） |
 | 公開 URL | `src/_data/site.json` → `url` | `https://bve-jre-shinkansen.github.io`（リポジトリ bve-jre-shinkansen/bve-jre-shinkansen.github.io） |
 
 ## 内容の確認をお願いしたいもの
