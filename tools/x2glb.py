@@ -7,7 +7,7 @@ Usage:
 
 - Reads the top-level Mesh with MeshMaterialList, MeshNormals and MeshTextureCoords.
 - DirectX is left-handed: z is flipped and the winding reversed for glTF.
-- Textures with transparency use alphaMode BLEND. Large textures are downscaled (--max-tex).
+- Cut-out textures (bogies, wheels) use alphaMode MASK; mostly semi-transparent ones and translucent material colours use BLEND. Large textures are downscaled (--max-tex).
 Input files are only read.
 """
 import re, sys, os
@@ -81,8 +81,10 @@ def convert(src, zoff, scene, texcache, maxt, tag):
         im = Image.open(path).convert('RGBA')
         if max(im.size) > maxt:
             r = maxt / max(im.size); im = im.resize((max(1, int(im.width * r)), max(1, int(im.height * r))), Image.LANCZOS)
-        alpha = np.asarray(im)[:, :, 3].min() < 250
-        texcache[name] = (im if alpha else im.convert('RGB'), alpha)
+        a = np.asarray(im)[:, :, 3]
+        # None: opaque / 'MASK': cut-out (bogies, wheels, body edges) / 'BLEND': mostly semi-transparent (LED glass etc.)
+        mode = None if a.min() >= 250 else ('BLEND' if ((a > 10) & (a < 245)).mean() > 0.3 else 'MASK')
+        texcache[name] = (im if mode else im.convert('RGB'), mode)
         return texcache[name]
 
     for mi, m in enumerate(mats):
@@ -104,7 +106,8 @@ def convert(src, zoff, scene, texcache, maxt, tag):
         tx = tex(m['tex']) if m['tex'] else None
         mat = PBRMaterial(name=f'{tag}m{mi}', baseColorFactor=[int(c * 255) for c in rgba], metallicFactor=0.0,
                           roughnessFactor=0.55, baseColorTexture=tx[0] if tx else None, doubleSided=True,
-                          alphaMode=('BLEND' if (tx and tx[1]) or rgba[3] < 0.99 else 'OPAQUE'))
+                          alphaMode=('BLEND' if rgba[3] < 0.99 else (tx[1] if tx and tx[1] else 'OPAQUE')),
+                          alphaCutoff=0.5)
         if any(c > 0.5 for c in m['emis']):
             mat.emissiveFactor = [1.0, 1.0, 1.0]; mat.emissiveTexture = tx[0] if tx else None
         kw = {'vertex_normals': np.array(nor)} if N is not None else {}
