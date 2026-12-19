@@ -1,0 +1,39 @@
+{#- ダイヤ選択風の場面。3D 表示は assets/js/dia.js（three.js）。front matter に three: true と modules: ["/assets/js/dia.js"] が必要 -#}
+{%- set ja = lang == 'ja' -%}
+<section class="dia" data-dia aria-labelledby="dia-h">
+  <div class="dia-stick">
+    <div class="dia-in">
+      <div class="dia-list">
+        <h2 id="dia-h" class="dia-h">{{ '運転するダイヤ' if ja else 'Choose a service' }}</h2>
+        <ol class="dia-rows">
+          <li class="dia-row is-sel">
+            <span class="dia-no lat">{{ sc.trainNo }}</span>
+            <span class="dia-name">{{ sc.name[lang] }}</span>
+            <span class="dia-run"><span class="lat">{{ sc.departure }}</span> {{ stations.nagano[0][lang] }} → {{ (stations.nagano | find('id','nagano'))[lang] }}</span>
+            <span class="dia-meta">{{ sc.vehicle[lang] }}　{{ sc.era[lang] }}</span>
+          </li>
+          <li class="dia-row is-soon">
+            <span class="dia-no lat">—</span>
+            <span class="dia-name">{{ '上越新幹線' if ja else 'Joetsu Shinkansen' }}</span>
+            <span class="dia-meta">{{ '開発中' if ja else 'In development' }}</span>
+          </li>
+        </ol>
+        <table class="spec spec-dark dia-spec">
+          <tr><th>{{ '停車駅' if ja else 'Stops' }}</th><td>{% for id in sc.stops %}{{ (stations.nagano | find('id', id))[lang] }}{% if not loop.last %}{{ '、' if ja else ', ' }}{% endif %}{% endfor %}</td></tr>
+          <tr><th>{{ '保安装置' if ja else 'Train protection' }}</th><td>{{ sc.protection[lang] }}</td></tr>
+          <tr><th>{{ '距離' if ja else 'Distance' }}</th><td><span class="lat">{{ sc.km }}</span> km{{ '（収録 約' if ja else ' (recorded approx. ' }}<span class="lat">{{ sc.recordedKm }}</span> km{{ '）' if ja else ')' }}</td></tr>
+        </table>
+        <div class="btns">
+          <a class="btn pri" href="/{{ lang }}/download/">{{ 'ダウンロード' if ja else 'Download' }}</a>
+          <a class="btn" href="/{{ lang }}/driving-guide/">{{ '運転指南' if ja else 'Driving Guide' }}</a>
+          <a class="btn" href="/{{ lang }}/routes/nagano/{{ sc.id }}/">{{ 'シナリオの詳細' if ja else 'Scenario details' }}</a>
+        </div>
+      </div>
+      <figure class="dia-view">
+        <img class="dia-still" src="/assets/img/e2-n-still.webp" width="1400" height="800" alt="{{ 'E2系N編成の先頭車（3Dモデル）' if ja else 'The lead car of an E2 series N set (3D model)' }}" loading="lazy" decoding="async">
+        <canvas aria-hidden="true"></canvas>
+        <figcaption>{{ '3Dモデル：寝台急行銀河81号（モデリング）、F81_tec200（テクスチャ）' if ja else '3D model: 寝台急行銀河81号 (modelling), F81_tec200 (textures)' }}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

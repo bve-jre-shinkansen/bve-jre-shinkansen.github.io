@@ -59,3 +59,8 @@
 | 広告・アフィリエイト | `site.json` の `ads.enabled`、`src/_includes/partials/ad-slot.njk` |
 | 独自ドメイン | `src/static/CNAME` を作成、`deploy.yml` の `PATH_PREFIX` を `/` に |
 | フォントの自前ホスト | `site.json` の `fonts` を自前の CSS に差し替え（現在は jsDelivr） |
+
+## 3Dモデル（ホームの「運転するダイヤ」）
+- `src/assets/models/e2-n.glb` は配布データの E2-0（E223-0.x・E226-100.x、寝台急行銀河81号氏モデリング／F81_tec200氏テクスチャ）を `tools/x2glb.py` で変換したもの。
+- 【要確認】Webサイトでの3D表示（GLBとしての再配布にあたる）について両氏の了承を得てから公開すること。了承が得られない場合は `ja/index.njk`・`en/index.njk` の `{% include "partials/dia.njk" %}` を `sheet.njk` に戻す。
+- 静止画フォールバック: `src/assets/img/e2-n-still.webp`（WebGL が使えない環境・読み込み前に表示）。

@@ -160,8 +160,10 @@ main{display:block}
 .btn.pri:hover{background:var(--char);border-color:var(--char);color:#fff}
 .btn:not(.pri):hover{background:var(--tint)}
 .btn[aria-disabled="true"]{background:var(--tint);border-color:var(--rule);color:var(--mute);cursor:not-allowed}
-.sec.dark .btn{border-color:#fff;color:#fff}
-.sec.dark .btn.pri{background:#fff;color:var(--char)}
+.sec.dark .btn,.dia .btn{border-color:#fff;color:#fff}
+.sec.dark .btn.pri,.dia .btn.pri{background:#fff;color:var(--char)}
+.dia .btn:not(.pri):hover{background:#3A3E44}
+.dia .btn.pri:hover{background:var(--livery-asama-red);border-color:var(--livery-asama-red);color:#fff}
 
 /* Notices (only for real warnings) */
 .notice{border:2px solid var(--ink);border-left:8px solid var(--livery-asama-red);background:var(--white);padding:20px 24px;margin:0 0 24px}
@@ -402,3 +404,33 @@ html[lang="en"] .hero .info{flex-direction:column}
 .pf-summit line{stroke:var(--ink);stroke-width:1}
 .sec.dark .pf-summit rect{fill:var(--char);stroke:#fff}
 .sec.dark .pf-summit line{stroke:#fff}
+/* Diagram-select scene with 3D train */
+.dia{background:var(--char);color:#fff;height:200vh;position:relative}
+.dia-stick{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.dia-in{width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;padding:48px 0 48px var(--gut)}
+.dia-h{font:700 clamp(22px,2.2vw,28px)/1.4 var(--f-ja);margin:0 0 16px}
+.dia-rows{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid #4A4F56}
+.dia-row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:2px 16px;padding:14px 16px;border-bottom:1px solid #4A4F56}
+.dia-row.is-sel{background:#fff;color:var(--char);border-left:6px solid var(--livery-asama-red)}
+.dia-row.is-soon{color:var(--on-dark-2)}
+.dia-no{grid-row:span 3;font:700 26px/1.1 var(--f-lat)}
+.dia-name{font-weight:700;font-size:20px}
+.dia-run{font-weight:700}.dia-run .lat{font-size:18px}
+.dia-meta{font-size:13px;color:inherit;opacity:.8}
+.dia-spec{margin-bottom:24px}
+.dia-view{position:relative;margin:0;aspect-ratio:7/4}
+.dia-view img,.dia-view canvas{position:absolute;inset:0;width:100%;height:100%}
+.dia-view img{object-fit:contain}
+.dia-view canvas{opacity:0;transition:opacity .4s}
+.dia.is-3d .dia-view canvas{opacity:1}
+.dia.is-3d .dia-still{visibility:hidden}
+.dia-view figcaption{position:absolute;right:var(--gut);bottom:-28px;font-size:12px;color:var(--on-dark-2)}
+@media (max-width:900px){
+  .dia{height:auto}
+  .dia-stick{position:relative;min-height:0}
+  .dia-in{grid-template-columns:1fr;padding:24px var(--gut) 40px}
+  .dia-view{order:-1;margin:0 calc(-1 * var(--gut)) 36px}
+  .dia-view figcaption{right:auto;left:var(--gut);bottom:-26px}
+}
+@media (prefers-reduced-motion:reduce){.dia{height:auto}.dia-stick{position:relative}}
+.dia-spec th{color:var(--on-dark-2)}

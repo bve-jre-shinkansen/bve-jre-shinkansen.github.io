@@ -4,6 +4,8 @@ title: "Nagano Shinkansen Asama 517 — Route Data for BVE Trainsim"
 description: "A personal project recreating the July 2012 Nagano Shinkansen in BVE Trainsim 6, including rolling stock, alignment, terrain, lineside scenery, timetable and train protection. The first beta, Asama 517, was released on 24 December 2026."
 navKey: home
 scripts: ["/assets/js/profile.js"]
+modules: ["/assets/js/dia.js"]
+three: true
 ---
 {%- set sc = scenarios | find('id', 'asama-517') -%}
 {%- set rel = releases[0] -%}
@@ -41,9 +43,7 @@ scripts: ["/assets/js/profile.js"]
   {% set file = "annaka" %}{% set alt = "Annaka-Haruna station next to a tunnel portal, with an E2 emerging from the tunnel" %}{% set cap = "Annaka-Haruna" %}{% set cls = "" %}{% include "partials/fig.njk" %}
 </section>
 
-<div class="wrap sec">
-  {% include "partials/sheet.njk" %}
-</div>
+{% include "partials/dia.njk" %}
 
 <section class="sec dark" aria-labelledby="ln">
   <div class="wrap">

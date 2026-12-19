@@ -28,6 +28,9 @@
 <link rel="stylesheet" href="{{ f }}">
 {%- endfor %}
 <link rel="stylesheet" href="/assets/css/site.css">
+{%- if three %}
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+{%- endif %}
 <script>try{localStorage.setItem('lang','{{ lang }}')}catch(e){}</script>
 </head>
 <body{% if route %} data-route="{{ route }}"{% endif %}>
@@ -40,5 +43,7 @@
 {% include "partials/footer.njk" %}
 {%- if scripts %}{% for s in scripts %}
 <script src="{{ s }}" defer></script>{% endfor %}{% endif %}
+{%- if modules %}{% for s in modules %}
+<script type="module" src="{{ s }}"></script>{% endfor %}{% endif %}
 </body>
 </html>

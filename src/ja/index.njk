@@ -4,6 +4,8 @@ title: "長野新幹線 あさま517号 BVE Trainsim 用路線データ"
 description: "2012年7月の長野新幹線を、車両、線形、地形、沿線景観、ダイヤ、保安装置を含めて BVE Trainsim 6 上に再現する個人制作プロジェクト。第一弾「あさま517号」β版を2026年12月24日に公開。"
 navKey: home
 scripts: ["/assets/js/profile.js"]
+modules: ["/assets/js/dia.js"]
+three: true
 ---
 {%- set sc = scenarios | find('id', 'asama-517') -%}
 {%- set rel = releases[0] -%}
@@ -41,9 +43,7 @@ scripts: ["/assets/js/profile.js"]
   {% set file = "annaka" %}{% set alt = "トンネル坑口に隣接する安中榛名駅と、坑口から現れるE2系" %}{% set cap = "安中榛名" %}{% set cls = "" %}{% include "partials/fig.njk" %}
 </section>
 
-<div class="wrap sec">
-  {% include "partials/sheet.njk" %}
-</div>
+{% include "partials/dia.njk" %}
 
 <section class="sec dark" aria-labelledby="ln">
   <div class="wrap">
