@@ -23,7 +23,7 @@
 | `--livery-e2n-navy` | `#1A2B5D` | E2系N編成の紺。主要ボタン、数値帯 |
 | `--livery-asama-red` | `#DE0004` | E2系N編成の帯。注意事項、現在地、停車駅 |
 | `--livery-200-green` | `#008000` | 200系（現在は未使用） |
-| `--livery-e4-toki` | `#F58D79` | E4系（予備） （上越新幹線の路線色） |
+| `--livery-e4-toki` | `#F58D79` | E4系の朱鷺色（上越新幹線の路線色） |
 | `--livery-e2j-azalea` | `#DE158E` | E2系J編成（予備） |
 | `--livery-reserve` | `#957353` | 予備 |
 
