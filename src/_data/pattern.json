@@ -1,5 +1,5 @@
 {
-  "_note": "安中榛名（下り）停車時の車内信号パターン。出典：配布版 Map\\Signals\\517E_ATC2_Link_LogicV6.txt（出発側閉そく 128387 m が発車まで閉じている状態で、空いている閉そくの数から現示を求めた）・Map\\Signs\\Approach517.txt・Map\\Signals\\517E_ATC2_VisualV6.txt・2012_517E_ATC-2_TakasakiStart_ATC2LinkV6.txt（Station 128262 m）。bMark は BVE6 の「時刻と位置」の画面写真（127,742 m で B標を撮影）から取った値。キー名・正確な距離程は未確認。",
+  "_note": "安中榛名（下り）停車時の車内信号パターン。出典：配布版 Map\\Signals\\517E_ATC2_Link_LogicV6.txt（出発側閉そく 128387 m が発車まで閉じている状態で、空いている閉そくの数から現示を求めた）・Map\\Signs\\Approach517.txt・Map\\Signals\\517E_ATC2_VisualV6.txt・2012_517E_ATC-2_TakasakiStart_ATC2LinkV6.txt（Station 128262 m）。bMark は Map\\Hokuriku\\Civil\\YashiroSouth517.txt の Structure['YS517_B']（127,750 m）。",
   "station": {
     "ja": "安中榛名",
     "en": "Annaka-Haruna"
@@ -48,7 +48,7 @@
     126150,
     126250
   ],
-  "bMark": 127742,
+  "bMark": 127750,
   "tunnels": [
     [
       123995,
