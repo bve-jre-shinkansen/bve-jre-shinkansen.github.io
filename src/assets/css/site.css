@@ -434,3 +434,24 @@ html[lang="en"] .hero .info{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){.dia{height:auto}.dia-stick{position:relative}}
 .dia-spec th{color:var(--on-dark-2)}
+/* Cab-signal pattern figure */
+.pt{position:relative}
+.pt-line{fill:none;stroke:var(--deep);stroke-width:3;stroke-linejoin:miter}
+.pt-sig{font:700 15px var(--f-lat);fill:var(--deep);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.pt-xt{stroke:var(--mute)}
+.pt-tun{fill:rgba(42,45,49,.07)}
+.pt-zone{font:700 12px var(--f-ja);fill:var(--mute)}
+.pt-plat{fill:var(--mute)}
+.pt-ap line{stroke:var(--livery-asama-red);stroke-width:2}
+.pt-mtext,.pt-ap text{font:700 13px var(--f-ja);fill:var(--livery-asama-red)}
+.pt-b line{stroke:var(--livery-asama-red);stroke-width:2;stroke-dasharray:6 3}.pt-b text{font:700 13px var(--f-ja);fill:var(--livery-asama-red)}
+.pt-stop line,.pt-lim line{stroke:var(--ink);stroke-width:1.5}
+.pt-lim line{stroke-dasharray:4 3}
+.pt-stop text,.pt-lim text{font:700 13px var(--f-ja);fill:var(--ink)}
+.pt-hit{fill:transparent;cursor:default}
+.body .sig-list,.sig-list{list-style:none;padding-left:0 !important;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;padding:0}
+.sig-list li{min-width:3.6em;padding:6px 10px;text-align:center;font-weight:700;border:2px solid var(--deep);color:var(--deep)}
+.sig-list li .lat{font-size:18px}
+.pt-table{max-width:28em;margin:8px 0 16px}
+.pt-table caption{text-align:left;font-weight:700;padding-bottom:6px}
+.callout{border-left:6px solid var(--livery-asama-red);padding:10px 16px;background:var(--tint);font-weight:700}

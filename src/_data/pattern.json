@@ -1,0 +1,23 @@
+{
+  "_note": "安中榛名（下り）停車時の車内信号パターン。出典：配布版 Map\\Signals\\517E_ATC2_Link_LogicV6.txt（出発側閉そく 128387 m が発車まで閉じている状態で、空いている閉そくの数から現示を求めた）・Map\\Signs\\Approach517.txt・Map\\Signals\\517E_ATC2_VisualV6.txt・2012_517E_ATC-2_TakasakiStart_ATC2LinkV6.txt（Station 128262 m）。bMark は位置未確認のため null。",
+  "station": { "ja": "安中榛名", "en": "Annaka-Haruna" },
+  "from": 121400,
+  "to": 128480,
+  "stop": 128262,
+  "limit": 128362,
+  "closed": 128387,
+  "steps": [
+    [121004, 260],
+    [122003, 240],
+    [124106, 210],
+    [125756, 160],
+    [126381, 110],
+    [127353, 70],
+    [127951, 30],
+    [128387, 0]
+  ],
+  "approach": [126050, 126150, 126250],
+  "bMark": null,
+  "tunnels": [[123995, 126505]],
+  "platform": [128056, 128266]
+}

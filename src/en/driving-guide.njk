@@ -1,11 +1,11 @@
 ---
 title: "Driving Guide"
 heading: "Driving Guide"
-description: "Recommended driving technique for Asama 517 with the analogue ATC of the 2012 Nagano Shinkansen — power notches by speed, the steep Annaka-Haruna–Karuizawa section, multi-step ATC braking, the 30 km/h acknowledgement (Space key) and a beta-specific brake behaviour."
+description: "Recommended driving technique for Asama 517 with the analogue ATC (ATC-2) of the 2012 Nagano Shinkansen — cab signals and multi-step braking, the stopping pattern, station approach marks and the B mark, power notches by speed, the steep Annaka-Haruna–Karuizawa section, multi-step ATC braking, the 30 km/h acknowledgement (Space key) and a beta-specific brake behaviour."
 navKey: guide
 route: nagano
 lead: "Recommended driving technique for Asama 517 (July 2012). It is based on how the included train and train protection plugin behave, and does not describe real Shinkansen operating procedures."
-scripts: ["/assets/js/profile.js"]
+scripts: ["/assets/js/profile.js", "/assets/js/pattern.js"]
 ---
 <section class="sec first" aria-labelledby="imp">
   <div class="wrap">
@@ -26,12 +26,22 @@ scripts: ["/assets/js/profile.js"]
 </section>
 
 <section class="sec">
-  <div class="wrap art">
-    <h2>About the ATC</h2>
+  <div class="wrap art" id="atc2">
+    <h2>About ATC-2</h2>
     <div class="body">
-      <p>In 2012 the Nagano Shinkansen did not use today’s digital ATC (DS-ATC). It used an analogue ATC based on the system of the Tohoku and Joetsu Shinkansen.</p>
-      <p>With analogue ATC, the cab signal shows a speed limit for the section ahead (for example 260, 240, 210, 160, 110 or 30 km/h). When the train is above that speed, the ATC applies the brake automatically until the train is below it, then releases. Approaching a station, the limit steps down several times, so the train slows in stages.</p>
-      <p>This route data reproduces that multi-step ATC braking with the ATCFS plugin. Enjoy driving in a way that is different from today’s Shinkansen.</p>
+      <p>In 2012 the Nagano Shinkansen did not use today’s digital ATC (DS-ATC). It used an analogue ATC (ATC-2) based on the system of the Tohoku and Joetsu Shinkansen. This route data reproduces its multi-step braking with the ATCFS plugin.</p>
+      <h3>Cab signal</h3>
+      <p>There are no lineside signals. The speed limit for the section you are in is shown on the speedometer in the cab. This is the cab signal. In this route data it shows these steps:</p>
+      <ul class="sig-list" aria-label="Cab signal steps">
+        <li><span class="lat">260</span></li><li><span class="lat">240</span></li><li><span class="lat">210</span></li><li><span class="lat">160</span></li><li><span class="lat">110</span></li><li><span class="lat">70</span></li><li><span class="lat">30</span></li><li>Stop</li>
+      </ul>
+      <p class="note">In km/h.</p>
+      <h3>Multi-step braking</h3>
+      <p>When the train is faster than the cab signal, the ATC brake is applied automatically. When the speed falls below the cab signal, the brake releases. Approaching a station the cab signal drops in several steps, so the train slows in stages. This is multi-step braking.</p>
+      <h3>Blocks and aspects</h3>
+      <p>The line is divided into sections called blocks. The aspect in each block depends on how many blocks ahead are clear and on the speed limit set for that section.</p>
+      <h3>The 30 signal and the stop limit</h3>
+      <p>At a 30 signal, acknowledge once you are at 30 km/h or below. The ATC brake releases, and you stop at the stopping position with the service brake (<a href="#confirm">procedure</a>). Past the stopping position is the stop limit, where the 03-signal beacon is placed.</p>
     </div>
   </div>
 
@@ -89,6 +99,53 @@ scripts: ["/assets/js/profile.js"]
       <p>To keep time, you need to leave the braking for station stops and speed restrictions to the ATC’s automatic brake.</p>
       <p>If you brake early by hand in anticipation of a restriction or a station, as you might on a conventional line, you will lose time.</p>
       <p>Get used to the driving style of the analogue ATC era: automatic slowing as the ATC signal steps down, re-applying power after the ATC brake releases, and the acknowledgement when entering a station.</p>
+    </div>
+  </div>
+
+  <div class="wrap art" id="pattern">
+    <h2>What the pattern is</h2>
+    <div class="body">
+      <p>On this page, the pattern means the sequence in which the cab signal drops step by step as you near a station stop: 260 → 240 → 210 → 160 → 110 → 70 → 30.</p>
+      <p>In this route data, the departure-side block at a station stop is held closed until departure time. The blocks behind it show a lower aspect the fewer clear blocks they have ahead. So, starting from the block nearest the station, the aspects drop to 30, 70, 110 and so on. A train ahead lowers the aspects in the same way.</p>
+    </div>
+  </div>
+  <div class="wrap pf-wrap">
+    <h3 class="pf-h" style="margin-top:0">The pattern when stopping at Annaka-Haruna</h3>
+    <div class="pf-scroll">{% pattern "en" %}</div>
+  </div>
+  <div class="wrap art">
+    <div class="body">
+      <table class="spec pt-table">
+        <caption>Where the aspect changes, Annaka-Haruna (down)</caption>
+        <thead><tr><th scope="col">Cab signal</th><th scope="col">Distance to the stop</th></tr></thead>
+        <tbody>
+          <tr><td><span class="lat">240</span></td><td>from approx. <span class="lat">6.26</span> km before</td></tr>
+          <tr><td><span class="lat">210</span></td><td>from approx. <span class="lat">4.16</span> km before</td></tr>
+          <tr><td><span class="lat">160</span></td><td>from approx. <span class="lat">2.51</span> km before</td></tr>
+          <tr><td><span class="lat">110</span></td><td>from approx. <span class="lat">1.88</span> km before</td></tr>
+          <tr><td><span class="lat">70</span></td><td>from approx. <span class="lat">0.91</span> km before</td></tr>
+          <tr><td><span class="lat">30</span></td><td>from approx. <span class="lat">0.31</span> km before</td></tr>
+        </tbody>
+      </table>
+      <p>The ATC brake applies at each change and releases once you are below the new aspect. Leave the braking along the pattern to the ATC, and acknowledge at the 30 signal.</p>
+    </div>
+  </div>
+
+  <div class="wrap art" id="approach">
+    <h2>Station approach marks</h2>
+    <div class="body">
+      <p>These marks tell you a station is ahead. In this route data there are three, 100 m apart, about 2 km before the stopping position at Annaka-Haruna, Karuizawa, Sakudaira, Ueda and Nagano. At Annaka-Haruna, Karuizawa and Sakudaira they are inside a tunnel.</p>
+      <p>Once past them, check the length of your train, whether you stop at this station and whether there is a B mark.</p>
+      <p class="callout">Example call: “Station approach. Annaka-Haruna, stop position 8 cars. B mark.”</p>
+    </div>
+  </div>
+
+  <div class="wrap art" id="bmark">
+    <h2>B mark</h2>
+    <div class="body">
+      <p>Stations on the Nagano Shinkansen were built for 12-car trains, and the ATC loop coils are placed for 12-car trains too. If an 8-car E2 series enters the station relying on the ATC brake alone, it may run past the 8-car stopping position.</p>
+      <p>To prevent this, the B mark shows where to apply a firm service brake in advance. In this route data there is a B mark only at Annaka-Haruna.</p>
+      <p class="note">[To be confirmed] Where the B mark is (how many metres before the stopping position), and the recommended brake notch and target speed.</p>
     </div>
   </div>
 

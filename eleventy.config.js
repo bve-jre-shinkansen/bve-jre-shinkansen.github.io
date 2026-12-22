@@ -35,6 +35,67 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addFilter("find", (arr, key, val) => (arr || []).find((x) => x[key] === val));
 
+  // 停車駅進入時の車内信号パターン（src/_data/pattern.json から SVG を生成）。pattern(lang) で呼ぶ。
+  eleventyConfig.addShortcode("pattern", function (lang) {
+    const P = JSON.parse(fs.readFileSync("src/_data/pattern.json", "utf8"));
+    const ja = lang === "ja";
+    const W = 1200, L = 64, R = 24, top = 70, H = 300, bot = top + H;
+    const x = (d) => L + ((d - P.from) / (P.to - P.from)) * (W - L - R);
+    const y = (v) => bot - (v / 280) * H;
+    const f = (n) => n.toFixed(1);
+    const km = (d) => ((P.stop - d) / 1000);
+    const sig = { 260: "260", 240: "240", 210: "210", 160: "160", 110: "110", 70: "70", 30: "30", 0: ja ? "停止" : "Stop" };
+    // step line
+    const st = P.steps.filter((s, i) => i === P.steps.length - 1 || P.steps[i + 1][0] > P.from);
+    let path = "", segs = "", labels = "";
+    st.forEach((s, i) => {
+      const a = Math.max(s[0], P.from), b = i < st.length - 1 ? st[i + 1][0] : P.to;
+      if (s[1] === 0) return;
+      path += (path ? `L${f(x(a))} ${f(y(s[1]))}` : `M${f(x(a))} ${f(y(s[1]))}`) + `L${f(x(Math.min(b, P.to)))} ${f(y(s[1]))}`;
+      if (i < st.length - 1) path += `L${f(x(Math.min(b, P.to)))} ${f(y(st[i + 1][1]))}`;
+      const mid = (x(a) + x(Math.min(b, P.to))) / 2;
+      const len = x(Math.min(b, P.to)) - x(a);
+      if (len > 38) labels += `<text class="pt-sig" x="${f(mid)}" y="${f(y(s[1]) - 10)}" text-anchor="middle">${sig[s[1]]}</text>`;
+      const tip = ja ? `車内信号 ${s[1]}　${a === s[0] ? km(s[0]).toFixed(2) + " km 手前から" : ""}`.trim()
+                     : `Cab signal ${s[1]}${a === s[0] ? ", from " + km(s[0]).toFixed(2) + " km before the stop" : ""}`;
+      segs += `<rect class="pt-hit" x="${f(x(a))}" y="${top}" width="${f(Math.max(1, len))}" height="${H}" data-tip="${tip}"/>`;
+    });
+    // grid
+    let grid = "";
+    for (const v of [0, 30, 70, 110, 160, 210, 240, 260]) grid += `<line class="pf-grid" x1="${L}" x2="${W - R}" y1="${f(y(v))}" y2="${f(y(v))}"/><text class="pf-tick" x="${L - 8}" y="${f(y(v) + 4)}" text-anchor="end">${v}</text>`;
+    let xt = "";
+    for (let k = 0; k <= 6; k++) { const d = P.stop - k * 1000; if (d < P.from) continue; xt += `<line class="pt-xt" x1="${f(x(d))}" x2="${f(x(d))}" y1="${bot}" y2="${bot + 6}"/><text class="pf-tick" x="${f(x(d))}" y="${bot + 22}" text-anchor="middle">${k}</text>`; }
+    // tunnels / platform
+    let tun = "";
+    for (const [a, b] of P.tunnels) tun += `<rect class="pt-tun" x="${f(x(Math.max(a, P.from)))}" y="${top}" width="${f(x(Math.min(b, P.to)) - x(Math.max(a, P.from)))}" height="${H}"/><text class="pt-zone" x="${f(x(Math.max(a, P.from)) + 8)}" y="${top + 18}">${ja ? "トンネル" : "Tunnel"}</text>`;
+    const [pa, pb] = P.platform;
+    tun += `<rect class="pt-plat" x="${f(x(pa))}" y="${bot - 10}" width="${f(x(pb) - x(pa))}" height="10"/>`;
+    // markers
+    const mk = (d, cls, text, row, tip, anc = "middle") => `<g class="${cls}"><line x1="${f(x(d))}" x2="${f(x(d))}" y1="${top - 6 - row * 22}" y2="${bot}"/><text x="${f(x(d) + (anc === "end" ? -4 : anc === "start" ? 4 : 0))}" y="${top - 12 - row * 22}" text-anchor="${anc}">${text}</text><rect class="pt-hit" x="${f(x(d) - 6)}" y="${top - 26 - row * 22}" width="12" height="${H + 26 + row * 22}" data-tip="${tip}"/></g>`;
+    let marks = "";
+    P.approach.forEach((d, i) => { marks += `<g class="pt-ap"><line x1="${f(x(d))}" x2="${f(x(d))}" y1="${top - 6}" y2="${bot}"/><rect class="pt-hit" x="${f(x(d) - 6)}" y="${top - 26}" width="12" height="${H + 26}" data-tip="${ja ? `停車場接近標（${i + 1}本目）　停止位置の ${km(d).toFixed(2)} km 手前` : `Station approach mark ${i + 1}, ${km(d).toFixed(2)} km before the stop`}"/></g>`; });
+    const apMid = x(P.approach[1]);
+    marks += `<text class="pt-mtext" x="${f(apMid)}" y="${top - 12}" text-anchor="middle">${ja ? "停車場接近標" : "Station approach marks"}</text>`;
+    if (P.bMark) marks += mk(P.bMark, "pt-b", ja ? "B標" : "B mark", 0, ja ? `B標　停止位置の ${km(P.bMark).toFixed(2)} km 手前` : `B mark, ${km(P.bMark).toFixed(2)} km before the stop`);
+    marks += mk(P.stop, "pt-stop", ja ? "停止位置" : "Stop", 0, ja ? "停止位置（8両）" : "Stop position (8 cars)", "end");
+    marks += mk(P.limit, "pt-lim", ja ? "停止限界" : "Stop limit", 1, ja ? `停止限界　停止位置の ${P.limit - P.stop} m 先。03信号の地上子` : `Stop limit, ${P.limit - P.stop} m past the stop, with the 03-signal beacon`, "end");
+    const t = ja
+      ? { title: `${P.station.ja}に停車するときの車内信号のパターン`, ax: "停止位置までの距離（km）", ay: "車内信号（km/h）", cap: `本データ（ATC2LinkV6）の閉そく区間から作図。${P.station.ja}の出発側の閉そくが発車まで閉じているときの現示です。網掛けはトンネル、下の帯はホーム。` }
+      : { title: `Cab-signal pattern when stopping at ${P.station.en}`, ax: "Distance to the stop position (km)", ay: "Cab signal (km/h)", cap: `Drawn from the block sections in this route data (ATC2LinkV6). The aspects shown are for when the departure-side block at ${P.station.en} is held closed until departure. Shading marks the tunnel; the bar at the bottom is the platform.` };
+    return `<figure class="pf pt" data-pattern>
+<svg viewBox="0 0 ${W} ${bot + 52}" role="img" aria-labelledby="pt-t-${lang}"><title id="pt-t-${lang}">${t.title}</title>
+${tun}${grid}${xt}
+<path class="pt-line" d="${path}"/>${labels}
+${marks}
+<text class="pf-ax" x="${L}" y="${top - 52}">${t.ay}</text>
+<text class="pf-ax" x="${W - R}" y="${bot + 46}" text-anchor="end">${t.ax}</text>
+${segs}
+</svg>
+<p class="pf-tip" hidden></p>
+<figcaption class="note">${t.cap}</figcaption>
+</figure>`;
+  });
+
   // 縦断面図（src/_data/profile.json から SVG を生成）。profile(lang) で呼ぶ。
   eleventyConfig.addShortcode("profile", function (lang) {
     const P = JSON.parse(fs.readFileSync("src/_data/profile.json", "utf8"));

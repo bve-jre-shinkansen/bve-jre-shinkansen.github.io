@@ -1,11 +1,11 @@
 ---
 title: "運転指南"
 heading: "運転指南"
-description: "2012年当時の長野新幹線のアナログATCを再現した、あさま517号の推奨運転方法。推奨力行ノッチ、安中榛名～軽井沢間の急勾配、ATCによる多段減速、30信号の確認扱い（Spaceキー）、現β版のブレーキ仕様。"
+description: "2012年当時の長野新幹線のアナログATC（ATC-2）を再現した、あさま517号の推奨運転方法。ATC-2の車内信号と多段ブレーキ、停車駅のパターン、停車場接近標とB標、推奨力行ノッチ、安中榛名～軽井沢間の急勾配、ATCによる多段減速、30信号の確認扱い（Spaceキー）、現β版のブレーキ仕様。"
 navKey: guide
 route: nagano
 lead: "あさま517号（2012年7月）の推奨運転方法です。同梱車両及び保安装置プラグインの挙動を基にしたもので、実際の新幹線における運転取扱いを示すものではありません。"
-scripts: ["/assets/js/profile.js"]
+scripts: ["/assets/js/profile.js", "/assets/js/pattern.js"]
 ---
 <section class="sec first" aria-labelledby="imp">
   <div class="wrap">
@@ -26,12 +26,22 @@ scripts: ["/assets/js/profile.js"]
 </section>
 
 <section class="sec">
-  <div class="wrap art">
-    <h2>ATCについて</h2>
+  <div class="wrap art" id="atc2">
+    <h2>ATC-2について</h2>
     <div class="body">
-      <p>2012年当時の長野新幹線では、現在のデジタルATC（DS-ATC）ではなく、従来の東北・上越新幹線のATCをベースとしたアナログATCが使用されていました。</p>
-      <p>本データでは、ATCFS を用いて当時の多段ブレーキ制御による ATC の挙動を再現しています。</p>
-      <p>現在の新幹線とは異なる、アナログATC時代ならではの運転をお楽しみください。</p>
+      <p>2012年当時の長野新幹線では、現在のデジタルATC（DS-ATC）ではなく、従来の東北・上越新幹線のATCをベースとしたアナログATC（ATC-2）が使用されていました。本データでは、ATCFS を用いて当時の多段ブレーキ制御による ATC の挙動を再現しています。</p>
+      <h3>車内信号</h3>
+      <p>線路脇に信号機はありません。その区間で出してよい速度の上限が、運転台の速度計に表示されます。これを車内信号といいます。本データで現示されるのは次の段です。</p>
+      <ul class="sig-list" aria-label="車内信号の段">
+        <li><span class="lat">260</span></li><li><span class="lat">240</span></li><li><span class="lat">210</span></li><li><span class="lat">160</span></li><li><span class="lat">110</span></li><li><span class="lat">70</span></li><li><span class="lat">30</span></li><li>停止</li>
+      </ul>
+      <p class="note">単位は km/h。</p>
+      <h3>多段ブレーキ</h3>
+      <p>列車の速度が車内信号より高いと、ATCブレーキが自動でかかります。速度が車内信号を下回るとブレーキは緩みます。駅に近づくと車内信号が何段かに分けて下がるので、列車も段階的に減速します。これが多段ブレーキ制御です。</p>
+      <h3>閉そくと現示</h3>
+      <p>線路は閉そくと呼ばれる区間に分かれています。各閉そくの現示は、その先にいくつ閉そくが空いているかと、その区間で出してよい速度の上限で決まります。</p>
+      <h3>30信号と停止限界</h3>
+      <p>30信号では、30 km/h以下になってから確認扱いを行うとATCブレーキが緩み、手動ブレーキで停止位置に止めます（<a href="#confirm">手順</a>）。停止位置の先には停止限界があり、03信号の地上子が置かれています。</p>
     </div>
   </div>
 
@@ -89,6 +99,53 @@ scripts: ["/assets/js/profile.js"]
       <p>定時運転を行うためには、停車駅への進入や速度制限区間における減速を、基本的にATCによる自動ブレーキに任せる必要があります。</p>
       <p>在来線の運転と同様に、速度制限や停車駅を見越して早い段階から手動ブレーキによる減速を行うと、遅延につながります。</p>
       <p>ATC信号現示の低下に伴う自動減速、ATCブレーキ緩解後の再力行、停車駅進入時の確認扱いなど、アナログATC時代の新幹線特有の運転方法を意識してください。</p>
+    </div>
+  </div>
+
+  <div class="wrap art" id="pattern">
+    <h2>パターンとは</h2>
+    <div class="body">
+      <p>停車駅に近づくにつれ、車内信号が 260 → 240 → 210 → 160 → 110 → 70 → 30 と段階的に下がっていく並びのことを、ここではパターンと呼びます。</p>
+      <p>本データでは、停車駅の出発側の閉そくが、発車時刻まで閉じています。その手前の閉そくは、空いている閉そくの数が少ないほど低い現示になります。このため、駅に近い閉そくから順に 30、70、110……と下がります。先行列車がいるときも、同じ仕組みで現示が下がります。</p>
+    </div>
+  </div>
+  <div class="wrap pf-wrap">
+    <h3 class="pf-h" style="margin-top:0">安中榛名に停車するときのパターン</h3>
+    <div class="pf-scroll">{% pattern "ja" %}</div>
+  </div>
+  <div class="wrap art">
+    <div class="body">
+      <table class="spec pt-table">
+        <caption>安中榛名（下り）の現示の変わり目</caption>
+        <thead><tr><th scope="col">車内信号</th><th scope="col">停止位置までの距離</th></tr></thead>
+        <tbody>
+          <tr><td><span class="lat">240</span></td><td>約 <span class="lat">6.26</span> km 手前から</td></tr>
+          <tr><td><span class="lat">210</span></td><td>約 <span class="lat">4.16</span> km 手前から</td></tr>
+          <tr><td><span class="lat">160</span></td><td>約 <span class="lat">2.51</span> km 手前から</td></tr>
+          <tr><td><span class="lat">110</span></td><td>約 <span class="lat">1.88</span> km 手前から</td></tr>
+          <tr><td><span class="lat">70</span></td><td>約 <span class="lat">0.91</span> km 手前から</td></tr>
+          <tr><td><span class="lat">30</span></td><td>約 <span class="lat">0.31</span> km 手前から</td></tr>
+        </tbody>
+      </table>
+      <p>ATCブレーキはそれぞれの変わり目でかかり、現示を下回ると緩みます。パターンに沿った減速はATCに任せ、30信号で確認扱いを行ってください。</p>
+    </div>
+  </div>
+
+  <div class="wrap art" id="approach">
+    <h2>停車場接近標</h2>
+    <div class="body">
+      <p>この先に停車場（駅）があることを示す標識です。本データでは、安中榛名・軽井沢・佐久平・上田・長野の各駅で、停止位置の約 2 km 手前に 100 m 間隔で 3 本立っています。安中榛名・軽井沢・佐久平ではトンネルの中にあります。</p>
+      <p>停車場接近標を過ぎたら、編成両数と、その駅に停車するかどうか、B標の有無を確認します。</p>
+      <p class="callout">例：「停車場接近。安中榛名、停止位置8両。B標あり」</p>
+    </div>
+  </div>
+
+  <div class="wrap art" id="bmark">
+    <h2>B標</h2>
+    <div class="body">
+      <p>長野新幹線の駅は12両編成に合わせて造られており、ATCのループコイルも12両編成用の位置に置かれています。8両編成のE2系が、ATCブレーキだけに任せて駅に進入すると、8両の停止位置を行き過ぎてしまうおそれがあります。</p>
+      <p>B標は、これを防ぐために、あらかじめ手動でブレーキを強めにかけておく位置を示す標識です。本データでは安中榛名だけに設置しています。</p>
+      <p class="note">【要確認】B標の位置（停止位置から何 m 手前か）と、推奨するブレーキの段数・目安の速度。</p>
     </div>
   </div>
 
