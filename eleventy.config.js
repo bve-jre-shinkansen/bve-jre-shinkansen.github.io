@@ -81,8 +81,8 @@ export default function (eleventyConfig) {
     marks += mk(P.stop, "pt-stop", ja ? "停止位置" : "Stop", 0, ja ? "停止位置（8両）" : "Stop position (8 cars)", "end");
     marks += mk(P.limit, "pt-lim", ja ? "停止限界" : "Stop limit", 1, ja ? `停止限界　停止位置の ${P.limit - P.stop} m 先。03信号の地上子` : `Stop limit, ${P.limit - P.stop} m past the stop, with the 03-signal beacon`, "end");
     const t = ja
-      ? { title: `${P.station.ja}に停車するときの車内信号のパターン`, ax: "停止位置までの距離（km）", ay: "車内信号（km/h）", cap: `本データ（ATC2LinkV6）の閉そく区間から作図。${P.station.ja}の出発側の閉そくが発車まで閉じているときの現示です。網掛けはトンネル、下の帯はホーム。` }
-      : { title: `Cab-signal pattern when stopping at ${P.station.en}`, ax: "Distance to the stop position (km)", ay: "Cab signal (km/h)", cap: `Drawn from the block sections in this route data (ATC2LinkV6). The aspects shown are for when the departure-side block at ${P.station.en} is held closed until departure. Shading marks the tunnel; the bar at the bottom is the platform.` };
+      ? { title: `${P.station.ja}に停車するときの車内信号のパターン`, ax: "停止位置までの距離（km）", ay: "車内信号（km/h）", cap: `本データの閉そく区間（Map\\Signals\\517E_signal.txt）から作図。${P.station.ja}の出発側の閉そくが発車まで閉じているときの現示です。網掛けはトンネル、下の帯はホーム。` }
+      : { title: `Cab-signal pattern when stopping at ${P.station.en}`, ax: "Distance to the stop position (km)", ay: "Cab signal (km/h)", cap: `Drawn from the block sections in this route data (Map\\Signals\\517E_signal.txt). The aspects shown are for when the departure-side block at ${P.station.en} is held closed until departure. Shading marks the tunnel; the bar at the bottom is the platform.` };
     return `<figure class="pf pt" data-pattern>
 <svg viewBox="0 0 ${W} ${bot + 52}" role="img" aria-labelledby="pt-t-${lang}"><title id="pt-t-${lang}">${t.title}</title>
 ${tun}${grid}${xt}

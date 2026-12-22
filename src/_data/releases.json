@@ -3,7 +3,7 @@
     "_note": "最新のリリースを先頭に追加する。未確定の値は null（サイト上は「未定／TBD」と表示）。",
     "scenario": "asama-517",
     "version": "β",
-    "build": "2026-12-16",
+    "build": "2026-12-18",
     "date": "2026-12-24",
     "status": "released",
     "download": {
@@ -16,7 +16,7 @@
         "file": "Asama517E_Beta_JP.zip",
         "url": "https://drive.google.com/file/d/1l-rW_97Wp7mC_5N6CbX2vjI6xlL8NFZY/view?usp=sharing",
         "bytes": 414522588,
-        "sha256": null
+        "sha256": "0f9471714f2edb3eeeda4425151aa5aac50ea72d0f85e49332f6cd406113886f"
       },
       "en": {
         "label": {
@@ -26,8 +26,9 @@
         "file": "Asama517E_Beta_EN.zip",
         "url": "https://drive.google.com/file/d/178XO32TfieSs81esZTi9kLID4VmOERmW/view?usp=sharing",
         "bytes": 414522098,
-        "sha256": null
-      }
+        "sha256": "4a753e16fc3853ccc1dcf16a51a205eb33f5cda0955d2e76a6dfa639c1f8478a"
+      },
+      "sha256_note": "SHA-256 は 2026-12-23 にドライブの zip を取得して計算。"
     },
     "added": {
       "ja": [

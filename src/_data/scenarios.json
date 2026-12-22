@@ -4,26 +4,60 @@
     "route": "nagano",
     "status": "beta",
     "trainNo": "517E",
-    "name": { "ja": "あさま517号", "en": "Asama 517" },
-    "era": { "ja": "2012年7月", "en": "July 2012" },
+    "name": {
+      "ja": "あさま517号",
+      "en": "Asama 517"
+    },
+    "era": {
+      "ja": "2012年7月",
+      "en": "July 2012"
+    },
     "eraShort": "2012.07",
-    "vehicle": { "ja": "E2系0番台 N編成", "en": "E2 series 0 subseries, N set" },
+    "vehicle": {
+      "ja": "E2系0番台 N編成",
+      "en": "E2 series 0 subseries, N set"
+    },
     "vehicleShort": "E2-0 N",
-    "section": { "ja": "高崎～長野新幹線車両センター", "en": "Takasaki – Nagano Shinkansen Depot" },
-    "start": { "ja": "高崎始発", "en": "Starting at Takasaki" },
+    "section": {
+      "ja": "高崎～長野新幹線車両センター",
+      "en": "Takasaki – Nagano Shinkansen Depot"
+    },
+    "start": {
+      "ja": "高崎始発",
+      "en": "Starting at Takasaki"
+    },
     "startNote": {
       "ja": "「高崎始発」はシナリオ上の運転開始駅を示すものであり、実際のあさま517号の始発駅を示すものではありません。",
       "en": "“Starting at Takasaki” refers to where the scenario begins. It does not mean that the actual Asama 517 started at Takasaki."
     },
     "departure": "11:39",
-    "stops": ["takasaki", "annaka", "karuizawa", "sakudaira", "ueda", "nagano"],
+    "stops": [
+      "takasaki",
+      "annaka",
+      "karuizawa",
+      "sakudaira",
+      "ueda",
+      "nagano"
+    ],
     "km": 117.4,
     "recordedKm": 128,
-    "protection": { "ja": "ATC-2（ATCFS）", "en": "ATC-2 (ATCFS plugin)" },
-    "env": { "ja": "BVE Trainsim 6（64bit）", "en": "BVE Trainsim 6 (64-bit)" },
+    "protection": {
+      "ja": "ATC-2（ATCFS）",
+      "en": "ATC-2 (ATCFS plugin)"
+    },
+    "env": {
+      "ja": "BVE Trainsim 6（64bit）",
+      "en": "BVE Trainsim 6 (64-bit)"
+    },
     "files": {
-      "standard": "JRE_ShinkansenT_Asama517E_TakasakiStart.txt",
-      "lightue": "JRE_ShinkansenT_Asama517E_TakasakiStart_BveLightUE.txt"
+      "standard": {
+        "ja": "JRE_ShinkansenT_Asama517E_TakasakiStart.txt",
+        "en": "JRE_ShinkansenT_Asama517E_TakasakiStart_EN.txt"
+      },
+      "lightue": {
+        "ja": "JRE_ShinkansenT_Asama517E_TakasakiStart_BveLightUE.txt",
+        "en": "JRE_ShinkansenT_Asama517E_TakasakiStart_BveLightUE_EN.txt"
+      }
     },
     "features": {
       "ja": [
@@ -41,6 +75,14 @@
         "After arriving at Nagano, the run continues into the Nagano Shinkansen Depot."
       ]
     },
-    "images": ["takasaki", "annaka", "karuizawa", "sakudaira", "ueda", "nagano", "nagano-depot"]
+    "images": [
+      "takasaki",
+      "annaka",
+      "karuizawa",
+      "sakudaira",
+      "ueda",
+      "nagano",
+      "nagano-depot"
+    ]
   }
 ]
