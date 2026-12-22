@@ -8,7 +8,7 @@ lead: "Nagano Shinkansen Asama 517 (July 2012), beta"
 ---
 {%- set rel = releases[0] -%}
 {%- set sc = scenarios | find('id', rel.scenario) -%}
-{%- set dl = rel.download.standard -%}
+{%- set f = rel.download.en -%}{%- set g = rel.download.ja -%}
 <section class="sec first">
   <div class="wrap sheet">
     <img class="led" src="/assets/img/led-asama-384.webp" width="384" height="244" alt="{{ sc.name.en }}">
@@ -118,14 +118,22 @@ lead: "Nagano Shinkansen Asama 517 (July 2012), beta"
       <table class="spec spec-dark">
         <tr><th>Version</th><td>{{ sc.name.en }}, beta, build {{ rel.build }}</td></tr>
         <tr><th>Release date</th><td>{{ rel.date | longDate('en') }}{% if rel.status == 'planned' %} (planned){% endif %}</td></tr>
-        <tr><th>File size</th><td>{% if dl.size %}{{ dl.size }}{% else %}<span class="tbd">TBD</span>{% endif %}</td></tr>
-        <tr><th>SHA-256</th><td>{% if dl.sha256 %}<code>{{ dl.sha256 }}</code>{% else %}<span class="tbd">TBD</span>{% endif %}</td></tr>
+        <tr><th>Edition</th><td>{{ f.label.en }}</td></tr>
+        <tr><th>File name</th><td><code>{{ f.file }}</code></td></tr>
+        <tr><th>File size</th><td>{% if f.bytes %}approx. {{ (f.bytes / 1048576) | round | int }} MB ({{ f.bytes | commas }} bytes){% else %}<span class="tbd">TBD</span>{% endif %}</td></tr>
+        {%- if f.sha256 %}
+        <tr><th>SHA-256</th><td><code>{{ f.sha256 }}</code></td></tr>
+        {%- endif %}
       </table>
-      <div class="btns" style="margin-top:28px">
-        {%- if dl.url %}
-        <a class="btn pri" href="{{ dl.url }}">Download</a>
+      <p class="note">The files are hosted on Google Drive. The button opens the Drive page; download the file from there.</p>
+      <div class="btns" style="margin-top:20px">
+        {%- if f.url %}
+        <a class="btn pri" href="{{ f.url }}" rel="noopener">Download</a>
         {%- else %}
         <span class="btn pri" aria-disabled="true">Download (link not set)</span>
+        {%- endif %}
+        {%- if g.url %}
+        <a class="btn" href="{{ g.url }}" rel="noopener" hreflang="ja">Japanese edition (日本語版)</a>
         {%- endif %}
         <a class="btn" href="/en/terms/">Read the Terms of Use</a>
       </div>

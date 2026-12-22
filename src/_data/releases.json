@@ -7,14 +7,42 @@
     "date": "2026-12-24",
     "status": "released",
     "download": {
-      "standard": { "url": null, "size": null, "sha256": null },
-      "_note": "【差し替え】url・size・sha256 は公開時に記入。null の間はボタンが無効表示になる。"
+      "_note": "公開リンク（Google ドライブ、2026-12-22 ユーザー提供）。size はドライブの fileSize（バイト）。sha256 は未計算のため null（null の間は表示しない）。",
+      "ja": {
+        "label": {
+          "ja": "日本語版",
+          "en": "Japanese edition"
+        },
+        "file": "Asama517E_Beta_JP.zip",
+        "url": "https://drive.google.com/file/d/1l-rW_97Wp7mC_5N6CbX2vjI6xlL8NFZY/view?usp=sharing",
+        "bytes": 414522184,
+        "sha256": null
+      },
+      "en": {
+        "label": {
+          "ja": "英語版",
+          "en": "English edition"
+        },
+        "file": "Asama517E_Beta_EN.zip",
+        "url": "https://drive.google.com/file/d/178XO32TfieSs81esZTi9kLID4VmOERmW/view?usp=sharing",
+        "bytes": 414521694,
+        "sha256": null
+      }
     },
     "added": {
-      "ja": ["長野新幹線 あさま517号（2012年7月、高崎始発）β版を公開。", "通常版シナリオと BveLightUE 版シナリオを収録。"],
-      "en": ["First beta release of Nagano Shinkansen Asama 517 (July 2012, starting at Takasaki).", "Includes the standard scenario and a BveLightUE scenario."]
+      "ja": [
+        "長野新幹線 あさま517号（2012年7月、高崎始発）β版を公開。",
+        "通常版シナリオと BveLightUE 版シナリオを収録。"
+      ],
+      "en": [
+        "First beta release of Nagano Shinkansen Asama 517 (July 2012, starting at Takasaki).",
+        "Includes the standard scenario and a BveLightUE scenario."
+      ]
     },
-    "fixed": { "ja": [], "en": [] },
+    "fixed": {
+      "ja": [],
+      "en": []
+    },
     "known": {
       "ja": [
         "一部の沿線景観、建築物、鉄道設備、駅構内、他列車等に、未実装・簡略化・暫定的な表現が含まれています。",

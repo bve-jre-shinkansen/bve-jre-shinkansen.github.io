@@ -14,6 +14,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
 
   // 言語の切り替え先 URL（/ja/... <-> /en/...）
+  eleventyConfig.addFilter("commas", (n) => Number(n).toLocaleString("en-US"));
   eleventyConfig.addFilter("altLang", (url, to) =>
     url.replace(/^\/(ja|en)\//, `/${to}/`)
   );
