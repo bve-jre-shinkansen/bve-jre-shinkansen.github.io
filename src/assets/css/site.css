@@ -18,7 +18,7 @@
   /* Route accents: map each route to a livery */
   --route-nagano:var(--livery-asama-red);
   --route-nagano-deep:var(--livery-e2n-navy);
-  --route-joetsu:var(--livery-200-green);
+  --route-joetsu:var(--livery-e4-toki);
 
   /* Neutrals */
   --char:#2A2D31;     /* dark ground */
@@ -46,7 +46,7 @@
   --max:1280px;
   --text:42em;
 }
-[data-route="joetsu"]{--accent:var(--route-joetsu);--deep:#1F3B2A}
+[data-route="joetsu"]{--accent:var(--route-joetsu);--deep:var(--char);--band-stripe:var(--livery-e4-toki);--band-body:var(--char)}
 
 /* 2. Base ----------------------------------------------------- */
 *,*::before,*::after{box-sizing:border-box}
@@ -92,8 +92,8 @@ p,li,dd,td{overflow-wrap:anywhere}
   .menu-panel a{display:block;padding:12px 0;color:#fff;text-decoration:none;font-weight:700;border-bottom:1px solid #45494F}
   .hd{position:relative}
 }
-.band{height:30px;background:linear-gradient(var(--paper) 0 6px,var(--livery-asama-red) 6px 11px,var(--livery-e2n-navy) 11px)}
-.band.thin{height:16px;background:linear-gradient(var(--livery-asama-red) 0 4px,var(--livery-e2n-navy) 4px)}
+.band{height:30px;background:linear-gradient(var(--paper) 0 6px,var(--band-stripe,var(--livery-asama-red)) 6px 11px,var(--band-body,var(--livery-e2n-navy)) 11px)}
+.band.thin{height:16px;background:linear-gradient(var(--band-stripe,var(--livery-asama-red)) 0 4px,var(--band-body,var(--livery-e2n-navy)) 4px)}
 
 .ft{background:var(--char);color:var(--on-dark-2);font-size:14px;margin-top:0}
 .ft .wrap{padding-block:48px 56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px var(--gut);max-width:none}
