@@ -7,7 +7,7 @@
     "date": "2026-12-24",
     "status": "released",
     "download": {
-      "_note": "公開リンク（Google ドライブ、2026-12-22 ユーザー提供）。size はドライブの fileSize（バイト）。sha256 は未計算のため null（null の間は表示しない）。",
+      "_note": "公開リンク（Google ドライブ、2026-12-22 ユーザー提供、同日 23:54 に差し替えられた zip）。bytes はドライブの fileSize。sha256 は未計算のため null（null の間は表示しない）。",
       "ja": {
         "label": {
           "ja": "日本語版",
@@ -15,7 +15,7 @@
         },
         "file": "Asama517E_Beta_JP.zip",
         "url": "https://drive.google.com/file/d/1l-rW_97Wp7mC_5N6CbX2vjI6xlL8NFZY/view?usp=sharing",
-        "bytes": 414522184,
+        "bytes": 414522588,
         "sha256": null
       },
       "en": {
@@ -25,7 +25,7 @@
         },
         "file": "Asama517E_Beta_EN.zip",
         "url": "https://drive.google.com/file/d/178XO32TfieSs81esZTi9kLID4VmOERmW/view?usp=sharing",
-        "bytes": 414521694,
+        "bytes": 414522098,
         "sha256": null
       }
     },
