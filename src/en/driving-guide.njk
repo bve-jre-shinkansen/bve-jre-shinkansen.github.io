@@ -40,8 +40,14 @@ scripts: ["/assets/js/profile.js", "/assets/js/pattern.js"]
       <p>When the train is faster than the cab signal, the ATC brake is applied automatically. When the speed falls below the cab signal, the brake releases. Approaching a station the cab signal drops in several steps, so the train slows in stages. This is multi-step braking.</p>
       <h3>Blocks and aspects</h3>
       <p>The line is divided into sections called blocks. The aspect in each block depends on how many blocks ahead are clear and on the speed limit set for that section.</p>
-      <h3>The 30 signal and the stop limit</h3>
-      <p>At a 30 signal, acknowledge once you are at 30 km/h or below. The ATC brake releases, and you stop at the stopping position with the service brake (<a href="#confirm">procedure</a>). Past the stopping position is the stop limit, where the 03-signal beacon is placed.</p>
+      <h3>The 30 signal, stop position marks and the stop limit</h3>
+      <p>At a 30 signal, acknowledge once you are at 30 km/h or below. The ATC brake releases, and you stop at the stopping position with the service brake (<a href="#confirm">procedure</a>).</p>
+      <p>Where to stop is shown by the stop position marks on the platform. The number is the train length in cars; an E2 series N set stops at “8”.</p>
+      <p>Past the stopping position is the stop limit, marked by a stop limit sign. The 03-signal beacon is placed there. The loop coils between the rails are only for looks in this route data and do not affect how the ATC works.</p>
+      <div class="sign-figs">
+      <figure class="sign-fig"><img src="/assets/img/signs/stop-mark-8.webp" width="610" height="311" alt="A diamond-shaped stop position mark with a green border and the number 8, hung on a platform pillar" loading="lazy" decoding="async"><figcaption>Stop position mark for 8 cars (BVE6)</figcaption></figure>
+      <figure class="sign-fig"><img src="/assets/img/signs/stop-limit-loop.webp" width="840" height="428" alt="A stop limit sign, an orange diamond with a black cross, beside the track, and white loop coils between the rails" loading="lazy" decoding="async"><figcaption>Stop limit sign and loop coils between the rails (BVE6)</figcaption></figure>
+      </div>
     </div>
   </div>
 
@@ -137,6 +143,7 @@ scripts: ["/assets/js/profile.js", "/assets/js/pattern.js"]
       <p>These marks tell you a station is ahead. In this route data there are three, 100 m apart, about 2 km before the stopping position at Annaka-Haruna, Karuizawa, Sakudaira, Ueda and Nagano. At Annaka-Haruna, Karuizawa and Sakudaira they are inside a tunnel.</p>
       <p>Once past them, check the length of your train, whether you stop at this station and whether there is a B mark.</p>
       <p class="callout">Example call: “Station approach. Annaka-Haruna, stop position 8 cars. B mark.”</p>
+      <figure class="sign-fig"><img src="/assets/img/signs/approach-nagano.webp" width="420" height="214" alt="A station approach mark with orange and black horizontal stripes on a viaduct overhead-line mast" loading="lazy" decoding="async"><figcaption>Station approach mark before Nagano (BVE6)</figcaption></figure>
     </div>
   </div>
 
@@ -145,6 +152,7 @@ scripts: ["/assets/js/profile.js", "/assets/js/pattern.js"]
     <div class="body">
       <p>Stations on the Nagano Shinkansen were built for 12-car trains, and the ATC loop coils are placed for 12-car trains too. If an 8-car E2 series enters the station relying on the ATC brake alone, it may run past the 8-car stopping position.</p>
       <p>To prevent this, the B mark shows where to apply a firm service brake in advance. In this route data there is a B mark only at Annaka-Haruna.</p>
+      <figure class="sign-fig"><img src="/assets/img/signs/bmark-annaka.webp" width="810" height="412" alt="An orange sign with a black letter B on an overhead-line mast on the viaduct before Annaka-Haruna" loading="lazy" decoding="async"><figcaption>B mark before Annaka-Haruna (BVE6)</figcaption></figure>
       <p class="note">[To be confirmed] Where the B mark is (how many metres before the stopping position), and the recommended brake notch and target speed.</p>
     </div>
   </div>

@@ -455,3 +455,9 @@ html[lang="en"] .hero .info{flex-direction:column}
 .pt-table{max-width:28em;margin:8px 0 16px}
 .pt-table caption{text-align:left;font-weight:700;padding-bottom:6px}
 .callout{border-left:6px solid var(--livery-asama-red);padding:10px 16px;background:var(--tint);font-weight:700}
+.sign-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}
+.sign-figs .sign-fig{flex:1 1 280px;margin:0}
+.sign-fig{margin:16px 0;max-width:840px}
+.sign-fig img{display:block;width:100%;height:auto;background:var(--tint)}
+.sign-fig figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+#approach .sign-fig{max-width:420px}

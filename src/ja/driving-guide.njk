@@ -40,8 +40,14 @@ scripts: ["/assets/js/profile.js", "/assets/js/pattern.js"]
       <p>列車の速度が車内信号より高いと、ATCブレーキが自動でかかります。速度が車内信号を下回るとブレーキは緩みます。駅に近づくと車内信号が何段かに分けて下がるので、列車も段階的に減速します。これが多段ブレーキ制御です。</p>
       <h3>閉そくと現示</h3>
       <p>線路は閉そくと呼ばれる区間に分かれています。各閉そくの現示は、その先にいくつ閉そくが空いているかと、その区間で出してよい速度の上限で決まります。</p>
-      <h3>30信号と停止限界</h3>
-      <p>30信号では、30 km/h以下になってから確認扱いを行うとATCブレーキが緩み、手動ブレーキで停止位置に止めます（<a href="#confirm">手順</a>）。停止位置の先には停止限界があり、03信号の地上子が置かれています。</p>
+      <h3>30信号・停止位置目標・停止限界</h3>
+      <p>30信号では、30 km/h以下になってから確認扱いを行うとATCブレーキが緩み、手動ブレーキで停止位置に止めます（<a href="#confirm">手順</a>）。</p>
+      <p>止める位置は、ホームの停止位置目標で示されます。数字は編成両数で、E2系N編成は「8」に合わせて止めます。</p>
+      <p>停止位置の先には停止限界があり、停止限界標識が立っています。ここには03信号の地上子が置かれています。線路の間に並ぶループコイルは、本データでは見た目だけのもので、ATCの動作には関係しません。</p>
+      <div class="sign-figs">
+      <figure class="sign-fig"><img src="/assets/img/signs/stop-mark-8.webp" width="610" height="311" alt="ホームの柱に掛かった、緑の縁取りのひし形に「8」と書かれた停止位置目標" loading="lazy" decoding="async"><figcaption>8両の停止位置目標（BVE6）</figcaption></figure>
+      <figure class="sign-fig"><img src="/assets/img/signs/stop-limit-loop.webp" width="840" height="428" alt="線路脇に立つ、オレンジのひし形に黒い十字の停止限界標識と、レールの間の白いループコイル" loading="lazy" decoding="async"><figcaption>停止限界標識と、線路の間のループコイル（BVE6）</figcaption></figure>
+      </div>
     </div>
   </div>
 
@@ -137,6 +143,7 @@ scripts: ["/assets/js/profile.js", "/assets/js/pattern.js"]
       <p>この先に停車場（駅）があることを示す標識です。本データでは、安中榛名・軽井沢・佐久平・上田・長野の各駅で、停止位置の約 2 km 手前に 100 m 間隔で 3 本立っています。安中榛名・軽井沢・佐久平ではトンネルの中にあります。</p>
       <p>停車場接近標を過ぎたら、編成両数と、その駅に停車するかどうか、B標の有無を確認します。</p>
       <p class="callout">例：「停車場接近。安中榛名、停止位置8両。B標あり」</p>
+      <figure class="sign-fig"><img src="/assets/img/signs/approach-nagano.webp" width="420" height="214" alt="高架の架線柱に付いた、オレンジと黒の横縞の停車場接近標" loading="lazy" decoding="async"><figcaption>停車場接近標（長野の手前、BVE6）</figcaption></figure>
     </div>
   </div>
 
@@ -145,6 +152,7 @@ scripts: ["/assets/js/profile.js", "/assets/js/pattern.js"]
     <div class="body">
       <p>長野新幹線の駅は12両編成に合わせて造られており、ATCのループコイルも12両編成用の位置に置かれています。8両編成のE2系が、ATCブレーキだけに任せて駅に進入すると、8両の停止位置を行き過ぎてしまうおそれがあります。</p>
       <p>B標は、これを防ぐために、あらかじめ手動でブレーキを強めにかけておく位置を示す標識です。本データでは安中榛名だけに設置しています。</p>
+      <figure class="sign-fig"><img src="/assets/img/signs/bmark-annaka.webp" width="810" height="412" alt="安中榛名の手前の高架で、架線柱に付いたオレンジ地に黒で「B」と書かれた標識" loading="lazy" decoding="async"><figcaption>安中榛名の手前のB標（BVE6）</figcaption></figure>
       <p class="note">【要確認】B標の位置（停止位置から何 m 手前か）と、推奨するブレーキの段数・目安の速度。</p>
     </div>
   </div>
