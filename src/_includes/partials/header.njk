@@ -1,7 +1,7 @@
 {%- set L = i18n[lang] -%}
 <header class="hd">
   <div class="wrap">
-    <a class="mark" href="/{{ lang }}/">{{ site.name }}</a>
+    <a class="mark" href="/{{ lang }}/"><img src="/assets/img/logo-dark.svg" width="276" height="24" alt="{{ site.name }}"></a>
     <nav class="desk" aria-label="{{ 'メイン' if lang == 'ja' else 'Main' }}">
       <ul>{% for n in L.nav %}<li><a href="{{ n.href }}"{% if navKey == n.key %} aria-current="{{ 'page' if page.url == n.href else 'true' }}"{% endif %}>{{ n.label }}</a></li>{% endfor %}</ul>
     </nav>
