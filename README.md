@@ -113,7 +113,3 @@ docs/
   REPLACEMENTS.md   差し替え箇所一覧
 ```
 
-## リンクカード画像（X などに貼ったときの画像）
-- ページごとの画像は `src/assets/img/og/<言語>-<ページ>.jpg`（例：`ja-download.jpg`）。GitHub のリポジトリのカードに似せた作り。
-- ページのタイトルや説明文を変えたら作り直す：`npm run build` → `python tools/og/build_cards.py` → もう一度 `npm run build`。
-- 画像が無いページと、ルートの `https://bve-jre-shinkansen.github.io/` は共通の `src/assets/img/og-default.jpg`（元データ `tools/og/og-default.html`）を使う。

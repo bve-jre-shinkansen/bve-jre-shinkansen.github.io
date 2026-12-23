@@ -16,7 +16,7 @@
 <meta property="og:title" content="{{ title or site.name }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:image" content="{{ site.url }}{{ ogImage or (page.url | ogimage(site.ogImage)) }}">
+<meta property="og:image" content="{{ site.url }}{{ ogImage or site.ogImage }}">
 <meta property="og:locale" content="{{ 'ja_JP' if lang == 'ja' else 'en_US' }}">
 <meta property="og:locale:alternate" content="{{ 'en_US' if lang == 'ja' else 'ja_JP' }}">
 <meta name="twitter:card" content="summary_large_image">
