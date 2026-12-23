@@ -5,6 +5,14 @@
     <div>
       <p class="name"><img src="/assets/img/logo-dark.svg" width="299" height="26" alt="{{ site.name }}"></p>
       <p>{{ L.disclaimer }}</p>
+      {%- set A = site.analytics -%}
+      {%- set svc = [] -%}
+      {%- if A.ga4 %}{% set svc = (svc.push('Google Analytics'), svc) %}{% endif -%}
+      {%- if A.cloudflare %}{% set svc = (svc.push('Cloudflare Web Analytics'), svc) %}{% endif -%}
+      {%- if A.goatcounter %}{% set svc = (svc.push('GoatCounter'), svc) %}{% endif -%}
+      {%- if svc.length %}
+      <p class="an">{% if lang == 'ja' %}このサイトはアクセス状況の把握のため、{{ svc | join('・') }} を使用しています。{% if A.ga4 %}Google Analytics は Cookie を使用し、データは Google が収集・処理します（<a href="https://policies.google.com/technologies/partner-sites?hl=ja">詳細</a>）。ブラウザの設定で Cookie を無効にできます。{% endif %}個人を特定する情報は収集していません。{% else %}This site uses {{ svc | join(', ') }} to understand how it is visited.{% if A.ga4 %} Google Analytics uses cookies, and the data is collected and processed by Google (<a href="https://policies.google.com/technologies/partner-sites?hl=en">details</a>). You can disable cookies in your browser settings.{% endif %} We do not collect information that identifies you personally.{% endif %}</p>
+      {%- endif %}
     </div>
     <nav aria-label="{{ 'サイト' if lang == 'ja' else 'Site' }}">
       <ul>{% for n in L.nav %}<li><a href="{{ n.href }}">{{ n.label }}</a></li>{% endfor %}{% for n in L.subnav %}<li><a href="{{ n.href }}">{{ n.label }}</a></li>{% endfor %}</ul>

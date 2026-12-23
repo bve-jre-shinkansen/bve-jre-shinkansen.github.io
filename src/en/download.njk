@@ -128,12 +128,12 @@ lead: "Nagano Shinkansen Asama 517 (July 2012), beta"
       <p class="note">The files are hosted on Google Drive. The button opens the Drive page; download the file from there.</p>
       <div class="btns" style="margin-top:20px">
         {%- if f.url %}
-        <a class="btn pri" href="{{ f.url }}" rel="noopener">Download</a>
+        <a class="btn pri" href="{{ f.url }}" rel="noopener" data-dl="{{ f.file }}" data-goatcounter-click="download-en">Download</a>
         {%- else %}
         <span class="btn pri" aria-disabled="true">Download (link not set)</span>
         {%- endif %}
         {%- if g.url %}
-        <a class="btn" href="{{ g.url }}" rel="noopener" hreflang="ja">Japanese edition (日本語版)</a>
+        <a class="btn" href="{{ g.url }}" rel="noopener" data-dl="{{ g.file }}" data-goatcounter-click="download-ja" hreflang="ja">Japanese edition (日本語版)</a>
         {%- endif %}
         <a class="btn" href="/en/terms/">Read the Terms of Use</a>
       </div>

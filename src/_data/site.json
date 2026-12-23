@@ -8,6 +8,13 @@
   "bveDevBridge": "https://github.com/simasima2026/BveDevBridge",
   "nagoyaCommon": "https://moffbarrel.stars.ne.jp/",
   "ogImage": "/assets/img/og-default.jpg",
+  "analytics": {
+    "_note": "【差し替え】各サービスで発行された値を入れる。空のままなら何も読み込まない。gsc=Search Console の所有確認（HTMLタグの content の値）、cloudflare=Web Analytics のトークン、goatcounter=サイトコード（xxx.goatcounter.com の xxx）、ga4=測定ID（G-XXXXXXX）。",
+    "gsc": "",
+    "cloudflare": "",
+    "goatcounter": "",
+    "ga4": ""
+  },
   "ads": {
     "enabled": false,
     "_note": "広告・アフィリエイトを入れる時に true にし、src/_includes/partials/ad-slot.njk を編集する。"

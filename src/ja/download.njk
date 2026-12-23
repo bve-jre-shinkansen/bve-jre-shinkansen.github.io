@@ -128,12 +128,12 @@ lead: "長野新幹線 あさま517号（2012年7月）β版"
       <p class="note">配布は Google ドライブです。ボタンを押すとドライブのページが開くので、そこからダウンロードしてください。</p>
       <div class="btns" style="margin-top:20px">
         {%- if f.url %}
-        <a class="btn pri" href="{{ f.url }}" rel="noopener">ダウンロード</a>
+        <a class="btn pri" href="{{ f.url }}" rel="noopener" data-dl="{{ f.file }}" data-goatcounter-click="download-ja">ダウンロード</a>
         {%- else %}
         <span class="btn pri" aria-disabled="true">ダウンロード（URL未設定）</span>
         {%- endif %}
         {%- if g.url %}
-        <a class="btn" href="{{ g.url }}" rel="noopener" hreflang="en">英語版（English edition）はこちら</a>
+        <a class="btn" href="{{ g.url }}" rel="noopener" data-dl="{{ g.file }}" data-goatcounter-click="download-en" hreflang="en">英語版（English edition）はこちら</a>
         {%- endif %}
         <a class="btn" href="/ja/terms/">利用条件を読む</a>
       </div>

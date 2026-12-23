@@ -101,6 +101,7 @@ p,li,dd,td{overflow-wrap:anywhere}
 .ft{background:var(--char);color:var(--on-dark-2);font-size:14px;margin-top:0}
 .ft .wrap{padding-block:48px 56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px var(--gut);max-width:none}
 .ft .name{font-weight:700;color:#fff;font-size:16px;margin:0 0 8px}
+.ft .an{font-size:12px;line-height:1.7;margin-top:8px}
 .ft p{margin:0 0 10px;max-width:36em}
 .ft ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10em,1fr));gap:4px 24px}
 .ft a{color:#fff;font-weight:700;text-decoration:none}

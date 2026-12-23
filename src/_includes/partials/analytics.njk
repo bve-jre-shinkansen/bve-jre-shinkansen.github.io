@@ -1,0 +1,21 @@
+{#- アクセス解析。site.json の analytics に値が入っているものだけ読み込む。 -#}
+{%- set A = site.analytics -%}
+{%- if A.gsc %}
+<meta name="google-site-verification" content="{{ A.gsc }}">
+{%- endif %}
+{%- if A.ga4 %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ A.ga4 }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ A.ga4 }}');</script>
+{%- endif %}
+{%- if A.goatcounter %}
+<script data-goatcounter="https://{{ A.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{%- endif %}
+{%- if A.cloudflare %}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"{{ A.cloudflare }}"}'></script>
+{%- endif %}
+{%- if A.ga4 %}
+<script>
+/* ダウンロードボタンの押下回数（GoatCounter は data-goatcounter-click で自動計上） */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a&&window.gtag)gtag('event','file_download',{file_name:a.getAttribute('data-dl'),link_url:a.href});});
+</script>
+{%- endif %}

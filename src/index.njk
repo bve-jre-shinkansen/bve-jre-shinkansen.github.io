@@ -22,6 +22,9 @@ eleventyExcludeFromCollections: true
 <link rel="alternate" hreflang="ja" href="{{ site.url }}/ja/">
 <link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+{%- if site.analytics.gsc %}
+<meta name="google-site-verification" content="{{ site.analytics.gsc }}">
+{%- endif %}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>
