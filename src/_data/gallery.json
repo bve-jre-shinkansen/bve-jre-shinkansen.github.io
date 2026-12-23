@@ -274,6 +274,36 @@
         "bve"
       ],
       "sim": "bve6"
+    },
+    {
+      "file": "joetsu-echigoyuzawa-13",
+      "station": null,
+      "ja": "越後湯沢",
+      "en": "Echigo-Yuzawa",
+      "altJa": "越後湯沢駅の13・14番線ホーム。停車中の200系の横に、発車標と上越線・ほくほく線乗換口の案内が下がる",
+      "altEn": "Platforms 13 and 14 at Echigo-Yuzawa, with a Series 200 train alongside, departure boards and a sign to the Joetsu Line and Hokuhoku Line transfer",
+      "tags": [
+        "route-joetsu",
+        "station",
+        "making",
+        "bve"
+      ],
+      "sim": "bve6"
+    },
+    {
+      "file": "joetsu-echigoyuzawa-12",
+      "station": null,
+      "ja": "越後湯沢",
+      "en": "Echigo-Yuzawa",
+      "altJa": "越後湯沢駅の12番線ホームと、向かいの線路に停車する200系",
+      "altEn": "Platform 12 at Echigo-Yuzawa, with a Series 200 train standing on the opposite track",
+      "tags": [
+        "route-joetsu",
+        "station",
+        "making",
+        "bve"
+      ],
+      "sim": "bve6"
     }
   ],
   "simLabels": {
