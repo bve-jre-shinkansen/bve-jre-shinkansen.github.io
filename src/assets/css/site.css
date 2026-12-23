@@ -46,6 +46,7 @@
   --max:1280px;
   --text:42em;
 }
+[data-route="common"]{--accent:var(--livery-200-green);--band-stripe:var(--livery-200-green)}
 [data-route="joetsu"]{--accent:var(--route-joetsu);--deep:var(--char);--band-stripe:var(--livery-e4-toki);--band-body:var(--char)}
 
 /* 2. Base ----------------------------------------------------- */
@@ -77,7 +78,7 @@ p,li,dd,td{overflow-wrap:anywhere}
 .hd nav a[aria-current="page"],.hd nav a[aria-current="true"]{color:#fff;border-bottom-color:var(--accent)}
 .lang{display:flex;gap:12px;font:700 15px var(--f-lat);letter-spacing:.06em}
 .lang a{text-decoration:none;color:var(--on-dark-2);padding:6px 0}
-.lang a[aria-current]{color:#fff;border-bottom:2px solid var(--livery-asama-red)}
+.lang a[aria-current]{color:#fff;border-bottom:2px solid var(--accent)}
 .menu{display:none}
 @media (max-width:1040px){
   .hd .wrap{flex-wrap:wrap}
@@ -166,7 +167,7 @@ main{display:block}
 .dia .btn.pri:hover{background:var(--livery-asama-red);border-color:var(--livery-asama-red);color:#fff}
 
 /* Notices (only for real warnings) */
-.notice{border:2px solid var(--ink);border-left:8px solid var(--livery-asama-red);background:var(--white);padding:20px 24px;margin:0 0 24px}
+.notice{border:2px solid var(--ink);border-left:8px solid var(--accent);background:var(--white);padding:20px 24px;margin:0 0 24px}
 .notice h3,.notice .h{margin:0 0 8px;font-size:17px;font-weight:700}
 .notice p:last-child,.notice ol:last-child{margin-bottom:0}
 .note{font-size:14px;color:var(--mute)}
@@ -454,7 +455,7 @@ html[lang="en"] .hero .info{flex-direction:column}
 .sig-list li .lat{font-size:18px}
 .pt-table{max-width:28em;margin:8px 0 16px}
 .pt-table caption{text-align:left;font-weight:700;padding-bottom:6px}
-.callout{border-left:6px solid var(--livery-asama-red);padding:10px 16px;background:var(--tint);font-weight:700}
+.callout{border-left:6px solid var(--accent);padding:10px 16px;background:var(--tint);font-weight:700}
 .sign-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}
 .sign-figs .sign-fig{flex:1 1 280px;margin:0}
 .sign-fig{margin:16px 0;max-width:840px}
