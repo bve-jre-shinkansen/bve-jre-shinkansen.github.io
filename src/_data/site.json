@@ -11,7 +11,7 @@
   "analytics": {
     "_note": "【差し替え】各サービスで発行された値を入れる。空のままなら何も読み込まない。gsc=Search Console の所有確認（HTMLタグの content の値）、cloudflare=Web Analytics のトークン、goatcounter=サイトコード（xxx.goatcounter.com の xxx）、ga4=Google タグのID（GTM-XXXX は Analytics の画面に出たタグをそのまま、G-XXXX は従来の gtag.js）。",
     "gsc": "biKR3OPSlUzutcEhEnn-p5PAj7v7_SajwISMHWTRHBQ",
-    "cloudflare": "",
+    "cloudflare": "688ebf12fb7341eeb31403e2a38445a1",
     "goatcounter": "",
     "ga4": "GTM-KBM62FHM"
   },
