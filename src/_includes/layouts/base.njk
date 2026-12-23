@@ -4,6 +4,7 @@
 <html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
+{% include "partials/analytics.njk" %}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
 <meta name="description" content="{{ description }}">
@@ -32,7 +33,6 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 {%- endif %}
 <script>try{localStorage.setItem('lang','{{ lang }}')}catch(e){}</script>
-{% include "partials/analytics.njk" %}
 </head>
 <body{% if route %} data-route="{{ route }}"{% endif %}>
 <a class="skip" href="#main">{{ L.skip }}</a>

@@ -9,11 +9,11 @@
   "nagoyaCommon": "https://moffbarrel.stars.ne.jp/",
   "ogImage": "/assets/img/og-default.jpg",
   "analytics": {
-    "_note": "【差し替え】各サービスで発行された値を入れる。空のままなら何も読み込まない。gsc=Search Console の所有確認（HTMLタグの content の値）、cloudflare=Web Analytics のトークン、goatcounter=サイトコード（xxx.goatcounter.com の xxx）、ga4=測定ID（G-XXXXXXX）。",
+    "_note": "【差し替え】各サービスで発行された値を入れる。空のままなら何も読み込まない。gsc=Search Console の所有確認（HTMLタグの content の値）、cloudflare=Web Analytics のトークン、goatcounter=サイトコード（xxx.goatcounter.com の xxx）、ga4=Google タグのID（GTM-XXXX は Analytics の画面に出たタグをそのまま、G-XXXX は従来の gtag.js）。",
     "gsc": "biKR3OPSlUzutcEhEnn-p5PAj7v7_SajwISMHWTRHBQ",
     "cloudflare": "",
     "goatcounter": "",
-    "ga4": ""
+    "ga4": "GTM-KBM62FHM"
   },
   "ads": {
     "enabled": false,

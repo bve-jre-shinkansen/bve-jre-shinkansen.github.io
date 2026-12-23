@@ -3,7 +3,14 @@
 {%- if A.gsc %}
 <meta name="google-site-verification" content="{{ A.gsc }}">
 {%- endif %}
-{%- if A.ga4 %}
+{%- if A.ga4 and A.ga4.startsWith('GTM-') %}
+<script async src="https://www.googletagmanager.com/gtm.js?id={{ A.ga4 }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+{%- elif A.ga4 %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ A.ga4 }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ A.ga4 }}');</script>
 {%- endif %}
