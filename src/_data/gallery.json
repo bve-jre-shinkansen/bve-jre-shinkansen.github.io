@@ -244,6 +244,34 @@
         "openbve"
       ],
       "sim": "openbve"
+    },
+    {
+      "file": "joetsu-jomokogen",
+      "station": null,
+      "ja": "上毛高原",
+      "en": "Jomo-Kogen",
+      "altJa": "上毛高原駅の屋根の下、通過線を挟んだホームに停車する200系",
+      "altEn": "A Series 200 train at a platform under the roof at Jomo-Kogen, with the through tracks between the platforms",
+      "tags": [
+        "route-joetsu",
+        "station",
+        "making"
+      ],
+      "sim": "dev"
+    },
+    {
+      "file": "joetsu-echigoyuzawa",
+      "station": null,
+      "ja": "越後湯沢",
+      "en": "Echigo-Yuzawa",
+      "altJa": "越後湯沢駅の12番線ホーム。大きな屋根の下に発車標と番線表示が並ぶ",
+      "altEn": "Platform 12 at Echigo-Yuzawa, with departure boards and platform number signs under the large roof",
+      "tags": [
+        "route-joetsu",
+        "station",
+        "making"
+      ],
+      "sim": "dev"
     }
   ],
   "simLabels": {
@@ -258,6 +286,10 @@
     "openbve": {
       "ja": "OpenBVE",
       "en": "OpenBVE"
+    },
+    "dev": {
+      "ja": "開発中の画面",
+      "en": "In development"
     }
   }
 }
