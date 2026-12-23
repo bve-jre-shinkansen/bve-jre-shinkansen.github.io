@@ -14,6 +14,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
 
   // 言語の切り替え先 URL（/ja/... <-> /en/...）
+  // ページごとのリンクカード画像（tools/og/build_cards.py が作る）。無ければ共通の画像
+  eleventyConfig.addFilter("ogimage", (url, fallback) => {
+    const slug = String(url || "").replace(/^\/|\/$/g, "").replace(/\//g, "-");
+    const rel = `/assets/img/og/${slug}.jpg`;
+    return slug && fs.existsSync(`src${rel}`) ? rel : fallback;
+  });
   eleventyConfig.addFilter("commas", (n) => Number(n).toLocaleString("en-US"));
   eleventyConfig.addFilter("altLang", (url, to) =>
     url.replace(/^\/(ja|en)\//, `/${to}/`)
