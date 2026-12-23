@@ -255,9 +255,10 @@
       "tags": [
         "route-joetsu",
         "station",
-        "making"
+        "making",
+        "bve"
       ],
-      "sim": "dev"
+      "sim": "bve6"
     },
     {
       "file": "joetsu-echigoyuzawa",
@@ -269,9 +270,10 @@
       "tags": [
         "route-joetsu",
         "station",
-        "making"
+        "making",
+        "bve"
       ],
-      "sim": "dev"
+      "sim": "bve6"
     }
   ],
   "simLabels": {
@@ -286,10 +288,6 @@
     "openbve": {
       "ja": "OpenBVE",
       "en": "OpenBVE"
-    },
-    "dev": {
-      "ja": "開発中の画面",
-      "en": "In development"
     }
   }
 }
