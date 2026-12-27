@@ -36,18 +36,18 @@ lead: "長野新幹線 あさま517号（2012年7月）β版"
 </section>
 
 <section class="sec">
-  <div class="wrap art">
+  <div class="wrap art" id="requirements">
     <h2>動作環境</h2>
     <div class="body">
       <table class="spec">
-        <tr><th>シミュレータ</th><td>BVE Trainsim 6（64bit）</td></tr>
-        <tr><th>メインメモリ</th><td>16 GB以上推奨</td></tr>
+        <tr><th>シミュレータ</th><td>BVE Trainsim 6（64bit）<br>BVE Trainsim 5 では動作しません。</td></tr>
+        <tr><th>メインメモリ</th><td>16 GB以上推奨<br>8 GB の環境での動作は保証できません。</td></tr>
         <tr><th>読み込み時のメモリ使用量</th><td>約5 GB</td></tr>
         <tr><th>読み込み時間</th><td>約2～3分（環境によって異なります）</td></tr>
         <tr><th>CPU・GPU</th><td>開発環境（下記）と同等以上を推奨</td></tr>
         <tr><th>開発環境</th><td>ノートPC：Intel Core i7-11800H／NVIDIA GeForce RTX 3060 Laptop GPU（6 GB）</td></tr>
         <tr><th>動作の目安</th><td>開発環境でも、長野駅周辺や高崎駅周辺など建物や線路が密集する区間では 20 fps 台まで下がります（BveLightUE を使用した場合も同程度）。これらの区間を滑らかに動かすには、開発環境より高性能なPCが必要になる場合があります。</td></tr>
-        <tr><th>メモリについて</th><td>メモリ使用量の大きいデータです。読み込み時に約5 GBを使用するため、メインメモリに余裕のない環境では、ほかのアプリケーションを終了してから読み込んでください。</td></tr>
+        <tr><th>メモリについて</th><td>メモリ使用量の大きいデータです。読み込み時に約5 GBを使用するため、メインメモリが 8 GB の環境では、ほかのアプリケーションを終了していても、読み込み中に応答しなくなったり、読み込みが終わらなかったりする場合があります。16 GB以上の環境でも、空きが少ないときは、ほかのアプリケーションを終了してから読み込んでください。</td></tr>
       </table>
       <p class="note" style="margin-top:12px">開発環境では BVE Trainsim 6 において、読み込みエラー0件での動作を確認しています。OpenBVE 及び BveLightUE については<a href="/ja/compatibility/">動作環境・互換性</a>をご覧ください。</p>
     </div>
@@ -110,6 +110,7 @@ lead: "長野新幹線 あさま517号（2012年7月）β版"
     <div class="body">
       <p>ダウンロードの前に、次の点をご確認ください。</p>
       <ul>
+        <li>対応環境は BVE Trainsim 6 です。BVE Trainsim 5 では動作しません。メインメモリは 16 GB以上を推奨し、8 GB の環境での動作は保証できません（<a href="#requirements">動作環境</a>）。</li>
         <li>開発途中のβ版です。未実装・暫定的な表現を含みます（<a href="#beta">β版について</a>）。</li>
         <li>別途、共通ストラクチャセット「Nagoya_Common」が必要です（<a href="#nagoya">必須外部データ</a>）。</li>
         <li>β版では、改造データ・追加パッチ等の公開に制限があります（<a href="/ja/terms/">利用条件</a>）。</li>
