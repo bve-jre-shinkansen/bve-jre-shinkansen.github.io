@@ -3,7 +3,7 @@ title: "動作環境・互換性"
 heading: "動作環境・互換性"
 description: "BVE Trainsim 6（正式な対応環境）、BVE Trainsim 5（非対応）、OpenBVE、BveLightUE それぞれでの利用条件と注意点。"
 navKey: compat
-lead: "正式な対応環境は BVE Trainsim 6（64bit）です。BVE Trainsim 5 では動作しません。"
+lead: "正式な対応環境は BVE Trainsim 6（64bit）です。BVE Trainsim 5（32bit）は非対応です。"
 ---
 {%- set sc = scenarios[0] -%}
 <section class="sec first">
@@ -12,14 +12,14 @@ lead: "正式な対応環境は BVE Trainsim 6（64bit）です。BVE Trainsim 5
       <div><h2>BVE Trainsim 6</h2><span class="lv ok">正式な対応環境</span></div>
       <div class="body">
         <table class="spec">
-          <tr><th>シミュレータ</th><td>BVE Trainsim 6（64bit）<br>BVE Trainsim 5 では動作しません。</td></tr>
-          <tr><th>メインメモリ</th><td>16 GB以上推奨<br>8 GB の環境での動作は保証できません。</td></tr>
+          <tr><th>シミュレータ</th><td>BVE Trainsim 6（64bit）<br>BVE Trainsim 5（32bit）は非対応</td></tr>
+          <tr><th>メインメモリ</th><td>16 GB以上推奨<br>8 GB は動作保証外</td></tr>
           <tr><th>読み込み時のメモリ使用量</th><td>約5 GB</td></tr>
           <tr><th>読み込み時間</th><td>約2～3分（環境によって異なります）</td></tr>
         <tr><th>CPU・GPU</th><td>開発環境（下記）と同等以上を推奨</td></tr>
         <tr><th>開発環境</th><td>ノートPC：Intel Core i7-11800H／NVIDIA GeForce RTX 3060 Laptop GPU（6 GB）</td></tr>
         <tr><th>動作の目安</th><td>開発環境でも、長野駅周辺や高崎駅周辺など建物や線路が密集する区間では 20 fps 台まで下がります（BveLightUE を使用した場合も同程度）。これらの区間を滑らかに動かすには、開発環境より高性能なPCが必要になる場合があります。</td></tr>
-        <tr><th>メモリについて</th><td>メモリ使用量の大きいデータです。読み込み時に約5 GBを使用するため、メインメモリが 8 GB の環境では、ほかのアプリケーションを終了していても、読み込み中に応答しなくなったり、読み込みが終わらなかったりする場合があります。16 GB以上の環境でも、空きが少ないときは、ほかのアプリケーションを終了してから読み込んでください。</td></tr>
+        <tr><th>メモリについて</th><td>空きが少ない場合は、ほかのアプリケーションを終了してから読み込んでください。</td></tr>
           <tr><th>シナリオ</th><td><code>{{ sc.files.standard.ja }}</code></td></tr>
         </table>
         <p style="margin-top:16px">開発環境では BVE Trainsim 6 において、読み込みエラー0件での動作を確認しています。</p>
@@ -31,8 +31,7 @@ lead: "正式な対応環境は BVE Trainsim 6（64bit）です。BVE Trainsim 5
     <div class="env" id="bve5">
       <div><h2>BVE Trainsim 5</h2><span class="lv">非対応</span></div>
       <div class="body">
-        <p>本データは BVE Trainsim 5 では動作しません。BVE Trainsim 6 をご利用ください。</p>
-        <p>BVE Trainsim 5 は 32bit のアプリケーションで、使用できるメモリは最大でも 4 GB です。本データは読み込み時に約5 GBを使用するため、PC のメモリを増やしても読み込めません。</p>
+        <p>32bit のため、本データは動作しません。</p>
       </div>
     </div>
 
@@ -58,7 +57,7 @@ lead: "正式な対応環境は BVE Trainsim 6（64bit）です。BVE Trainsim 5
       </div>
     </div>
 
-    <p class="note" style="margin-top:24px">BVE Trainsim 5 での利用や、メインメモリが 8 GB 以下の環境で起きた不具合については、個別のサポートを行っていません。</p>
+    <p class="note" style="margin-top:24px">個別の環境についてのお問い合わせには対応しません。</p>
     <p class="note">上記以外の環境での動作は確認していません。OpenBVE 及び BveLightUE を使用したスクリーンショット・動画の公開については<a href="/ja/terms/">利用条件</a>をご覧ください。</p>
   </div>
 </section>
